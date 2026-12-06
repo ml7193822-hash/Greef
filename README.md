@@ -1,2 +1,2 @@
-# luxi
-LuxI online shop and customer dashboard 
+# Greef 
+To build a sustainable future through renewable energy, innovation, and responsible investment in green technology.
