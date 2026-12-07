@@ -1,1 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GREEF - Premium Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- HIGH-END DARK THEME COLORS --- */
+        :root {
+            --bg-base: #0B1120;         /* Very dark blue/black */
+            --bg-panel: #151E32;        /* Slightly lighter panel */
+            --glass-bg: rgba(21, 30, 50, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            
+            --primary: #10B981;         /* Vibrant Emerald */
+            --primary-glow: rgba(16, 185, 129, 0.4);
+            --accent: #F59E0B;          /* Gold */
+            --accent-glow: rgba(245, 158, 11, 0.3);
+            
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --danger: #EF4444;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Main App Container */
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--bg-base);
+            /* Subtle background glow */
+            background-image: 
+                radial-gradient(circle at top right, rgba(16, 185, 129, 0.15), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.1), transparent 40%);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            color: var(--text-main);
+        }
+
+        .app-container::-webkit-scrollbar { width: 0; }
+
+        /* =========================================
+           AUTH SCREENS (Glassmorphism)
+        ========================================= */
+        #auth-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at top, rgba(16, 185, 129, 0.2), transparent 50%);
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            z-index: 9999;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        #auth-screen.hidden {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .auth-content {
+            margin: auto;
+            width: 90%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 40px 25px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 70px; height: 70px;
+            background: linear-gradient(135deg, var(--primary), #047857);
+            border-radius: 20px;
+            display: inline-flex; justify-content: center; align-items: center;
+            font-size: 32px; color: white; margin-bottom: 15px;
+            box-shadow: 0 10px 25px var(--primary-glow);
+            transform: rotate(-10deg);
+        }
+
+        .logo-area h1 { font-size: 28px; font-weight: 800; letter-spacing: 1px; }
+        .logo-area p { font-size: 13px; color: var(--text-muted); margin-top: 5px; }
+
+        .auth-toggle {
+            display: flex;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 6px;
+            margin-bottom: 25px;
+        }
+
+        .toggle-btn {
+            flex: 1; padding: 12px; text-align: center; font-size: 14px;
+            font-weight: 600; color: var(--text-muted); border-radius: 10px; cursor: pointer; transition: 0.3s;
+        }
+
+        .toggle-btn.active {
+            background-color: var(--primary); color: white; box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 16px;
+        }
+
+        .input-group input {
+            width: 100%; padding: 16px 16px 16px 50px;
+            border-radius: 16px; border: 1px solid var(--glass-border);
+            background-color: rgba(255,255,255,0.03); color: white; font-size: 15px; outline: none;
+            transition: 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--primary); background-color: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .btn-auth {
+            width: 100%; padding: 16px; border-radius: 16px; border: none;
+            background: linear-gradient(135deg, var(--primary), #047857); color: white; font-size: 16px; font-weight: 700;
+            cursor: pointer; box-shadow: 0 10px 20px var(--primary-glow); margin-top: 10px; transition: 0.2s;
+        }
+        .btn-auth:active { transform: scale(0.97); }
+
+        #register-form { display: none; }
+        #login-form { display: block; }
+
+        /* =========================================
+           PREMIUM DASHBOARD STYLES
+        ========================================= */
+        #dashboard-screen {
+            display: block;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 20px; position: sticky; top: 0; z-index: 50;
+            background: rgba(11, 17, 32, 0.8); backdrop-filter: blur(10px);
+        }
+
+        .menu-btn, .notif-btn { 
+            width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--glass-border);
+            background: var(--bg-panel); color: white; font-size: 18px; 
+            display: flex; justify-content: center; align-items: center; cursor: pointer;
+        }
+        
+        .header-title { 
+            font-size: 18px; font-weight: 800; color: white; 
+            display: flex; align-items: center; gap: 8px; 
+        }
+        .header-title i { color: var(--primary); }
+
+        .page-section { display: none; padding: 0 20px; animation: fadeIn 0.4s ease; }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .welcome-text h2 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+        .welcome-text p { font-size: 14px; color: var(--text-muted); margin-bottom: 25px; }
+
+        /* Premium Balance Card */
+        .wallet-card {
+            background: linear-gradient(135deg, #1E293B, #0F172A);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 28px; padding: 30px; color: white; margin-bottom: 25px; 
+            position: relative; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        /* Glow effect inside card */
+        .wallet-card::before { 
+            content: ''; position: absolute; top: -50px; right: -50px; 
+            width: 200px; height: 200px; 
+            background: radial-gradient(circle, var(--primary-glow), transparent 70%); 
+        }
+        
+        .wallet-card::after {
+            content: ''; position: absolute; bottom: -50px; left: -50px; 
+            width: 150px; height: 150px; 
+            background: radial-gradient(circle, var(--accent-glow), transparent 70%); 
+        }
+
+        .wallet-card h4 { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; font-weight: 500;}
+        .wallet-card h1 { font-size: 42px; font-weight: 800; margin-bottom: 25px; display: flex; gap: 8px; position: relative; z-index: 2;}
+        .wallet-card h1 span { font-size: 18px; margin-top: 10px; color: var(--primary); }
+
+        .wallet-actions { display: flex; gap: 15px; position: relative; z-index: 2; }
+        .btn { 
+            flex: 1; padding: 15px; border-radius: 16px; border: none; font-weight: 700; font-size: 15px; 
+            display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer;
+        }
+        .btn-gold { background: linear-gradient(135deg, var(--accent), #B45309); color: white; box-shadow: 0 8px 20px var(--accent-glow); }
+        .btn-glass { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.1); }
+
+        /* Premium Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        
+        .stat-card { 
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 20px; border-radius: 22px; 
+            display: flex; flex-direction: column;
+        }
+        
+        .stat-icon { 
+            width: 40px; height: 40px; border-radius: 12px; 
+            display: flex; justify-content: center; align-items: center; 
+            font-size: 18px; margin-bottom: 15px;
+        }
+        
+        .icon-green { background: rgba(16, 185, 129, 0.15); color: var(--primary); }
+        .icon-gold { background: rgba(245, 158, 11, 0.15); color: var(--accent); }
+        .icon-blue { background: rgba(59, 130, 246, 0.15); color: #3B82F6; }
+        .icon-purple { background: rgba(139, 92, 246, 0.15); color: #8B5CF6; }
+        
+        .stat-card h5 { font-size: 13px; color: var(--text-muted); margin-bottom: 5px; font-weight: 500; }
+        .stat-card h2 { font-size: 20px; font-weight: 700; }
+
+        /* Premium Quick Navigation */
+        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; }
+        .quick-nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        
+        .nav-box { 
+            background: var(--bg-panel); border: 1px solid var(--glass-border);
+            padding: 18px 10px; border-radius: 20px; 
+            display: flex; flex-direction: column; align-items: center; gap: 10px; 
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        .nav-box:active { transform: scale(0.95); background: rgba(255,255,255,0.05); }
+        
+        .nav-box i { 
+            font-size: 20px; color: var(--primary); 
+            background: rgba(16, 185, 129, 0.1); 
+            width: 45px; height: 45px; border-radius: 14px; 
+            display: flex; justify-content: center; align-items: center; 
+        }
+
+        /* Inner Pages */
+        .inner-page-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; margin-top: 10px;}
+        .back-btn { 
+            width: 45px; height: 45px; background: var(--bg-panel); border-radius: 50%; 
+            border: 1px solid var(--glass-border); color: white; font-size: 18px;
+            display: flex; justify-content: center; align-items: center; cursor: pointer;
+        }
+        .inner-page-header h2 { font-size: 22px; font-weight: 700;}
+        
+        .form-btn { 
+            width: 100%; padding: 18px; border-radius: 16px; border: none; 
+            background: var(--primary); color: white; font-size: 16px; font-weight: 700; 
+            margin-top: 15px; box-shadow: 0 8px 20px var(--primary-glow); cursor: pointer;
+        }
+        
+        .list-item { 
+            background: var(--bg-panel); padding: 20px; border-radius: 18px; 
+            border: 1px solid var(--glass-border); margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .list-item h4 { font-size: 16px; font-weight: 600; }
+        .list-item p { color: var(--text-muted); font-size: 14px; margin-top: 4px;}
+
+        /* Premium Bottom Nav */
+        .bottom-nav {
+            position: absolute; bottom: 0; width: 100%; height: 85px;
+            background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            display: flex; justify-content: space-around; align-items: center;
+            z-index: 100; padding-bottom: 15px;
+        }
+        
+        .nav-item { 
+            display: flex; flex-direction: column; align-items: center; 
+            color: var(--text-muted); font-size: 11px; font-weight: 600; gap: 6px; cursor: pointer; 
+            transition: 0.3s;
+        }
+        .nav-item i { font-size: 22px; }
+        .nav-item.active { color: var(--primary); transform: translateY(-5px); }
+        .nav-item.active i { text-shadow: 0 0 15px var(--primary-glow); }
+
+        /* Premium Sidebar */
+        .sidebar { 
+            position: absolute; top: 0; left: -320px; width: 300px; height: 100%; 
+            background: var(--bg-base); border-right: 1px solid var(--glass-border);
+            z-index: 1000; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            display: flex; flex-direction: column; 
+        }
+        .sidebar.active { left: 0; }
+        
+        .sidebar-header { 
+            padding: 30px 25px; border-bottom: 1px solid var(--glass-border); 
+            display: flex; align-items: center; gap: 15px; color: white; 
+        }
+        .sidebar-header i { color: var(--primary); font-size: 28px; }
+        .sidebar-header h2 { font-size: 22px; font-weight: 800; }
+        
+        .sidebar-menu { padding: 15px 0; overflow-y: auto; }
+        .sidebar-menu::-webkit-scrollbar { width: 0; }
+        
+        .menu-item { 
+            display: flex; align-items: center; gap: 18px; padding: 16px 25px; 
+            color: var(--text-muted); font-size: 15px; font-weight: 500; cursor: pointer; transition: 0.2s;
+        }
+        .menu-item i { width: 20px; text-align: center; font-size: 18px; }
+        
+        .menu-item:hover, .menu-item.active { 
+            background: linear-gradient(90deg, rgba(16,185,129,0.1) 0%, transparent 100%);
+            color: white; border-left: 4px solid var(--primary); 
+        }
+        .menu-item.active i { color: var(--primary); }
+        
+        .menu-divider { height: 1px; background: var(--glass-border); margin: 10px 25px; }
+        
+        .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(3px); z-index: 999; display: none; }
+        .overlay.active { display: block; }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- ================= 1. AUTH SCREEN ================= -->
+    <div id="auth-screen">
+        <div class="auth-content">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h1>GREEF</h1>
+                <p>Renewable Energy</p>
+            </div>
+
+            <div class="auth-toggle">
+                <div class="toggle-btn active" id="tab-login" onclick="switchAuth('login')">Login</div>
+                <div class="toggle-btn" id="tab-register" onclick="switchAuth('register')">Register</div>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" onsubmit="event.preventDefault(); loginUser();">
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-auth">Login to Account</button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="register-form" onsubmit="event.preventDefault(); registerUser();">
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="btn-auth">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= 2. DASHBOARD APP ================= -->
+    <div id="dashboard-screen">
+        
+        <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+        <!-- SIDEBAR MENU -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-leaf"></i>
+                <h2>GREEF</h2>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="navigate('dashboard', this)"><i class="fa-solid fa-house"></i> Dashboard</div>
+                <div class="menu-item" onclick="navigate('wallet', this)"><i class="fa-solid fa-wallet"></i> My Wallet</div>
+                <div class="menu-item" onclick="navigate('investment', this)"><i class="fa-solid fa-chart-line"></i> Investment</div>
+                <div class="menu-item" onclick="navigate('deposit', this)"><i class="fa-solid fa-money-bill-wave"></i> Deposit</div>
+                <div class="menu-item" onclick="navigate('withdraw', this)"><i class="fa-solid fa-money-bill-transfer"></i> Withdraw</div>
+                <div class="menu-divider"></div>
+                <div class="menu-item" onclick="navigate('dep-history', this)"><i class="fa-solid fa-clock-rotate-left"></i> Deposit History</div>
+                <div class="menu-item" onclick="navigate('with-history', this)"><i class="fa-solid fa-file-invoice-dollar"></i> Withdraw History</div>
+                <div class="menu-item" onclick="navigate('team', this)"><i class="fa-solid fa-users"></i> Referral Team</div>
+                <div class="menu-divider"></div>
+                <div class="menu-item" onclick="navigate('profile', this)"><i class="fa-solid fa-user"></i> My Profile</div>
+                <div class="menu-item" onclick="navigate('settings', this)"><i class="fa-solid fa-gear"></i> Settings</div>
+                <div class="menu-item" onclick="navigate('support', this)"><i class="fa-solid fa-headset"></i> Support</div>
+                <div class="menu-item" onclick="navigate('admin', this)"><i class="fa-solid fa-shield-halved"></i> Admin Panel</div>
+                <div class="menu-divider"></div>
+                <div class="menu-item" onclick="logoutUser()" style="color: var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</div>
+            </div>
+        </div>
+
+        <!-- TOP HEADER -->
+        <div class="header">
+            <button class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+            <div class="header-title"><i class="fa-solid fa-leaf"></i> GREEF</div>
+            <button class="notif-btn"><i class="fa-regular fa-bell"></i></button>
+        </div>
+
+        <!-- ================= 3. MAIN DASHBOARD TAB ================= -->
+        <div id="dashboard" class="page-section active">
+            <div class="welcome-text">
+                <h2>Welcome back,</h2>
+                <p id="display-username">GREEF Member</p>
+            </div>
+
+            <!-- Premium Balance Card -->
+            <div class="wallet-card">
+                <h4>Total Balance</h4>
+                <h1><span>UGX</span> 2,000</h1>
+                <div class="wallet-actions">
+                    <button class="btn btn-gold" onclick="navigate('deposit')"><i class="fa-solid fa-plus"></i> Deposit</button>
+                    <button class="btn btn-glass" onclick="navigate('withdraw')"><i class="fa-solid fa-arrow-up"></i> Withdraw</button>
+                </div>
+            </div>
+
+            <!-- Premium Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-green"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h5>Total Investment</h5>
+                    <h2>UGX 0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-gold"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <h5>Total Earnings</h5>
+                    <h2>UGX 0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="fa-solid fa-gift"></i></div>
+                    <h5>Welcome Bonus</h5>
+                    <h2>UGX 0</h2>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple"><i class="fa-solid fa-users"></i></div>
+                    <h5>Referral Bonus</h5>
+                    <h2>UGX 0</h2>
+                </div>
+            </div>
+
+            <!-- Premium Quick Navigation -->
+            <h3 class="section-title">Quick Actions</h3>
+            <div class="quick-nav-grid">
+                <div onclick="navigate('wallet')" class="nav-box">
+                    <i class="fa-solid fa-wallet"></i> Wallet
+                </div>
+                <div onclick="navigate('investment')" class="nav-box">
+                    <i class="fa-solid fa-chart-line"></i> Invest
+                </div>
+                <div onclick="navigate('team')" class="nav-box">
+                    <i class="fa-solid fa-users"></i> Team
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= OTHER PAGES ================= -->
+        
+        <!-- My Wallet -->
+        <div id="wallet" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>My Wallet</h2>
+            </div>
+            <div class="wallet-card">
+                <h4>Available Balance</h4>
+                <h1><span>UGX</span> 2,000</h1>
+            </div>
+        </div>
+
+        <!-- Investment -->
+        <div id="investment" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>VIP Packages</h2>
+            </div>
+            <div class="list-item">
+                <div>
+                    <h4>VIP 1</h4>
+                    <p>Price: 10,000 UGX | Daily: 1,000 UGX</p>
+                </div>
+                <button class="btn btn-gold" style="width: 80px; padding: 10px; font-size: 13px;">Buy</button>
+            </div>
+        </div>
+
+        <!-- Deposit -->
+        <div id="deposit" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>Deposit Funds</h2>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-money-bill"></i>
+                <input type="number" placeholder="Enter amount (UGX)">
+            </div>
+            <button class="form-btn">Proceed to Pay</button>
+        </div>
+
+        <!-- Withdraw -->
+        <div id="withdraw" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>Withdraw Money</h2>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <input type="number" placeholder="Enter amount (UGX)">
+            </div>
+            <button class="form-btn">Submit Request</button>
+        </div>
+
+        <!-- Deposit History -->
+        <div id="dep-history" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>Deposit History</h2>
+            </div>
+            <div class="list-item"><div><h4>No deposits yet</h4></div></div>
+        </div>
+
+        <!-- Withdrawal History -->
+        <div id="with-history" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>Withdrawal History</h2>
+            </div>
+            <div class="list-item"><div><h4>No withdrawals yet</h4></div></div>
+        </div>
+
+        <!-- Referral Team -->
+        <div id="team" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>Referral Team</h2>
+            </div>
+            <div class="wallet-card" style="text-align: center; background: linear-gradient(135deg, var(--accent), #B45309); box-shadow: 0 15px 30px var(--accent-glow);">
+                <h4 style="color: rgba(255,255,255,0.8);">Your Invite Code</h4>
+                <h1 style="justify-content: center; color: white; font-size: 36px;">GREEF-8X92</h1>
+            </div>
+        </div>
+
+        <!-- My Profile -->
+        <div id="profile" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>My Profile</h2>
+            </div>
+            <div class="list-item">
+                <h4 id="profile-username">GREEF Member</h4>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="settings" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>Settings</h2>
+            </div>
+            <div class="list-item"><div><h4>Security</h4></div></div>
+            <div class="list-item"><div><h4>Notifications</h4></div></div>
+        </div>
+
+        <!-- Contact & Support -->
+        <div id="support" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>Support</h2>
+            </div>
+            <div class="list-item"><div><h4>WhatsApp Support</h4></div></div>
+            <div class="list-item"><div><h4>Email Us</h4></div></div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin" class="page-section">
+            <div class="inner-page-header">
+                <button class="back-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2>Admin Panel</h2>
+            </div>
+            <div class="list-item"><div><h4>Manage Members</h4></div></div>
+            <div class="list-item"><div><h4>Approve Deposits</h4></div></div>
+        </div>
+
+        <!-- Premium Bottom Nav -->
+        <div class="bottom-nav">
+            <div class="nav-item active" id="nav-home" onclick="navigate('dashboard')"><i class="fa-solid fa-house"></i><span>Home</span></div>
+            <div class="nav-item" id="nav-invest" onclick="navigate('investment')"><i class="fa-solid fa-chart-line"></i><span>Invest</span></div>
+            <div class="nav-item" id="nav-wallet" onclick="navigate('wallet')"><i class="fa-solid fa-wallet"></i><span>Wallet</span></div>
+            <div class="nav-item" id="nav-profile" onclick="navigate('profile')"><i class="fa-solid fa-user"></i><span>Profile</span></div>
+        </div>
+
+    </div> 
+
+</div>
+
+<script>
+    // --- AUTH FUNCTIONS ---
+    function switchAuth(type) {
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const loginTab = document.getElementById('tab-login');
+        const registerTab = document.getElementById('tab-register');
+
+        if (type === 'login') {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+        } else {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+        }
+    }
+
+    function loginUser() {
+        document.getElementById('auth-screen').classList.add('hidden');
+    }
+
+    function registerUser() {
+        alert('Registration Successful! Please log in.');
+        switchAuth('login'); 
+    }
+
+    function logoutUser() {
+        document.getElementById('auth-screen').classList.remove('hidden');
+        toggleMenu();
+        switchAuth('login');
+    }
+
+    // --- NAVIGATION FUNCTION ---
+    function navigate(pageId, clickedElement = null) {
+        const sections = document.querySelectorAll('.page-section');
+        sections.forEach(section => section.classList.remove('active'));
+
+        const target = document.getElementById(pageId);
+        if(target) target.classList.add('active');
+
+        const navs = document.querySelectorAll('.nav-item');
+        navs.forEach(nav => nav.classList.remove('active'));
+        
+        if (pageId === 'dashboard') document.getElementById('nav-home').classList.add('active');
+        if (pageId === 'investment') document.getElementById('nav-invest').classList.add('active');
+        if (pageId === 'wallet') document.getElementById('nav-wallet').classList.add('active');
+        if (pageId === 'profile') document.getElementById('nav-profile').classList.add('active');
+
+        if (clickedElement) {
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+            clickedElement.classList.add('active');
+        }
+
+        toggleMenu(); 
+        document.querySelector('.app-container').scrollTo(0, 0); 
+    }
+
+    // --- SIDEBAR FUNCTION ---
+    function toggleMenu() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+</script>
+
+</body>
+                                                        </html>
