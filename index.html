@@ -1,1 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEF — Cleaning Machines Investment</title>
+<style>
+  :root{
+    --bg:#0a0320; --card:#1a0b40; --card2:#250f5c; --border:#4a2a9e;
+    --text:#f2ebff; --muted:#9d8bc9;
+    --pink:#ff2ea6; --cyan:#00e5ff; --purple:#a855f7;
+    --green:#22ffa7; --yellow:#ffe14f; --orange:#ff8b2e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:'Trebuchet MS','Segoe UI',sans-serif;
+    background:
+      radial-gradient(900px 600px at 10% -10%, #3a0f7a 0%, transparent 60%),
+      radial-gradient(800px 700px at 100% 0%, #0b3d7a 0%, transparent 55%),
+      radial-gradient(900px 900px at 50% 120%, #7a0f5c 0%, transparent 60%),
+      var(--bg);
+    color:var(--text); min-height:100vh; padding:16px 16px 100px;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(2px 2px at 70% 60%, #00e5ff, transparent),
+      radial-gradient(1px 1px at 40% 80%, #ff2ea6, transparent),
+      radial-gradient(1px 1px at 85% 15%, #fff, transparent),
+      radial-gradient(2px 2px at 55% 45%, #ffe14f, transparent);
+    animation:twinkle 4s infinite alternate; opacity:.55;
+  }
+  @keyframes twinkle{from{opacity:.25}to{opacity:.85}}
 
+  /* HEADER */
+  header{display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;margin-bottom:18px;position:relative;z-index:1}
+  .logo{font-size:30px;font-weight:900;letter-spacing:3px;
+    background:linear-gradient(90deg,var(--cyan),var(--pink),var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:glow 2.5s infinite alternate}
+  @keyframes glow{
+    from{filter:drop-shadow(0 0 6px #00e5ff)}
+    to{filter:drop-shadow(0 0 16px #ff2ea6)}
+  }
+  .user-chip{display:flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--card),var(--card2));
+    border:1px solid var(--border);border-radius:999px;padding:6px 14px 6px 6px;
+    box-shadow:0 0 20px rgba(168,85,247,.35)}
+  .avatar{width:36px;height:36px;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--cyan),var(--pink),var(--yellow),var(--cyan));
+    display:flex;align-items:center;justify-content:center;
+    animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .av-in{width:32px;height:32px;border-radius:50%;background:var(--card);
+    display:flex;align-items:center;justify-content:center;font-weight:900;
+    color:var(--cyan);font-size:12px}
+  .user-chip b{font-size:13px}
+  .user-chip small{color:var(--muted);display:block;font-size:10px}
+
+  /* PAGES */
+  .page{display:none;position:relative;z-index:1;animation:fadeUp .5s ease both}
+  .page.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .card{background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid var(--border);border-radius:18px;padding:18px;
+    box-shadow:0 0 0 1px rgba(168,85,247,.15), 0 10px 40px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.06);
+    margin-bottom:14px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+    background:radial-gradient(circle at 30% 30%, rgba(0,229,255,.08), transparent 45%);
+    pointer-events:none}
+  .card h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:14px;font-weight:800;
+    text-shadow:0 0 10px rgba(0,229,255,.5);
+    display:flex;align-items:center;gap:8px}
+
+  .welcome{font-size:22px;font-weight:900;margin-bottom:4px;
+    background:linear-gradient(90deg,#fff,var(--cyan),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .welcome-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+
+  .grid2{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+  .grid3{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+  @media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}}
+
+  .stat{background:#0d0529;border:1px solid var(--border);border-radius:14px;
+    padding:14px;text-align:center;transition:.3s}
+  .stat:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,229,255,.3)}
+  .stat small{display:block;font-size:10px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-weight:700}
+  .stat b{font-size:18px;color:var(--cyan);display:block}
+  .stat.g b{color:var(--green)} .stat.p b{color:var(--pink)} .stat.y b{color:var(--yellow)}
+
+  .btn{border:none;cursor:pointer;padding:13px 18px;border-radius:12px;
+    font-weight:800;font-size:13px;letter-spacing:.05em;
+    transition:transform .15s, filter .3s;text-transform:uppercase;width:100%}
+  .btn:active{transform:scale(.96)}
+  .btn.pink{background:linear-gradient(135deg,var(--pink),#b91c85);color:#fff;
+    box-shadow:0 0 20px rgba(255,46,166,.6)}
+  .btn.cyan{background:linear-gradient(135deg,var(--cyan),#0090b8);color:#02121c;
+    box-shadow:0 0 20px rgba(0,229,255,.6)}
+  .btn.green{background:linear-gradient(135deg,var(--green),#0a9c68);color:#02140d;
+    box-shadow:0 0 20px rgba(34,255,167,.6)}
+  .btn.gold{background:linear-gradient(135deg,var(--yellow),#c79a00);color:#1a1200;
+    box-shadow:0 0 20px rgba(255,225,79,.6)}
+  .btn:hover{filter:brightness(1.12)}
+
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:11px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-weight:700}
+  .field input,.field select{width:100%;padding:13px 14px;border-radius:12px;
+    background:#0d0529;border:1px solid var(--border);color:var(--text);
+    font-size:14px;font-weight:600;outline:none;transition:.2s}
+  .field input:focus,.field select:focus{border-color:var(--cyan);
+    box-shadow:0 0 0 3px rgba(0,229,255,.15), 0 0 20px rgba(0,229,255,.3)}
+
+  .net-row{display:flex;gap:10px;margin-bottom:14px}
+  .net{flex:1;padding:14px 10px;border-radius:12px;text-align:center;cursor:pointer;
+    background:#0d0529;border:2px solid var(--border);transition:.25s;font-weight:800;font-size:13px}
+  .net.mtn{border-color:rgba(255,225,79,.4)}
+  .net.airtel{border-color:rgba(255,46,166,.4)}
+  .net.active.mtn{background:rgba(255,225,79,.15);border-color:var(--yellow);
+    box-shadow:0 0 20px rgba(255,225,79,.5);color:var(--yellow)}
+  .net.active.airtel{background:rgba(255,46,166,.15);border-color:var(--pink);
+    box-shadow:0 0 20px rgba(255,46,166,.5);color:var(--pink)}
+
+  /* MACHINES — pictures + price only */
+  .machines{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  @media(max-width:520px){.machines{grid-template-columns:1fr}}
+  .machine{background:linear-gradient(160deg,#1e0b52,#2d1370);
+    border:1px solid var(--border);border-radius:16px;padding:14px;
+    text-align:center;transition:.3s;overflow:hidden}
+  .machine:hover{transform:translateY(-4px);border-color:var(--cyan);
+    box-shadow:0 0 28px rgba(0,229,255,.35)}
+  .machine .pic{width:100%;height:130px;border-radius:12px;
+    background:linear-gradient(135deg,#0d0529,#1a0b40);
+    display:flex;align-items:center;justify-content:center;
+    font-size:64px;margin-bottom:12px;
+    animation:float 3s ease-in-out infinite;
+    filter:drop-shadow(0 0 14px currentColor)}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .machine .price{font-size:18px;font-weight:900;
+    background:linear-gradient(90deg,var(--yellow),var(--orange));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 20px rgba(255,225,79,.4)}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;color:var(--cyan);font-weight:800;font-size:10px;
+    text-transform:uppercase;letter-spacing:.1em;padding:10px 6px;
+    border-bottom:1px solid var(--border)}
+  td{padding:11px 6px;border-bottom:1px solid #2a1a5c;font-weight:600}
+  tbody tr:hover{background:rgba(168,85,247,.1)}
+  .pill{padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:900;
+    text-transform:uppercase;letter-spacing:.05em;display:inline-block}
+  .pill.g{background:rgba(34,255,167,.15);color:var(--green);
+    box-shadow:0 0 10px rgba(34,255,167,.4)}
+  .pill.r{background:rgba(255,46,166,.15);color:var(--pink);
+    box-shadow:0 0 10px rgba(255,46,166,.4)}
+  .pill.y{background:rgba(255,225,79,.15);color:var(--yellow);
+    box-shadow:0 0 10px rgba(255,225,79,.4)}
+
+  /* BOTTOM NAV — the buttons you asked for */
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:100;
+    background:linear-gradient(0deg,#0a0320 60%,rgba(10,3,32,.6));
+    border-top:1px solid var(--border);
+    padding:10px 6px calc(10px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:repeat(6,1fr);gap:4px;
+    backdrop-filter:blur(12px)}
+  nav button{background:none;border:none;color:var(--muted);cursor:pointer;
+    padding:6px 2px;border-radius:10px;font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    transition:.25s;font-size:9px;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase}
+  nav button .ico{font-size:20px;transition:.3s;filter:grayscale(.5)}
+  nav button.active{color:var(--cyan);text-shadow:0 0 10px rgba(0,229,255,.7)}
+  nav button.active .ico{transform:translateY(-2px) scale(1.15);
+    filter:drop-shadow(0 0 10px var(--cyan)) grayscale(0)}
+  nav button.active::after{content:"";position:absolute;bottom:2px;width:24px;height:3px;
+    border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--pink));
+    box-shadow:0 0 10px var(--cyan)}
+
+  .toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,120px);
+    padding:14px 22px;border-radius:14px;
+    background:linear-gradient(135deg,var(--green),#0a9c68);color:#02140d;
+    font-weight:900;font-size:13px;z-index:9999;
+    box-shadow:0 0 30px rgba(34,255,167,.7);opacity:0;
+    transition:.4s;white-space:nowrap;max-width:90vw}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  .toast.err{background:linear-gradient(135deg,var(--pink),#b91c85);color:#fff;
+    box-shadow:0 0 30px rgba(255,46,166,.7)}
+
+  .support-item{display:flex;align-items:center;gap:12px;padding:14px;
+    background:#0d0529;border:1px solid var(--border);border-radius:14px;
+    margin-bottom:10px;transition:.2s}
+  .support-item:hover{border-color:var(--green)}
+  .support-item .s-ico{font-size:26px;filter:drop-shadow(0 0 8px var(--green))}
+  .support-item .s-info b{display:block;font-size:14px;color:#fff}
+  .support-item .s-info small{color:var(--muted);font-size:11px}
+
+  .note{font-size:12px;color:var(--muted);line-height:1.8;
+    background:#0d0529;border:1px dashed var(--border);border-radius:12px;padding:12px}
+
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:#0a0320}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),var(--pink));border-radius:99px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GREEF</div>
+  <div class="user-chip">
+    <div class="avatar"><div class="av-in">JD</div></div>
+    <div><b>John Doe</b><small id="clock">--:--</small></div>
+  </div>
+</header>
+
+<!-- 1. DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="card">
+    <div class="welcome">Welcome back, John 👋</div>
+    <div class="welcome-sub">Your cleaning machine investment is growing</div>
+    <div class="grid3">
+      <div class="stat g"><small>Wallet</small><b id="dash-wallet">UGX 0</b></div>
+      <div class="stat p"><small>Total Purchases</small><b id="dash-purch">0</b></div>
+      <div class="stat y"><small>Deposits</small><b id="dash-dep">UGX 0</b></div>
+    </div>
+    <div style="margin-top:12px" class="grid2">
+      <div class="stat"><small>Withdrawals</small><b id="dash-wd">UGX 0</b></div>
+      <div class="stat"><small>Active Machines</small><b id="dash-active">0</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>⭐ Featured Cleaning Machines</h2>
+    <div class="machines" id="featured-machines"></div>
+  </div>
+</div>
+
+<!-- 2. DEPOSIT -->
+<div class="page" id="page-deposit">
+  <div class="card">
+    <h2>💰 Deposit</h2>
+    <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:8px;
+      text-transform:uppercase;letter-spacing:.08em;font-weight:700">Select Network</label>
+    <div class="net-row">
+      <div class="net mtn active" data-net="MTN" onclick="pickNet(this)">📱 MTN MoMo</div>
+      <div class="net airtel" data-net="Airtel" onclick="pickNet(this)">📱 Airtel Money</div>
+    </div>
+    <div class="field"><label>Deposit Amount (UGX)</label>
+      <input id="dep-amount" type="number" placeholder="e.g. 50000"></div>
+    <div class="field"><label>Transaction Reference</label>
+      <input id="dep-ref" type="text" placeholder="e.g. MP240612.1234.A56789"></div>
+    <button class="btn green" onclick="doDeposit()">✅ Submit Deposit</button>
+    <div class="note" style="margin-top:14px">
+      Send money to <b style="color:var(--yellow)">0772 000 000</b> (MTN) or
+      <b style="color:var(--pink)">0752 000 000</b> (Airtel), then submit the transaction
+      reference above. Deposits are approved within 5 minutes.
+    </div>
+  </div>
+</div>
+
+<!-- 3. WITHDRAWALS -->
+<div class="page" id="page-withdraw">
+  <div class="card">
+    <h2>💸 Withdrawals</h2>
+    <div class="field"><label>Amount (UGX)</label>
+      <input id="wd-amount" type="number" placeholder="Minimum 10,000"></div>
+    <div class="field"><label>Phone Number</label>
+      <input id="wd-phone" type="tel" placeholder="e.g. 0772 123 456"></div>
+    <div class="field"><label>Payment Network</label>
+      <select id="wd-net">
+        <option>MTN Mobile Money</option>
+        <option>Airtel Money</option>
+      </select></div>
+    <button class="btn pink" onclick="doWithdraw()">💸 Request Withdrawal</button>
+    <div class="note" style="margin-top:14px">
+      Minimum withdrawal: <b style="color:var(--pink)">UGX 10,000</b><br>
+      Processing time: 1–24 hours<br>
+      Withdrawals are paid to your MTN or Airtel number.
+    </div>
+  </div>
+</div>
+
+<!-- 4. MACHINES -->
+<div class="page" id="page-machines">
+  <div class="card">
+    <h2>🧹 Our Machines</h2>
+    <div class="machines" id="all-machines"></div>
+  </div>
+</div>
+
+<!-- 5. MY PURCHASES -->
+<div class="page" id="page-purchases">
+  <div class="card">
+    <h2>🛒 My Purchases</h2>
+    <table>
+      <thead><tr><th>Machine</th><th>Price</th><th>Date</th></tr></thead>
+      <tbody id="purchases-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 6. HISTORY -->
+<div class="page" id="page-history">
+  <div class="card">
+    <h2>📜 Transaction History</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody id="history-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 7. ACCOUNT -->
+<div class="page" id="page-account">
+  <div class="card">
+    <h2>👤 Account</h2>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">
+      <div class="avatar" style="width:64px;height:64px">
+        <div class="av-in" style="width:58px;height:58px;font-size:20px">JD</div>
+      </div>
+      <div>
+        <div style="font-size:18px;font-weight:900;color:#fff">John Doe</div>
+        <div style="font-size:12px;color:var(--muted)">Member since Jun 2024</div>
+      </div>
+    </div>
+    <div class="field"><label>Full Name</label><input value="John Doe" readonly></div>
+    <div class="field"><label>Email</label><input value="john@greef.ug" readonly></div>
+    <div class="field"><label>Phone</label><input value="+256 772 123 456" readonly></div>
+    <div class="field"><label>Account ID</label><input value="GRF-0001284" readonly></div>
+  </div>
+  <div class="card">
+    <h2>🔔 Notifications</h2>
+    <div class="note">
+      🟢 Your deposit of UGX 50,000 was approved.<br>
+      🟡 Withdrawal of UGX 20,000 is processing.<br>
+      🟢 Purchase: Commercial Canister Vacuum confirmed.
+    </div>
+  </div>
+  <div class="card">
+    <h2>👥 Referral Team</h2>
+    <div class="field"><label>Your Referral Link</label>
+      <input value="https://greef.ug/r/JOHN1284" readonly
+        onclick="this.select();toast('📋 Link copied!')"></div>
+    <div class="grid3">
+      <div class="stat g"><small>Team</small><b>12</b></div>
+      <div class="stat p"><small>Earned</small><b>UGX 34K</b></div>
+      <div class="stat y"><small>Rank</small><b>Silver</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>💬 Customer Support</h2>
+    <a href="https://wa.me/256772000000" style="text-decoration:none">
+      <div class="support-item">
+        <div class="s-ico">💚</div>
+        <div class="s-info"><b>WhatsApp Support</b><small>+256 772 000 000</small></div>
+      </div>
+    </a>
+    <div class="support-item">
+      <div class="s-ico">📧</div>
+      <div class="s-info"><b>Email</b><small>support@greef.ug</small></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🔐 Security</h2>
+    <div class="field"><label>Change Password</label>
+      <input type="password" placeholder="New password"></div>
+    <button class="btn cyan" onclick="toast('✅ Password updated')">Update Password</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav>
+  <button class="active" data-page="dashboard"><span class="ico">🏠</span>Home</button>
+  <button data-page="deposit"><span class="ico">💰</span>Deposit</button>
+  <button data-page="withdraw"><span class="ico">💸</span>Withdraw</button>
+  <button data-page="machines"><span class="ico">🧹</span>Machines</button>
+  <button data-page="purchases"><span class="ico">🛒</span>Purchases</button>
+  <button data-page="account"><span class="ico">👤</span>Account</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════ STATE ══════════ */
+const state = {
+  wallet: 250000,
+  deposits: 200000,
+  withdrawals: 50000,
+  selectedNet: 'MTN',
+  machines: [
+    {name:'Commercial Canister Vacuum', price:1200000, icon:'🛢️', color:'#00e5ff'},
+    {name:'Upright Dry Vacuum',         price:850000,  icon:'🧹', color:'#22ffa7'},
+    {name:'Backpack Vacuum',            price:650000,  icon:'🎒', color:'#ffe14f'},
+    {name:'Cordless Stick Vacuum',      price:450000,  icon:'🔋', color:'#a855f7'},
+    {name:'HEPA Dry Vacuum',            price:1100000, icon:'🛡️', color:'#ff2ea6'},
+    {name:'Industrial Dry Vacuum',      price:1800000, icon:'🏭', color:'#ff8b2e'},
+  ],
+  purchases: [],
+  history: []
+};
+
+/* ══════════ HELPERS ══════════ */
+const fmt = n => 'UGX ' + Math.round(n).toLocaleString();
+const today = () => new Date().toISOString().slice(0,10);
+let toastTimer;
+function toast(msg, err=false){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (err?' err':'');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ══════════ CLOCK ══════════ */
+setInterval(()=>{
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}, 1000);
+
+/* ══════════ NAVIGATION ══════════ */
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('page-'+btn.dataset.page).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ══════════ RENDER MACHINES (pictures + UGX price only) ══════════ */
+function machineCard(m){
+  return `<div class="machine">
+    <div class="pic" style="color:${m.color}">${m.icon}</div>
+    <div class="price">${fmt(m.price)}</div>
+  </div>`;
+}
+function renderMachines(){
+  document.getElementById('all-machines').innerHTML =
+    state.machines.map(machineCard).join('');
+  document.getElementById('featured-machines').innerHTML =
+    state.machines.slice(0,4).map(machineCard).join('');
+}
+
+/* ══════════ DEPOSIT ══════════ */
+function pickNet(el){
+  document.querySelectorAll('.net').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  state.selectedNet = el.dataset.net;
+}
+function doDeposit(){
+  const amt = +document.getElementById('dep-amount').value;
+  const ref = document.getElementById('dep-ref').value.trim();
+  if(!amt || amt < 5000){ toast('❌ Minimum deposit is UGX 5,000', true); return; }
+  if(!ref){ toast('❌ Enter transaction reference', true); return; }
+  state.wallet += amt;
+  state.deposits += amt;
+  state.history.unshift({
+    date: today(), type:'Deposit',
+    amount:'+ '+fmt(amt), status:'Pending'
+  });
+  document.getElementById('dep-amount').value = '';
+  document.getElementById('dep-ref').value = '';
+  refresh();
+  toast(`✅ Deposit ${fmt(amt)} submitted`);
+}
+
+/* ══════════ WITHDRAW ══════════ */
+function doWithdraw(){
+  const amt = +document.getElementById('wd-amount').value;
+  const phone = document.getElementById('wd-phone').value.trim();
+  const net = document.getElementById('wd-net').value;
+  if(!amt || amt < 10000){ toast('❌ Minimum withdrawal is UGX 10,000', true); return; }
+  if(amt > state.wallet){ toast('❌ Insufficient wallet balance', true); return; }
+  if(!phone){ toast('❌ Enter phone number', true); return; }
+  state.wallet -= amt;
+  state.withdrawals += amt;
+  state.history.unshift({
+    date: today(), type:'Withdrawal',
+    amount:'- '+fmt(amt), status:'Processing'
+  });
+  document.getElementById('wd-amount').value = '';
+  document.getElementById('wd-phone').value = '';
+  refresh();
+  toast(`✅ Withdrawal ${fmt(amt)} requested`);
+}
+
+/* ══════════ RENDER TABLES ══════════ */
+function renderHistory(){
+  document.getElementById('history-body').innerHTML = state.history.length
+    ? state.history.map(h=>{
+        const cls = h.type==='Deposit' ? 'g' : h.type==='Withdrawal' ? 'r' : 'y';
+        const scl = h.status==='Approved'||h.status==='Completed' ? 'g'
+                  : h.status==='Pending'||h.status==='Processing' ? 'y' : 'r';
+        return `<tr>
+          <td>${h.date}</td>
+          <td><span class="pill ${cls}">${h.type}</span></td>
+          <td class="${h.amount.startsWith('+')?'up':'down'}">${h.amount}</td>
+          <td><span class="pill ${scl}">${h.status}</span></td>
+        </tr>`;
+      }).join('')
+    : `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:24px">
+        No transactions yet</td></tr>`;
+}
+
+function renderPurchases(){
+  document.getElementById('purchases-body').innerHTML = state.purchases.length
+    ? state.purchases.map(p=>`<tr>
+        <td>${p.name}</td>
+        <td style="color:var(--yellow)">${fmt(p.price)}</td>
+        <td>${p.date}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:24px">
+        No purchases yet</td></tr>`;
+}
+
+/* ══════════ DASHBOARD STATS ══════════ */
+function refresh(){
+  document.getElementById('dash-wallet').textContent = fmt(state.wallet);
+  document.getElementById('dash-purch').textContent = state.purchases.length;
+  document.getElementById('dash-dep').textContent = fmt(state.deposits);
+  document.getElementById('dash-wd').textContent = fmt(state.withdrawals);
+  document.getElementById('dash-active').textContent = state.purchases.length;
+  renderHistory();
+  renderPurchases();
+}
+
+/* ══════════ INIT ══════════ */
+// seed demo data so tables aren't empty on first load
+state.history = [
+  {date: today(), type:'Deposit',    amount:'+ '+fmt(200000), status:'Approved'},
+  {date: today(), type:'Withdrawal', amount:'- '+fmt(50000),  status:'Processing'},
+];
+state.purchases = [
+  {name:'Cordless Stick Vacuum', price:450000, date: today()},
+];
+renderMachines();
+refresh();
+</script>
+</body>
+  </html>
