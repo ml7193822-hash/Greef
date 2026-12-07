@@ -1,1 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ENERCON - Green Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-green: #059669;
+            --dark-green: #064E3B;
+            --light-green: #10B981;
+            --orange: #F59E0B;
+            --bg-color: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #111827;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            color: var(--text-dark);
+            padding-bottom: 90px;
+        }
+
+        .app-container::-webkit-scrollbar { width: 0; }
+
+        /* =========================================
+           HEADER WITH WORKING WIND TURBINES
+        ========================================= */
+        .header-section {
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 100%); /* Sky blue */
+            position: relative;
+            padding: 20px;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        /* The Grass/Hills at the bottom of the header */
+        .hills {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+            border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+            z-index: 1;
+        }
+
+        /* Top Logo & Profile Row */
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-green);
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-text h1 { font-size: 18px; font-weight: 800; color: var(--dark-green); line-height: 1; }
+        .logo-text p { font-size: 10px; color: var(--text-muted); }
+
+        .profile-icons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bell-icon {
+            width: 35px; height: 35px; background: white; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--text-dark); position: relative;
+        }
+
+        .bell-badge {
+            position: absolute; top: -2px; right: -2px;
+            background: #EF4444; color: white; font-size: 9px; font-weight: bold;
+            width: 16px; height: 16px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            border: 2px solid white;
+        }
+
+        .user-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: url('https://randomuser.me/api/portraits/men/32.jpg') center/cover;
+            border: 2px solid white;
+        }
+
+        /* Text Banner */
+        .banner-text {
+            position: relative;
+            z-index: 10;
+            margin-top: 15px;
+            width: 60%;
+        }
+
+        .banner-text h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--dark-green);
+            line-height: 1.1;
+            text-transform: uppercase;
+            font-style: italic;
+        }
+        .banner-text h2 span { color: var(--light-green); }
+        .banner-text p { font-size: 11px; color: var(--text-dark); margin-top: 4px; font-weight: 600;}
+
+        /* --- ANIMATED WIND TURBINES --- */
+        .turbine-container {
+            position: absolute;
+            bottom: 20px; /* Sit on the grass */
+            right: 20px;
+            width: 120px;
+            height: 160px;
+            z-index: 5;
+        }
+
+        /* The pole */
+        .turbine-pole {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 110px;
+            background: linear-gradient(to right, #d1d5db, #ffffff, #9ca3af);
+            border-radius: 3px;
+        }
+
+        /* The spinning hub */
+        .turbine-blades {
+            position: absolute;
+            top: 50px; /* Top of pole */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            /* This animation makes it spin */
+            animation: spin 4s linear infinite;
+        }
+
+        /* Creating the 3 blades using CSS */
+        .blade {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 45px;
+            background: linear-gradient(to bottom, #ffffff, #d1d5db);
+            border-radius: 10px 10px 0 0;
+            transform-origin: bottom center;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        /* Position the 3 blades evenly */
+        .blade:nth-child(1) { transform: translate(-50%, -100%) rotate(0deg); }
+        .blade:nth-child(2) { transform: translate(-50%, -100%) rotate(120deg); }
+        .blade:nth-child(3) { transform: translate(-50%, -100%) rotate(240deg); }
+
+        /* The center hub */
+        .blade-hub {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px; height: 12px;
+            background: white;
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        /* THE SPIN ANIMATION KEYFRAMES */
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* A smaller turbine in the background */
+        .turbine-container.small {
+            width: 80px; height: 100px;
+            right: 120px; bottom: 25px;
+            opacity: 0.7;
+            z-index: 4;
+        }
+        .turbine-container.small .turbine-pole { height: 70px; }
+        .turbine-container.small .turbine-blades { width: 60px; height: 60px; top: 30px; animation-duration: 3s; }
+        .turbine-container.small .blade { height: 30px; width: 4px; }
+        .turbine-container.small .blade-hub { width: 8px; height: 8px; }
+
+        /* =========================================
+           MAIN BODY (CARDS AND STATS)
+        ========================================= */
+        .main-content {
+            padding: 0 15px;
+            margin-top: -30px; /* Pull up over the header */
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border-radius: 15px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .bal-left { display: flex; align-items: center; gap: 15px; color: white; }
+        .bal-icon { font-size: 30px; }
+        .bal-text h4 { font-size: 12px; opacity: 0.9; }
+        .bal-text h1 { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 8px;}
+        .bal-text h1 i { font-size: 14px; opacity: 0.7;}
+
+        .bal-actions { display: flex; gap: 10px; }
+        .btn-bal {
+            padding: 10px 15px; border-radius: 10px; border: none; font-weight: 700; font-size: 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
+        }
+        .btn-dep { background: #10B981; color: white; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-wit { background: var(--orange); color: white; }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 12px;
+            padding: 12px 5px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .stat-box i { font-size: 20px; margin-bottom: 5px; }
+        .stat-box .icon-inv { color: var(--primary-green); }
+        .stat-box .icon-ear { color: var(--orange); }
+        .stat-box .icon-bon { color: #3B82F6; }
+        .stat-box .icon-team { color: #8B5CF6; }
+
+        .stat-box p { font-size: 9px; color: var(--text-muted); font-weight: 600; line-height: 1.2; margin-bottom: 4px;}
+        .stat-box h3 { font-size: 11px; font-weight: 800; color: var(--text-dark); }
+
+        /* Products Section */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .section-header h3 { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .view-all { background: var(--primary-green); color: white; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: bold; text-decoration: none;}
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .product-card {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            height: 100px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Using a real image for the product background */
+        .product-card img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        .product-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 10px 8px 8px;
+            color: white;
+        }
+
+        .product-overlay h4 { font-size: 12px; font-weight: 700; }
+        .product-overlay p { font-size: 11px; color: var(--orange); font-weight: 800; }
+
+        /* Quick Links */
+        .quick-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .q-link {
+            background: white; border-radius: 12px; padding: 12px;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 12px; font-weight: 700; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .q-link i { font-size: 18px; color: var(--primary-green); }
+
+        /* Recent Transactions */
+        .txn-item {
+            background: white; border-radius: 15px; padding: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 15px;
+        }
+        .txn-left { display: flex; align-items: center; gap: 12px; }
+        .txn-icon { width: 40px; height: 40px; border-radius: 50%; background: #D1FAE5; color: var(--primary-green); display: flex; justify-content: center; align-items: center; font-size: 18px;}
+        .txn-text h4 { font-size: 13px; font-weight: 700; }
+        .txn-text p { font-size: 10px; color: var(--text-muted); }
+        .txn-amount { font-size: 14px; font-weight: 800; color: var(--primary-green); }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute; bottom: 0; width: 100%; height: 75px;
+            background: var(--dark-green); display: flex; justify-content: space-around; align-items: center;
+            border-top-left-radius: 20px; border-top-right-radius: 20px; z-index: 100;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            color: #9CA3AF; font-size: 10px; font-weight: 600;
+        }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: white; }
+        .nav-item.active i { transform: translateY(-3px); color: white;}
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Header Section with Sky and Turbines -->
+    <div class="header-section">
+        
+        <!-- Green Hills at bottom -->
+        <div class="hills"></div>
+
+        <!-- Top Bar (Logo & Profile) -->
+        <div class="top-row">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="logo-text">
+                    <h1>ENERCON</h1>
+                    <p>Clean Energy. A Greener Tomorrow.</p>
+                </div>
+            </div>
+            <div class="profile-icons">
+                <div class="bell-icon">
+                    <i class="fa-regular fa-bell"></i>
+                    <div class="bell-badge">3</div>
+                </div>
+                <div class="user-avatar"></div>
+            </div>
+        </div>
+
+        <!-- Text Banner -->
+        <div class="banner-text">
+            <h2>Powering a<br><span>Green Future</span></h2>
+            <p>Together for a Sustainable World</p>
+        </div>
+
+        <!-- =========================================
+             ANIMATED WIND TURBINE (Large)
+        ========================================= -->
+        <div class="turbine-container">
+            <div class="turbine-pole"></div>
+            <div class="turbine-blades">
+                <div class="blade"></div>
+                <div class="blade"></div>
+                <div class="blade"></div>
+                <div class="blade-hub"></div>
+            </div>
+        </div>
+
+        <!-- =========================================
+             ANIMATED WIND TURBINE (Small Background)
+        ========================================= -->
+        <div class="turbine-container small">
+            <div class="turbine-pole"></div>
+            <div class="turbine-blades">
+                <div class="blade"></div>
+                <div class="blade"></div>
+                <div class="blade"></div>
+                <div class="blade-hub"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        
+        <!-- Balance Card -->
+        <div class="balance-card">
+            <div class="bal-left">
+                <i class="fa-solid fa-wallet bal-icon"></i>
+                <div class="bal-text">
+                    <h4>Total Balance</h4>
+                    <h1>UGX 125,000 <i class="fa-regular fa-eye-slash"></i></h1>
+                </div>
+            </div>
+            <div class="bal-actions">
+                <button class="btn-bal btn-dep"><i class="fa-solid fa-arrow-down"></i> Deposit</button>
+                <button class="btn-bal btn-wit"><i class="fa-solid fa-arrow-up"></i> Withdraw</button>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-box">
+                <i class="fa-solid fa-chart-line icon-inv"></i>
+                <p>Total<br>Investment</p>
+                <h3>UGX 500k</h3>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-trophy icon-ear"></i>
+                <p>Total<br>Earnings</p>
+                <h3>UGX 125k</h3>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-gift icon-bon"></i>
+                <p>Welcome<br>Bonus</p>
+                <h3>UGX 25k</h3>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-users icon-team"></i>
+                <p>Team<br>Members</p>
+                <h3>24</h3>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="section-header">
+            <h3><i class="fa-solid fa-cart-shopping" style="color: var(--primary-green);"></i> Our Wind Turbine Products</h3>
+            <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=400&auto=format&fit=crop" alt="Turbine">
+                <div class="product-overlay">
+                    <h4>E-175 EP5</h4>
+                    <p>UGX 5,000,000</p>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=400&auto=format&fit=crop" alt="Turbine">
+                <div class="product-overlay">
+                    <h4>E-160 EP5</h4>
+                    <p>UGX 4,500,000</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+            <div class="q-link"><i class="fa-solid fa-wallet" style="color: #10B981;"></i> My Wallet</div>
+            <div class="q-link"><i class="fa-solid fa-users" style="color: #3B82F6;"></i> My Team</div>
+            <div class="q-link"><i class="fa-solid fa-clock-rotate-left" style="color: #8B5CF6;"></i> History</div>
+            <div class="q-link"><i class="fa-solid fa-headset" style="color: #F59E0B;"></i> Support</div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="section-header">
+            <h3>Recent Transactions</h3>
+            <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="txn-item">
+            <div class="txn-left">
+                <div class="txn-icon"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="txn-text">
+                    <h4>Deposit via MTN Mobile Money</h4>
+                    <p>24 Apr 2025 • 10:30 AM</p>
+                </div>
+            </div>
+            <div class="txn-amount">+ UGX 50,000</div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Invest</span>
+        </div>
+        <div class="nav-item">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Wallet</span>
+        </div>
+        <div class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
