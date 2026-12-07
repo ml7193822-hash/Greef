@@ -401,6 +401,12 @@ input,select{
   padding:13px 20px;
   font-weight:bold;
   }
+  .mast-photo{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  display:block;
+  }
 
 .nav-btn span{font-size:19px}
 .nav-btn.active{color:var(--cyan)}
@@ -473,21 +479,16 @@ input,select{
   </div>
 
   <div class="mast-card">
-    <div class="mast-visual">
-      <div class="mast">
-        <div class="antenna"></div>
-        <div class="signal"></div>
-        <div class="signal two"></div>
-        <div class="tower-line"></div>
-      </div>
-    </div>
-    <div class="mast-info">
-      <h3>GREEF Telecom Mast</h3>
-      <p>Telecommunication infrastructure supporting mobile network coverage and connectivity.</p>
-      <button class="btn" style="margin-top:14px" onclick="showPage('purchase')">View Projects</button>
-    </div>
+  <img class="mast-photo"
+  src="https://www.anglesteeltower.com/photo/ps33161293-120_feet_4_legs_tube_self_supporting_telecom_steel_tower.jpg"
+  alt="Telecommunications mast">
+
+  <div class="mast-info">
+    <h3>GREEF Telecom Mast</h3>
+    <button class="btn" style="margin-top:14px"
+    onclick="showPage('purchase')">View Projects</button>
   </div>
-</section>
+  </div>
 
 <!-- PURCHASE -->
 <section id="purchase" class="page">
@@ -602,42 +603,57 @@ input,select{
 
 <script>
 const mastProducts = [
-  {name:"GREEF Mini Telecom Mast",power:"Rural Coverage",coverage:"3–5 KM",price:10000},
-  {name:"GREEF Standard Telecom Mast",power:"Network Expansion",coverage:"5–10 KM",price:20000},
-  {name:"GREEF Advanced Telecom Mast",power:"High Capacity",coverage:"10–15 KM",price:50000},
-  {name:"GREEF Tower Infrastructure",power:"Regional Network",coverage:"15–25 KM",price:100000},
-  {name:"GREEF Premium Telecom Tower",power:"Major Connectivity",coverage:"25+ KM",price:200000}
+  {
+    name:"GREEF Lattice Telecom Mast",
+    price:10000,
+    image:"https://www.anglesteeltower.com/photo/ps33161293-120_feet_4_legs_tube_self_supporting_telecom_steel_tower.jpg"
+  },
+  {
+    name:"GREEF Monopole Telecom Mast",
+    price:20000,
+    image:"https://www.alttower.com/js/tinymce/demo/images/202401/17/d4c7c57c31109c1dec8947504e63097b.jpg"
+  },
+  {
+    name:"GREEF Guyed Telecom Mast",
+    price:50000,
+    image:"https://m.steel-poletower.com/photo/pc35668713-40m_high_mast_guyed_wire_self_supporting_lattice_tower_galvanized_steel.jpg"
+  },
+  {
+    name:"GREEF Rooftop Telecom Mast",
+    price:100000,
+    image:"https://blog-o2-cz.b-cdn.net/files/blog/11032/blog_detail_top/b9456fb5-3915-4630-b128-7a218ce18bcd.webp"
+  },
+  {
+    name:"GREEF Advanced Telecom Tower",
+    price:200000,
+    image:"https://www.steel-poletower.com/photo/ps105166137-telecommunication_cell_phone_self_supporting_tower_gsm_microwave_antenna.jpg"
+  }
 ];
-
-function formatUGX(amount){
-  return "UGX " + Number(amount).toLocaleString("en-UG");
-}
 
 function renderProducts(){
   const container=document.getElementById("products");
 
   container.innerHTML=mastProducts.map((product,index)=>`
     <div class="mast-card">
-      <div class="mast-visual">
-        <div class="mast">
-          <div class="antenna"></div>
-          <div class="signal"></div>
-          <div class="signal two"></div>
-          <div class="tower-line"></div>
-        </div>
-      </div>
+
+      <img class="mast-photo"
+      src="${product.image}"
+      alt="${product.name}"
+      loading="lazy">
+
       <div class="mast-info">
-        <span class="tag">PROJECT ${index+1}</span>
-        <h3 style="margin-top:12px">${product.name}</h3>
-        <p>${product.power} telecom infrastructure package.</p>
-        <div class="details">
-          <div>Coverage<strong>${product.coverage}</strong></div>
-          <div>Project Type<strong>${product.power}</strong></div>
+
+        <h3>${product.name}</h3>
+
+        <div class="price">
+          ${formatUGX(product.price)}
         </div>
-        <div class="price">${formatUGX(product.price)}</div>
-        <button class="btn" onclick="purchaseProject('${product.name}',${product.price})">
-          Purchase Project
+
+        <button class="btn"
+        onclick="purchaseProject('${product.name}',${product.price})">
+          Purchase
         </button>
+
       </div>
     </div>
   `).join("");
