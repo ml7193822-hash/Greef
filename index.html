@@ -1,1 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ENERCON - Fully Functional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-green: #059669;
+            --dark-green: #064E3B;
+            --light-green: #10B981;
+            --orange: #F59E0B;
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #111827;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            color: var(--text-dark);
+            padding-bottom: 90px;
+        }
+
+        .app-container::-webkit-scrollbar { width: 0; }
+
+        /* =========================================
+           HEADER WITH IMAGE & ANIMATED TURBINES
+        ========================================= */
+        .header-section {
+            /* Using a beautiful wind farm image */
+            background: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+            position: relative;
+            padding: 20px;
+            height: 240px;
+            overflow: hidden;
+            border-bottom: 4px solid var(--primary-green);
+        }
+
+        /* Dark gradient overlay to make text readable */
+        .header-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(6, 78, 59, 0.8) 0%, rgba(6, 78, 59, 0.2) 100%);
+            z-index: 1;
+        }
+
+        /* Top Logo & Profile */
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-icon {
+            width: 40px; height: 40px; background: white; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--primary-green); font-size: 20px;
+        }
+        .logo-text h1 { font-size: 18px; font-weight: 800; color: white; line-height: 1; }
+        .logo-text p { font-size: 10px; color: #D1FAE5; }
+
+        .profile-icons { display: flex; align-items: center; gap: 10px; }
+        .bell-icon {
+            width: 35px; height: 35px; background: white; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--text-dark); position: relative; cursor: pointer;
+        }
+        .bell-badge {
+            position: absolute; top: -2px; right: -2px; background: #EF4444; color: white;
+            font-size: 9px; font-weight: bold; width: 16px; height: 16px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; border: 2px solid white;
+        }
+        .user-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: url('https://randomuser.me/api/portraits/men/32.jpg') center/cover;
+            border: 2px solid white; cursor: pointer;
+        }
+
+        .banner-text { position: relative; z-index: 10; margin-top: 20px; width: 60%; }
+        .banner-text h2 { font-size: 22px; font-weight: 800; color: white; line-height: 1.1; font-style: italic; }
+        .banner-text h2 span { color: var(--light-green); }
+        .banner-text p { font-size: 11px; color: #D1FAE5; margin-top: 4px; font-weight: 500; }
+
+        /* --- ANIMATED TURBINE OVERLAY (Right side) --- */
+        .live-turbine {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            width: 120px;
+            height: 150px;
+            z-index: 5;
+        }
+        .live-pole {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 6px; height: 100px; background: linear-gradient(to right, #d1d5db, #ffffff);
+            border-radius: 3px;
+        }
+        .live-blades {
+            position: absolute; top: 50px; left: 50%;
+            transform: translate(-50%, -50%); width: 100px; height: 100px;
+            animation: spin 3s linear infinite;
+        }
+        .live-blade {
+            position: absolute; top: 50%; left: 50%; width: 5px; height: 45px;
+            background: white; border-radius: 10px 10px 0 0; transform-origin: bottom center;
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+        .live-blade:nth-child(1) { transform: translate(-50%, -100%) rotate(0deg); }
+        .live-blade:nth-child(2) { transform: translate(-50%, -100%) rotate(120deg); }
+        .live-blade:nth-child(3) { transform: translate(-50%, -100%) rotate(240deg); }
+        .live-hub {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 12px; height: 12px; background: white; border-radius: 50%; z-index: 2;
+        }
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+
+        /* =========================================
+           MAIN CONTENT & CARDS
+        ========================================= */
+        .main-content { padding: 0 15px; margin-top: -25px; position: relative; z-index: 20; }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border-radius: 15px; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.3); margin-bottom: 20px;
+        }
+        .bal-left { display: flex; align-items: center; gap: 15px; color: white; }
+        .bal-icon { font-size: 30px; }
+        .bal-text h4 { font-size: 12px; opacity: 0.9; }
+        .bal-text h1 { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 8px; cursor: pointer;}
+        
+        .bal-actions { display: flex; gap: 10px; }
+        .btn-bal {
+            padding: 10px 15px; border-radius: 10px; border: none; font-weight: 700; font-size: 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-bal:active { transform: scale(0.95); }
+        .btn-dep { background: #10B981; color: white; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-wit { background: var(--orange); color: white; }
+
+        /* Stats Row */
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 25px; }
+        .stat-box {
+            background: white; border-radius: 12px; padding: 12px 5px;
+            text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s;
+        }
+        .stat-box:active { transform: scale(0.95); }
+        .stat-box i { font-size: 20px; margin-bottom: 5px; color: var(--primary-green); }
+        .stat-box p { font-size: 9px; color: var(--text-muted); font-weight: 600; line-height: 1.2; margin-bottom: 4px;}
+        .stat-box h3 { font-size: 11px; font-weight: 800; color: var(--text-dark); }
+
+        /* Products */
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .section-header h3 { font-size: 15px; font-weight: 800; }
+        .view-all { background: var(--primary-green); color: white; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: bold; cursor: pointer;}
+
+        .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .product-card { border-radius: 15px; overflow: hidden; position: relative; height: 100px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; }
+        .product-card img { width: 100%; height: 100%; object-fit: cover; }
+        .product-overlay { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 10px 8px 8px; color: white; }
+        .product-overlay h4 { font-size: 12px; font-weight: 700; }
+        .product-overlay p { font-size: 11px; color: var(--orange); font-weight: 800; }
+
+        /* Quick Links */
+        .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .q-link { background: white; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; }
+        .q-link i { font-size: 18px; color: var(--primary-green); }
+
+        /* Transactions */
+        .txn-item { background: white; border-radius: 15px; padding: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; }
+        .txn-left { display: flex; align-items: center; gap: 12px; }
+        .txn-icon { width: 40px; height: 40px; border-radius: 50%; background: #D1FAE5; color: var(--primary-green); display: flex; justify-content: center; align-items: center; font-size: 18px;}
+        .txn-text h4 { font-size: 13px; font-weight: 700; }
+        .txn-text p { font-size: 10px; color: var(--text-muted); }
+        .txn-amount { font-size: 14px; font-weight: 800; color: var(--primary-green); }
+
+        /* =========================================
+           POPUP MODALS (For buttons that don't have a page yet)
+        ========================================= */
+        .modal-overlay {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px);
+            z-index: 999; display: none; justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: white; border-radius: 20px; padding: 25px; width: 100%; max-width: 350px;
+            text-align: center; animation: popIn 0.3s ease;
+        }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .modal-icon { width: 60px; height: 60px; border-radius: 50%; background: #D1FAE5; color: var(--primary-green); font-size: 24px; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; }
+        .modal-box h2 { font-size: 20px; margin-bottom: 10px; color: var(--text-dark); }
+        .modal-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+        
+        .modal-input {
+            width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #E5E7EB;
+            font-size: 16px; margin-bottom: 15px; outline: none; font-family: 'Outfit';
+        }
+        .modal-btn {
+            width: 100%; padding: 15px; border-radius: 12px; border: none;
+            background: var(--primary-green); color: white; font-size: 16px; font-weight: 700; cursor: pointer;
+        }
+        .modal-close {
+            position: absolute; top: 15px; right: 15px; background: #F3F4F6; border: none;
+            width: 30px; height: 30px; border-radius: 50%; cursor: pointer; color: var(--text-muted);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute; bottom: 0; width: 100%; height: 75px;
+            background: var(--dark-green); display: flex; justify-content: space-around; align-items: center;
+            border-top-left-radius: 20px; border-top-right-radius: 20px; z-index: 100;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            color: #9CA3AF; font-size: 10px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: white; transform: translateY(-3px); }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Header Section -->
+    <div class="header-section">
+        
+        <div class="top-row">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="logo-text">
+                    <h1>ENERCON</h1>
+                    <p>Clean Energy. A Greener Tomorrow.</p>
+                </div>
+            </div>
+            <div class="profile-icons">
+                <div class="bell-icon" onclick="openModal('notifications')">
+                    <i class="fa-regular fa-bell"></i>
+                    <div class="bell-badge">3</div>
+                </div>
+                <div class="user-avatar" onclick="alert('Opening Profile Settings...')"></div>
+            </div>
+        </div>
+
+        <div class="banner-text">
+            <h2>Powering a<br><span>Green Future</span></h2>
+            <p>Together for a Sustainable World</p>
+        </div>
+
+        <!-- LIVE ANIMATED TURBINE -->
+        <div class="live-turbine">
+            <div class="live-pole"></div>
+            <div class="live-blades">
+                <div class="live-blade"></div>
+                <div class="live-blade"></div>
+                <div class="live-blade"></div>
+                <div class="live-hub"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        
+        <!-- Balance Card -->
+        <div class="balance-card">
+            <div class="bal-left">
+                <i class="fa-solid fa-wallet bal-icon"></i>
+                <div class="bal-text">
+                    <h4>Total Balance</h4>
+                    <h1 onclick="alert('Your balance is UGX 125,000')">UGX 125,000 <i class="fa-regular fa-eye"></i></h1>
+                </div>
+            </div>
+            <div class="bal-actions">
+                <!-- THESE OPEN THE DEPOSIT/WITHDRAW MODALS -->
+                <button class="btn-bal btn-dep" onclick="openModal('deposit')"><i class="fa-solid fa-arrow-down"></i> Deposit</button>
+                <button class="btn-bal btn-wit" onclick="openModal('withdraw')"><i class="fa-solid fa-arrow-up"></i> Withdraw</button>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-box" onclick="navigate('invest')">
+                <i class="fa-solid fa-chart-line"></i>
+                <p>Total<br>Investment</p>
+                <h3>UGX 500k</h3>
+            </div>
+            <div class="stat-box" onclick="navigate('invest')">
+                <i class="fa-solid fa-trophy"></i>
+                <p>Total<br>Earnings</p>
+                <h3>UGX 125k</h3>
+            </div>
+            <div class="stat-box" onclick="alert('Welcome bonus is UGX 25k')">
+                <i class="fa-solid fa-gift"></i>
+                <p>Welcome<br>Bonus</p>
+                <h3>UGX 25k</h3>
+            </div>
+            <div class="stat-box" onclick="alert('You have 24 active team members.')">
+                <i class="fa-solid fa-users"></i>
+                <p>Team<br>Members</p>
+                <h3>24</h3>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="section-header">
+            <h3>Our Wind Turbine Products</h3>
+            <a class="view-all" onclick="navigate('invest')">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card" onclick="alert('Viewing E-175 EP5 Details...')">
+                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=400&auto=format&fit=crop" alt="Turbine">
+                <div class="product-overlay">
+                    <h4>E-175 EP5</h4>
+                    <p>UGX 5,000,000</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="alert('Viewing E-160 EP5 Details...')">
+                <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?q=80&w=400&auto=format&fit=crop" alt="Turbine">
+                <div class="product-overlay">
+                    <h4>E-160 EP5</h4>
+                    <p>UGX 4,500,000</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+            <div class="q-link" onclick="navigate('wallet')"><i class="fa-solid fa-wallet"></i> My Wallet</div>
+            <div class="q-link" onclick="alert('Team page opening...')"><i class="fa-solid fa-users"></i> My Team</div>
+            <div class="q-link" onclick="alert('Loading transaction history...')"><i class="fa-solid fa-clock-rotate-left"></i> History</div>
+            <div class="q-link" onclick="openModal('support')"><i class="fa-solid fa-headset"></i> Support</div>
+        </div>
+
+        <!-- Transactions -->
+        <div class="section-header">
+            <h3>Recent Transactions</h3>
+            <a class="view-all" onclick="alert('Viewing all history...')">View All</a>
+        </div>
+
+        <div class="txn-item" onclick="alert('Deposit of UGX 50,000 was successful on 24 Apr 2025.')">
+            <div class="txn-left">
+                <div class="txn-icon"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="txn-text">
+                    <h4>Deposit via MTN Mobile Money</h4>
+                    <p>24 Apr 2025 • 10:30 AM</p>
+                </div>
+            </div>
+            <div class="txn-amount">+ UGX 50,000</div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav (Working Tabs) -->
+    <div class="bottom-nav">
+        <div class="nav-item active" id="nav-home" onclick="navigate('home')">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" id="nav-invest" onclick="navigate('invest')">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Invest</span>
+        </div>
+        <div class="nav-item" id="nav-wallet" onclick="navigate('wallet')">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Wallet</span>
+        </div>
+        <div class="nav-item" id="nav-profile" onclick="navigate('profile')">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <!-- =========================================
+         POPUP MODALS (Hidden by default)
+    ========================================= -->
+    
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="appModal">
+        <div class="modal-box" style="position: relative;">
+            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-icon" id="modal-icon"><i class="fa-solid fa-info"></i></div>
+            <h2 id="modal-title">Title</h2>
+            <p id="modal-text">Description</p>
+            
+            <!-- Inputs (only show for deposit/withdraw) -->
+            <div id="modal-inputs" style="display: none;">
+                <input type="number" id="amount-input" class="modal-input" placeholder="Enter Amount (UGX)">
+            </div>
+
+            <button class="modal-btn" id="modal-action-btn" onclick="handleModalAction()">Confirm</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ==========================================
+    // 1. MODAL LOGIC (For Deposit/Withdraw)
+    // ==========================================
+    const modal = document.getElementById('appModal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+    const modalInputs = document.getElementById('modal-inputs');
+    const modalIcon = document.getElementById('modal-icon');
+    const modalBtn = document.getElementById('modal-action-btn');
+    let currentAction = '';
+
+    function openModal(type) {
+        modal.classList.add('active');
+        modalInputs.style.display = 'none';
+        document.getElementById('amount-input').value = '';
+
+        if (type === 'deposit') {
+            currentAction = 'deposit';
+            modalTitle.innerText = 'Deposit Funds';
+            modalText.innerText = 'Enter the amount you want to deposit via Mobile Money.';
+            modalInputs.style.display = 'block';
+            modalIcon.innerHTML = '<i class="fa-solid fa-arrow-down"></i>';
+            modalBtn.innerText = 'Proceed to Pay';
+            modalBtn.style.background = 'var(--primary-green)';
+        } 
+        else if (type === 'withdraw') {
+            currentAction = 'withdraw';
+            modalTitle.innerText = 'Withdraw Money';
+            modalText.innerText = 'Enter the amount you want to withdraw to your phone.';
+            modalInputs.style.display = 'block';
+            modalIcon.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+            modalIcon.style.background = '#FEF3C7';
+            modalIcon.style.color = 'var(--orange)';
+            modalBtn.innerText = 'Submit Request';
+            modalBtn.style.background = 'var(--orange)';
+        }
+        else if (type === 'notifications') {
+            currentAction = 'notifications';
+            modalTitle.innerText = 'Notifications';
+            modalText.innerText = 'You have 3 new alerts:\n1. Deposit successful.\n2. Team member joined.\n3. System update tonight.';
+            modalIcon.innerHTML = '<i class="fa-regular fa-bell"></i>';
+            modalIcon.style.background = '#DBEAFE';
+            modalIcon.style.color = '#3B82F6';
+            modalBtn.innerText = 'Close';
+            modalBtn.style.background = '#3B82F6';
+        }
+        else if (type === 'support') {
+            currentAction = 'support';
+            modalTitle.innerText = 'Contact Support';
+            modalText.innerText = 'Need help? Reach us on:\nWhatsApp: +256 700 000 000\nEmail: support@enercon.com';
+            modalIcon.innerHTML = '<i class="fa-solid fa-headset"></i>';
+            modalIcon.style.background = '#F3E8FF';
+            modalIcon.style.color = '#8B5CF6';
+            modalBtn.innerText = 'Close';
+            modalBtn.style.background = '#8B5CF6';
+        }
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+    }
+
+    function handleModalAction() {
+        if (currentAction === 'deposit' || currentAction === 'withdraw') {
+            const amount = document.getElementById('amount-input').value;
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount!');
+                return;
+            }
+            if (currentAction === 'deposit') {
+                alert('Redirecting to Mobile Money gateway to deposit UGX ' + amount + '...');
+            } else {
+                alert('Withdrawal request for UGX ' + amount + ' submitted successfully!');
+            }
+        }
+        closeModal();
+    }
+
+    // ==========================================
+    // 2. BOTTOM NAVIGATION LOGIC
+    // ==========================================
+    function navigate(page) {
+        // Reset all bottom nav items
+        const navs = document.querySelectorAll('.nav-item');
+        navs.forEach(nav => nav.classList.remove('active'));
+
+        // Highlight the clicked nav
+        if (page === 'home') document.getElementById('nav-home').classList.add('active');
+        if (page === 'invest') document.getElementById('nav-invest').classList.add('active');
+        if (page === 'wallet') document.getElementById('nav-wallet').classList.add('active');
+        if (page === 'profile') document.getElementById('nav-profile').classList.add('active');
+
+        // Show an alert or scroll based on the page
+        if (page === 'invest') {
+            alert('Navigating to Investment Plans page...');
+        } else if (page === 'wallet') {
+            alert('Navigating to My Wallet page...');
+        } else if (page === 'profile') {
+            alert('Navigating to My Profile page...');
+        } else {
+            // If home, just scroll to top
+            document.querySelector('.app-container').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+</script>
+
+</body>
+</html>
