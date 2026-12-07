@@ -7,235 +7,570 @@
 <title>GREEF | Green Renewable Energy</title>
 
 <style>
-:root {
-  --cream:#FFF8D9;
-  --green:#17452F;
-  --lime:#A8E63D;
+:root{
+  --gold:#C49A35;
+  --gold-light:#F5E7BD;
+  --black:#242424;
   --white:#FFFFFF;
-  --muted:#71806F;
+  --bg:#FFFFFF;
+  --muted:#777777;
+  --border:#EEEEEE;
+  --green:#17452F;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  font-family:Arial,sans-serif;
-}
-
-body {
-  background:var(--cream);
-  color:var(--green);
-  padding-bottom:85px;
-}
-
-header {
-  background:var(--green);
-  color:white;
-  padding:24px 18px;
-  border-radius:0 0 25px 25px;
-}
-
-.logo {
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-header p {
-  font-size:12px;
-  margin-top:5px;
-  color:#d9f4cb;
-}
-
-.container {
-  padding:18px;
-}
-
-.welcome {
-  margin:10px 0 18px;
-}
-
-.welcome h2 {
-  font-size:23px;
-}
-
-.welcome p {
-  color:var(--muted);
-  margin-top:6px;
-}
-
-.balance {
-  background:var(--green);
-  color:white;
-  padding:22px;
-  border-radius:20px;
-  margin-bottom:18px;
-}
-
-.balance small {
-  color:#d9f4cb;
-}
-
-.balance h1 {
-  font-size:30px;
-  margin:10px 0;
-}
-
-.actions {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-bottom:25px;
-}
-
-.action {
-  background:var(--lime);
-  color:var(--green);
-  padding:16px;
-  border-radius:14px;
-  text-align:center;
-  font-weight:bold;
-  text-decoration:none;
-}
-
-h3 {
-  margin-bottom:15px;
-}
-
-.products {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-}
-
-.product {
-  background:white;
-  border-radius:17px;
-  overflow:hidden;
-  box-shadow:0 3px 12px #17452f12;
-}
-
-.product img {
-  width:100%;
-  height:125px;
-  object-fit:cover;
-  background:#eee;
-}
-
-.product-info {
-  padding:12px;
-}
-
-.product h4 {
-  font-size:14px;
-  min-height:34px;
-}
-
-.price {
-  font-weight:bold;
-  margin:10px 0;
-}
-
-.buy {
-  display:block;
-  width:100%;
-  border:0;
-  background:var(--green);
-  color:white;
-  padding:11px;
-  border-radius:9px;
-  font-weight:bold;
-}
-
-nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  background:var(--green);
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--black);padding-bottom:85px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:#fff;
+  padding:19px;
+  border-bottom:1px solid var(--border);
   display:flex;
-  justify-content:space-around;
-  padding:13px 4px;
-  z-index:10;
+  justify-content:space-between;
+  align-items:center;
 }
-
-nav a {
-  color:white;
-  text-decoration:none;
-  font-size:11px;
-  text-align:center;
+.logo{font-size:26px;font-weight:900;letter-spacing:2px;color:var(--black)}
+.logo span{color:var(--gold)}
+.tagline{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.5px}
+.avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--gold-light);color:#765719;
+  display:grid;place-items:center;font-weight:bold
 }
-
-nav a span {
-  display:block;
-  font-size:19px;
-  margin-bottom:4px;
+.container{max-width:760px;margin:auto;padding:17px}
+.page{display:none}
+.page.active{display:block}
+.heading{margin:12px 0 18px}
+.heading h2{font-size:23px}
+.heading p{font-size:13px;color:var(--muted);margin-top:6px}
+.hero{
+  background:linear-gradient(125deg,#292929,#51432B);
+  color:white;border-radius:19px;padding:23px;margin-bottom:17px
 }
-
+.hero small{color:#E8D5A1}
+.hero h2{font-size:24px;margin:10px 0}
+.hero p{font-size:13px;color:#eee;line-height:1.5}
+.balance{
+  border:1px solid var(--gold-light);
+  border-radius:17px;padding:19px;background:#fff;
+  margin-bottom:15px
+}
+.balance small{color:var(--muted)}
+.balance h1{font-size:30px;margin:9px 0;color:var(--black)}
+.gold-text{color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 22px}
+.stat{
+  border:1px solid var(--border);border-radius:14px;padding:16px;
+  background:white
+}
+.stat small{color:var(--muted)}
+.stat h3{font-size:21px;margin-top:9px}
+.section-title{font-size:18px;margin:23px 0 13px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{
+  border:0;background:var(--gold);color:white;
+  padding:14px;border-radius:11px;font-weight:bold
+}
+.action.outline{background:white;color:var(--gold);border:1px solid var(--gold)}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.product{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;overflow:hidden
+}
+.product img{width:100%;height:135px;object-fit:cover;background:#f3f3f3}
+.product-info{padding:12px}
+.product h4{font-size:14px;line-height:1.4;min-height:36px}
+.price{font-weight:bold;color:var(--gold);margin:9px 0}
+.buy{
+  width:100%;border:0;background:var(--gold);color:white;
+  padding:11px;border-radius:9px;font-weight:bold
+}
+.form-card{
+  background:white;border:1px solid var(--border);
+  padding:17px;border-radius:16px
+}
+.form-card label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+.form-card input,.form-card select{
+  width:100%;padding:13px;border:1px solid #ddd;
+  border-radius:9px;background:white;color:#222
+}
+.submit{
+  width:100%;padding:14px;border:0;border-radius:10px;
+  background:var(--gold);color:white;font-weight:bold;margin-top:17px
+}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+.message{display:none;padding:12px;margin-top:12px;border-radius:9px;font-size:13px}
+.success{background:#e9f5e9;color:#245b2b}
+.error{background:#ffe8e8;color:#9b2525}
+.list-item{
+  background:white;border:1px solid var(--border);
+  border-radius:13px;padding:14px;margin-bottom:10px;
+  display:flex;justify-content:space-between;gap:10px;align-items:center
+}
+.list-item p{font-size:12px;color:var(--muted);margin-top:5px}
+.amount{text-align:right;font-weight:bold;font-size:14px}
+.status{font-size:11px;display:inline-block;padding:5px 8px;border-radius:20px;background:#fff2d5;color:#8a641a;margin-top:6px}
+.empty{
+  text-align:center;padding:30px 15px;
+  color:var(--muted);border:1px dashed #ddd;border-radius:13px
+}
+.profile-line{padding:15px 0;border-bottom:1px solid var(--border)}
+.profile-line small{display:block;color:var(--muted);margin-bottom:5px}
+.profile-edit{margin-top:17px}
+nav{
+  position:fixed;bottom:0;left:0;width:100%;z-index:20;
+  background:#fff;border-top:1px solid var(--gold-light);
+  display:flex;justify-content:space-around;
+  padding:10px 2px calc(10px + env(safe-area-inset-bottom))
+}
+nav button{
+  border:0;background:none;color:#777;
+  font-size:10px;min-width:14%
+}
+nav button span{display:block;font-size:19px;margin-bottom:4px}
+nav button.active{color:var(--gold);font-weight:bold}
+footer{text-align:center;color:#999;font-size:11px;padding:20px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">GREEF</div>
-  <p>GREEN RENEWABLE ENERGY & INFRASTRUCTURE</p>
+  <div>
+    <div class="logo">GREEF<span>.</span></div>
+    <div class="tagline">GREEN RENEWABLE ENERGY & INFRASTRUCTURE</div>
+  </div>
+  <div class="avatar" id="headerAvatar">G</div>
 </header>
 
 <div class="container">
 
-  <section class="welcome">
-    <h2>Welcome Back 👋</h2>
-    <p>Explore our cleaning equipment projects.</p>
-  </section>
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+  <div class="heading">
+    <h2>Welcome, <span id="welcomeName">Member</span> 👋</h2>
+    <p>Welcome to your GREEF business dashboard.</p>
+  </div>
 
-  <section class="balance">
+  <div class="hero">
+    <small>GREEF CLEANING EQUIPMENT</small>
+    <h2>Smarter Cleaning.<br>Better Living.</h2>
+    <p>Explore our range of professional cleaning machines and equipment.</p>
+  </div>
+
+  <div class="balance">
     <small>MY WALLET BALANCE</small>
-    <h1>UGX 0</h1>
-    <small>Account overview</small>
-  </section>
-
-  <div class="actions">
-    <a class="action" href="#deposit">＋ Deposit</a>
-    <a class="action" href="#withdraw">↗ Withdraw</a>
+    <h1 id="walletBalance">UGX 0</h1>
+    <div class="actions">
+      <button class="action" onclick="showPage('deposit')">＋ Deposit</button>
+      <button class="action outline" onclick="showPage('withdraw')">Withdraw</button>
+    </div>
   </div>
 
-  <h3>Cleaning Machines</h3>
-
-  <div class="products">
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=600" alt="Cleaning machine">
-      <div class="product-info">
-        <h4>Floor Cleaning Machine</h4>
-        <div class="price">UGX 10,000</div>
-        <button class="buy" onclick="alert('Connect your purchase system to continue')">Purchase</button>
-      </div>
+  <div class="stats">
+    <div class="stat">
+      <small>My Purchases</small>
+      <h3 id="purchaseCount">0</h3>
     </div>
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600" alt="Cleaning equipment">
-      <div class="product-info">
-        <h4>Professional Cleaner</h4>
-        <div class="price">UGX 20,000</div>
-        <button class="buy" onclick="alert('Connect your purchase system to continue')">Purchase</button>
-      </div>
+    <div class="stat">
+      <small>Deposit Requests</small>
+      <h3 id="depositCount">0</h3>
     </div>
-
+    <div class="stat">
+      <small>Withdrawal Requests</small>
+      <h3 id="withdrawCount">0</h3>
+    </div>
+    <div class="stat">
+      <small>Total Transactions</small>
+      <h3 id="historyCount">0</h3>
+    </div>
   </div>
+
+  <h3 class="section-title">Explore Machines</h3>
+  <div class="products" id="featuredProducts"></div>
+  <footer>GREEF © 2026. All rights reserved.</footer>
+</section>
+
+<!-- DEPOSIT -->
+<section class="page" id="deposit">
+  <div class="heading">
+    <h2>Deposit Funds</h2>
+    <p>Submit your mobile money deposit details.</p>
+  </div>
+  <div class="form-card">
+    <form id="depositForm">
+      <label>Deposit Amount (UGX)</label>
+      <input type="number" id="depositAmount" min="1" placeholder="Enter amount" required>
+
+      <label>Payment Method</label>
+      <select id="depositMethod" required>
+        <option value="">Select payment method</option>
+        <option>MTN Mobile Money</option>
+        <option>Airtel Money</option>
+      </select>
+
+      <label>Your Phone Number</label>
+      <input type="tel" id="depositPhone" placeholder="07XXXXXXXX" required>
+
+      <label>Transaction ID / Reference</label>
+      <input type="text" id="depositReference" placeholder="Enter transaction reference" required>
+
+      <button class="submit" type="submit">Submit Deposit Request</button>
+      <div class="message success" id="depositMessage"></div>
+    </form>
+    <p class="note">Your deposit request will remain pending until it is verified by the administrator. Submitting a request does not add money to your wallet.</p>
+  </div>
+</section>
+
+<!-- WITHDRAW -->
+<section class="page" id="withdraw">
+  <div class="heading">
+    <h2>Withdraw Funds</h2>
+    <p>Submit a withdrawal request.</p>
+  </div>
+  <div class="form-card">
+    <form id="withdrawForm">
+      <label>Withdrawal Amount (UGX)</label>
+      <input type="number" id="withdrawAmount" min="1" placeholder="Enter amount" required>
+
+      <label>Payment Network</label>
+      <select id="withdrawMethod" required>
+        <option value="">Select network</option>
+        <option>MTN Mobile Money</option>
+        <option>Airtel Money</option>
+      </select>
+
+      <label>Receiving Phone Number</label>
+      <input type="tel" id="withdrawPhone" placeholder="07XXXXXXXX" required>
+
+      <button class="submit" type="submit">Submit Withdrawal Request</button>
+      <div class="message success" id="withdrawMessage"></div>
+    </form>
+    <p class="note">Withdrawal requests are pending until reviewed and approved. This demo does not send actual payments.</p>
+  </div>
+</section>
+
+<!-- MACHINES -->
+<section class="page" id="machines">
+  <div class="heading">
+    <h2>Our Machines</h2>
+    <p>Explore professional cleaning equipment.</p>
+  </div>
+  <div class="products" id="allProducts"></div>
+</section>
+
+<!-- MY PURCHASES -->
+<section class="page" id="purchases">
+  <div class="heading">
+    <h2>My Purchases</h2>
+    <p>View the machines you have purchased.</p>
+  </div>
+  <div id="purchaseList"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="history">
+  <div class="heading">
+    <h2>Transaction History</h2>
+    <p>Your deposit, withdrawal and purchase records.</p>
+  </div>
+  <div id="historyList"></div>
+</section>
+
+<!-- ACCOUNT -->
+<section class="page" id="account">
+  <div class="heading">
+    <h2>My Account</h2>
+    <p>Manage your account information.</p>
+  </div>
+  <div class="form-card">
+    <div class="profile-line">
+      <small>Full Name</small>
+      <strong id="profileName">GREEF Member</strong>
+    </div>
+    <div class="profile-line">
+      <small>Email Address</small>
+      <strong id="profileEmail">Not provided</strong>
+    </div>
+    <div class="profile-line">
+      <small>Phone Number</small>
+      <strong id="profilePhone">Not provided</strong>
+    </div>
+
+    <form id="profileForm" class="profile-edit">
+      <label>Full Name</label>
+      <input id="editName" type="text" placeholder="Your full name" required>
+      <label>Email Address</label>
+      <input id="editEmail" type="email" placeholder="Your email">
+      <label>Phone Number</label>
+      <input id="editPhone" type="tel" placeholder="Your phone number">
+      <button class="submit" type="submit">Save Account Details</button>
+      <div class="message success" id="profileMessage">Account details saved.</div>
+    </form>
+  </div>
+</section>
 
 </div>
 
 <nav>
-  <a href="#"><span>⌂</span>Home</a>
-  <a href="#projects"><span>▣</span>Projects</a>
-  <a href="#deposit"><span>＋</span>Deposit</a>
-  <a href="#history"><span>◷</span>History</a>
-  <a href="#account"><span>☻</span>Account</a>
+  <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
+  <button data-page="machines" onclick="showPage('machines')"><span>▣</span>Machines</button>
+  <button data-page="deposit" onclick="showPage('deposit')"><span>＋</span>Deposit</button>
+  <button data-page="purchases" onclick="showPage('purchases')"><span>🛒</span>Purchases</button>
+  <button data-page="account" onclick="showPage('account')"><span>☻</span>Account</button>
 </nav>
+
+<script>
+const products = [
+  {
+    id:1,
+    name:"Industrial Floor Scrubber",
+    price:10000,
+    image:"https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=700"
+  },
+  {
+    id:2,
+    name:"Wet & Dry Vacuum Cleaner",
+    price:20000,
+    image:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700"
+  },
+  {
+    id:3,
+    name:"Professional Carpet Cleaner",
+    price:50000,
+    image:"https://images.unsplash.com/photo-1558317374-067fb5f30001?w=700"
+  },
+  {
+    id:4,
+    name:"Commercial Pressure Washer",
+    price:100000,
+    image:"https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=700"
+  },
+  {
+    id:5,
+    name:"Ride-On Floor Scrubber",
+    price:150000,
+    image:"https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?w=700"
+  },
+  {
+    id:6,
+    name:"Commercial Cleaning Machine",
+    price:200000,
+    image:"https://images.unsplash.com/photo-1563453392212-326f5e854473?w=700"
+  }
+];
+
+const money = n => "UGX " + Number(n || 0).toLocaleString("en-US");
+
+function getData(key, fallback){
+  try {
+    return JSON.parse(localStorage.getItem("greef_" + key)) ?? fallback;
+  } catch(e) {
+    return fallback;
+  }
+}
+
+function saveData(key,value){
+  localStorage.setItem("greef_" + key,JSON.stringify(value));
+}
+
+let wallet = Number(getData("wallet",0));
+let deposits = getData("deposits",[]);
+let withdrawals = getData("withdrawals",[]);
+let purchases = getData("purchases",[]);
+let history = getData("history",[]);
+let profile = getData("profile",{
+  name:"GREEF Member",email:"",phone:""
+});
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+
+  render();
+  window.scrollTo(0,0);
+}
+
+function productCard(p){
+  return `
+    <div class="product">
+      <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">
+      <div class="product-info">
+        <h4>${p.name}</h4>
+        <div class="price">${money(p.price)}</div>
+        <button class="buy" onclick="buyProduct(${p.id})">Purchase</button>
+      </div>
+    </div>`;
+}
+
+function buyProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+
+  if(wallet<p.price){
+    alert("Insufficient wallet balance. Please deposit funds first.");
+    showPage("deposit");
+    return;
+  }
+
+  if(!confirm("Purchase "+p.name+" for "+money(p.price)+"?"))return;
+
+  wallet-=p.price;
+  const item={
+    id:Date.now(),product:p.name,price:p.price,
+    date:new Date().toLocaleString()
+  };
+
+  purchases.unshift(item);
+  history.unshift({
+    type:"Purchase",description:p.name,
+    amount:p.price,date:item.date,status:"Completed"
+  });
+
+  saveAll();
+  render();
+  alert("Purchase recorded successfully.");
+  showPage("purchases");
+}
+
+function saveAll(){
+  saveData("wallet",wallet);
+  saveData("deposits",deposits);
+  saveData("withdrawals",withdrawals);
+  saveData("purchases",purchases);
+  saveData("history",history);
+  saveData("profile",profile);
+}
+
+document.getElementById("depositForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const amount=Number(document.getElementById("depositAmount").value);
+  const method=document.getElementById("depositMethod").value;
+  const phone=document.getElementById("depositPhone").value.trim();
+  const reference=document.getElementById("depositReference").value.trim();
+
+  if(amount<=0)return;
+
+  if(deposits.some(d=>d.reference.toLowerCase()===reference.toLowerCase())){
+    alert("This transaction reference has already been submitted.");
+    return;
+  }
+
+  const item={
+    id:Date.now(),amount,method,phone,reference,
+    status:"Pending",date:new Date().toLocaleString()
+  };
+
+  deposits.unshift(item);
+  history.unshift({
+    type:"Deposit",description:method+" - "+reference,
+    amount,date:item.date,status:"Pending"
+  });
+
+  saveAll();
+  this.reset();
+  document.getElementById("depositMessage").style.display="block";
+  document.getElementById("depositMessage").textContent=
+    "Deposit request submitted. Waiting for administrator verification.";
+  render();
+});
+
+document.getElementById("withdrawForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const amount=Number(document.getElementById("withdrawAmount").value);
+  const method=document.getElementById("withdrawMethod").value;
+  const phone=document.getElementById("withdrawPhone").value.trim();
+
+  if(amount<=0)return;
+
+  const item={
+    id:Date.now(),amount,method,phone,
+    status:"Pending",date:new Date().toLocaleString()
+  };
+
+  withdrawals.unshift(item);
+  history.unshift({
+    type:"Withdrawal",description:method+" - "+phone,
+    amount,date:item.date,status:"Pending"
+  });
+
+  saveAll();
+  this.reset();
+  document.getElementById("withdrawMessage").style.display="block";
+  document.getElementById("withdrawMessage").textContent=
+    "Withdrawal request submitted for review.";
+  render();
+});
+
+document.getElementById("profileForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  profile={
+    name:document.getElementById("editName").value.trim(),
+    email:document.getElementById("editEmail").value.trim(),
+    phone:document.getElementById("editPhone").value.trim()
+  };
+
+  saveAll();
+  document.getElementById("profileMessage").style.display="block";
+  render();
+});
+
+function render(){
+  document.getElementById("walletBalance").textContent=money(wallet);
+  document.getElementById("purchaseCount").textContent=purchases.length;
+  document.getElementById("depositCount").textContent=deposits.length;
+  document.getElementById("withdrawCount").textContent=withdrawals.length;
+  document.getElementById("historyCount").textContent=history.length;
+
+  document.getElementById("welcomeName").textContent=
+    profile.name.split(" ")[0] || "Member";
+  document.getElementById("headerAvatar").textContent=
+    (profile.name[0] || "G").toUpperCase();
+
+  document.getElementById("profileName").textContent=profile.name;
+  document.getElementById("profileEmail").textContent=profile.email || "Not provided";
+  document.getElementById("profilePhone").textContent=profile.phone || "Not provided";
+
+  document.getElementById("editName").value=profile.name;
+  document.getElementById("editEmail").value=profile.email;
+  document.getElementById("editPhone").value=profile.phone;
+
+  document.getElementById("featuredProducts").innerHTML=
+    products.slice(0,2).map(productCard).join("");
+
+  document.getElementById("allProducts").innerHTML=
+    products.map(productCard).join("");
+
+  document.getElementById("purchaseList").innerHTML=
+    purchases.length ? purchases.map(p=>`
+      <div class="list-item">
+        <div><strong>${p.product}</strong><p>${p.date}</p></div>
+        <div class="amount">${money(p.price)}<br><span class="status">Purchased</span></div>
+      </div>`).join("") :
+    '<div class="empty">You have not purchased any machines yet.</div>';
+
+  document.getElementById("historyList").innerHTML=
+    history.length ? history.map(h=>`
+      <div class="list-item">
+        <div><strong>${h.type}</strong><p>${h.description}</p><p>${h.date}</p></div>
+        <div class="amount">${money(h.amount)}<br><span class="status">${h.status}</span></div>
+      </div>`).join("") :
+    '<div class="empty">No transaction history available.</div>';
+}
+
+render();
+</script>
 
 </body>
 </html>
+
 
 
 
