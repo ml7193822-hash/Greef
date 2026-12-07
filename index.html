@@ -1,1 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GREEF - Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- COLORS BASED ON THE SCREENSHOT --- */
+        :root {
+            --bg-color: #3b2521;        /* Dark brown background */
+            --card-light: #f8f6f0;      /* Cream/Off-white button */
+            --card-orange: #d35400;     /* Burnt orange button */
+            --text-cream: #f8f6f0;
+            --app-btn-bg: #8b6d5c;      /* Brownish app button */
+            --app-btn-icon: #7b9b4a;    /* Greenish app download section */
+            --nav-bg: #2c1b18;          /* Very dark brown for bottom nav */
+            --nav-active: #ffffff;
+            --nav-inactive: #8c7a76;
+        }
 
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Device Container */
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            color: white;
+            padding-bottom: 90px;
+        }
+
+        .app-container::-webkit-scrollbar { width: 0; }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            padding-top: 30px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* GREEF Logo circle */
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--bg-color);
+            font-size: 20px;
+            border: 2px solid #7b9b4a; /* Green accent */
+        }
+
+        .lang-btn {
+            background-color: var(--card-orange);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- Main Image Banner --- */
+        .banner-container {
+            padding: 0 15px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            /* Placeholder for the building image */
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop'); 
+            background-position: center;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 15px;
+        }
+
+        /* Small floating logo on the banner */
+        .banner-floating-logo {
+            position: absolute;
+            bottom: -15px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--bg-color);
+            font-size: 30px;
+            border: 4px solid var(--bg-color);
+            z-index: 10;
+        }
+
+        /* --- Action Buttons Grid --- */
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 0 15px;
+            margin-bottom: 20px;
+            margin-top: 25px;
+        }
+
+        .action-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            height: 65px;
+        }
+
+        .action-btn i {
+            font-size: 24px;
+        }
+
+        /* Left Side Buttons */
+        .btn-light {
+            background-color: var(--card-light);
+            color: var(--card-orange);
+        }
+
+        /* Right Side Buttons */
+        .btn-orange {
+            background-color: var(--card-orange);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- App Download Banner --- */
+        .app-banner {
+            margin: 0 15px 25px 15px;
+            display: flex;
+            height: 55px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .app-banner-text {
+            background-color: var(--app-btn-bg);
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .app-banner-icon {
+            background-color: var(--app-btn-icon);
+            width: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+            margin-left: -20px; /* Overlap effect */
+        }
+
+        /* --- Total Balance Card --- */
+        .balance-card {
+            margin: 0 15px;
+            background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop'); /* Dark texture */
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dark overlay for readability */
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .balance-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ccc;
+            background-image: url('https://randomuser.me/api/portraits/men/32.jpg');
+            background-size: cover;
+            border: 2px solid white;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .user-name i {
+            color: #7b9b4a;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .star-icon {
+            color: var(--card-orange);
+            font-size: 24px;
+        }
+
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            margin-top: -10px;
+        }
+
+        .balance-text {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 5px;
+            font-family: serif;
+            font-style: italic;
+        }
+
+        /* --- Learn More Button --- */
+        .learn-more-btn {
+            margin: 15px 15px 30px 15px;
+            background-color: #7b9b4a; /* Greenish color */
+            color: white;
+            width: calc(100% - 30px);
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: serif;
+            font-style: italic;
+            cursor: pointer;
+        }
+
+        /* --- Bottom Navigation --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 70px;
+            background-color: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--nav-inactive);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 500;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+        }
+
+        .nav-item.active {
+            color: var(--nav-active);
+        }
+
+        /* Notification Badge */
+        .nav-badge {
+            position: relative;
+        }
+
+        .nav-badge::after {
+            content: '5';
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 9px;
+            font-weight: bold;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--nav-bg);
+        }
+
+        /* Profile Image in Nav */
+        .nav-profile {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background-image: url('https://randomuser.me/api/portraits/men/32.jpg');
+            background-size: cover;
+            border: 1px solid var(--nav-active);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+            GREEF
+        </div>
+        <button class="lang-btn">
+            <i class="fa-solid fa-globe"></i> English
+        </button>
+    </div>
+
+    <!-- Main Banner Image (Building) -->
+    <div class="banner-container">
+        <!-- Using a background image in CSS for the banner, simulating the GLOBUS building -->
+        <div class="banner-img">
+            <h1 style="color: white; font-weight: 800; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); font-size: 28px; letter-spacing: 2px;">GREEF</h1>
+        </div>
+        <!-- Floating logo on bottom right of banner -->
+        <div class="banner-floating-logo">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+    </div>
+
+    <!-- Action Buttons Grid -->
+    <div class="action-grid">
+        <!-- Deposit -->
+        <button class="action-btn btn-light" onclick="alert('Deposit Page')">
+            Deposit
+            <i class="fa-solid fa-sack-dollar"></i>
+        </button>
+        
+        <!-- Withdraw -->
+        <button class="action-btn btn-orange" onclick="alert('Withdraw Page')">
+            Withdraw
+            <i class="fa-solid fa-money-bill-transfer"></i>
+        </button>
+        
+        <!-- Invite Friends -->
+        <button class="action-btn btn-light" onclick="alert('Invite Page')">
+            Invite Friends
+            <i class="fa-solid fa-envelope-open-text"></i>
+        </button>
+        
+        <!-- Agent Partnership -->
+        <button class="action-btn btn-orange" onclick="alert('Agent Page')">
+            Agent<br>Partnership
+            <i class="fa-solid fa-handshake-angle"></i>
+        </button>
+    </div>
+
+    <!-- App Download Banner -->
+    <div class="app-banner" onclick="alert('Download App')">
+        <div class="app-banner-text">APP App</div>
+        <div class="app-banner-icon">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+    </div>
+
+    <!-- Total Balance Dark Card -->
+    <div class="balance-card">
+        <div class="balance-content">
+            
+            <div class="balance-header">
+                <div class="user-info">
+                    <div class="user-avatar"></div>
+                    <div class="user-name">
+                        Lopez Glen Claudius <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <i class="fa-solid fa-star star-icon"></i>
+            </div>
+            
+            <div class="balance-text">Total Balance</div>
+            <div class="balance-amount">0</div>
+            
+        </div>
+    </div>
+
+    <!-- Learn More Button -->
+    <button class="learn-more-btn" onclick="alert('Learn More')">
+        Learn more
+    </button>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a class="nav-item">
+            <i class="fa-solid fa-clapperboard"></i>
+            <span>Reels</span>
+        </a>
+        <a class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Team</span>
+        </a>
+        <a class="nav-item">
+            <i class="fa-solid fa-store"></i>
+            <span>Shop</span>
+        </a>
+        <a class="nav-item nav-badge">
+            <i class="fa-regular fa-bell"></i>
+            <span>Alerts</span>
+        </a>
+        <a class="nav-item">
+            <div class="nav-profile"></div>
+            <span>Me</span>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
