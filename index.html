@@ -3,229 +3,593 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Investment Dashboard</title>
+<title>🎮 GameFi Investment Dashboard</title>
 <style>
   :root{
-    --bg:#0b1020; --card:#131a2e; --card2:#1a2340;
-    --text:#e8ecf8; --muted:#8a94b0;
-    --green:#22d3a6; --red:#ff5c7a; --blue:#4f8cff; --gold:#ffc94f; --purple:#a78bfa;
+    --bg:#0a0320; --bg2:#12053a;
+    --card:#1a0b40; --card2:#250f5c;
+    --border:#4a2a9e; --text:#f2ebff; --muted:#9d8bc9;
+    --neon-pink:#ff2ea6; --neon-cyan:#00e5ff; --neon-purple:#a855f7;
+    --neon-green:#22ffa7; --neon-yellow:#ffe14f; --neon-orange:#ff8b2e;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    font-family:'Segoe UI',system-ui,sans-serif;
-    background:radial-gradient(1200px 800px at 20% -10%, #1b2545 0%, var(--bg) 55%);
-    color:var(--text); min-height:100vh; padding:24px;
+    font-family:'Trebuchet MS','Segoe UI',sans-serif;
+    background:
+      radial-gradient(900px 600px at 10% -10%, #3a0f7a 0%, transparent 60%),
+      radial-gradient(800px 700px at 100% 0%, #0b3d7a 0%, transparent 55%),
+      radial-gradient(900px 900px at 50% 120%, #7a0f5c 0%, transparent 60%),
+      var(--bg);
+    color:var(--text); min-height:100vh; padding:22px; overflow-x:hidden;
   }
-  h1{font-size:22px;margin-bottom:4px}
-  .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
-  .card{
-    background:linear-gradient(160deg,var(--card),var(--card2));
-    border:1px solid #243056;border-radius:16px;padding:18px;
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
-    animation:fadeUp .6s ease both;
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(2px 2px at 70% 60%, #00e5ff, transparent),
+      radial-gradient(1px 1px at 40% 80%, #ff2ea6, transparent),
+      radial-gradient(1px 1px at 85% 15%, #fff, transparent),
+      radial-gradient(2px 2px at 55% 45%, #ffe14f, transparent);
+    animation: twinkle 4s infinite alternate; opacity:.6;
   }
-  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .card h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-  .kpi{grid-column:span 3}
-  .big{font-size:26px;font-weight:700;margin-bottom:6px}
-  .delta{font-size:13px;font-weight:600}
-  .up{color:var(--green)} .down{color:var(--red)}
-  .chart{grid-column:span 8}
-  .side{grid-column:span 4}
-  .half{grid-column:span 6}
-  .full{grid-column:span 12}
+  @keyframes twinkle{from{opacity:.3}to{opacity:.9}}
+
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    gap:14px;margin-bottom:20px;position:relative;z-index:1}
+  .logo{font-size:26px;font-weight:900;letter-spacing:1px;
+    background:linear-gradient(90deg,var(--neon-cyan),var(--neon-pink),var(--neon-yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:glow 2.5s infinite alternate}
+  @keyframes glow{
+    from{filter:drop-shadow(0 0 6px #00e5ff)}
+    to{filter:drop-shadow(0 0 14px #ff2ea6)}
+  }
+  .user-chip{display:flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--card),var(--card2));
+    border:1px solid var(--border);border-radius:999px;padding:8px 16px 8px 8px;
+    box-shadow:0 0 20px rgba(168,85,247,.35)}
+  .avatar{width:38px;height:38px;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--neon-cyan),var(--neon-pink),var(--neon-yellow),var(--neon-cyan));
+    display:flex;align-items:center;justify-content:center;
+    animation:spinBorder 4s linear infinite}
+  @keyframes spinBorder{to{transform:rotate(360deg)}}
+  .av-in{width:34px;height:34px;border-radius:50%;background:var(--card);
+    display:flex;align-items:center;justify-content:center;font-weight:900;
+    color:#0a0320;font-size:13px}
+  .user-chip small{color:var(--muted);display:block;font-size:11px}
+
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr);position:relative;z-index:1}
+  .card{background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid var(--border);border-radius:18px;padding:18px;
+    box-shadow:0 0 0 1px rgba(168,85,247,.15), 0 10px 40px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.06);
+    position:relative;overflow:hidden;animation:fadeUp .7s ease both}
+  .card::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+    background:radial-gradient(circle at 30% 30%, rgba(0,229,255,.08), transparent 45%);
+    pointer-events:none}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .card h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--neon-cyan);margin-bottom:12px;font-weight:800;
+    text-shadow:0 0 10px rgba(0,229,255,.5);
+    display:flex;align-items:center;gap:8px}
+  .kpi{grid-column:span 3} .chart{grid-column:span 8} .side{grid-column:span 4}
+  .half{grid-column:span 6} .full{grid-column:span 12}
   @media(max-width:1000px){
     .kpi{grid-column:span 6}.chart,.side,.half{grid-column:span 12}
   }
   @media(max-width:600px){.kpi{grid-column:span 12}}
+  .big{font-size:26px;font-weight:900;margin-bottom:6px;
+    background:linear-gradient(90deg,#fff,var(--neon-cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .delta{font-size:13px;font-weight:700}
+  .up{color:var(--neon-green);text-shadow:0 0 10px rgba(34,255,167,.6)}
+  .down{color:var(--neon-pink);text-shadow:0 0 10px rgba(255,46,166,.6)}
 
-  /* sparkline */
-  .spark{width:100%;height:46px;margin-top:6px}
-  .spark path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease forwards}
+  .btn{border:none;cursor:pointer;padding:11px 18px;border-radius:12px;
+    font-weight:800;font-size:13px;letter-spacing:.05em;position:relative;
+    overflow:hidden;transition:transform .15s, box-shadow .3s;text-transform:uppercase}
+  .btn:active{transform:scale(.96)}
+  .btn.pink{background:linear-gradient(135deg,var(--neon-pink),#b91c85);color:#fff;
+    box-shadow:0 0 20px rgba(255,46,166,.6)}
+  .btn.cyan{background:linear-gradient(135deg,var(--neon-cyan),#0090b8);color:#02121c;
+    box-shadow:0 0 20px rgba(0,229,255,.6)}
+  .btn.green{background:linear-gradient(135deg,var(--neon-green),#0a9c68);color:#02140d;
+    box-shadow:0 0 20px rgba(34,255,167,.6)}
+  .btn.gold{background:linear-gradient(135deg,var(--neon-yellow),#c79a00);color:#1a1200;
+    box-shadow:0 0 20px rgba(255,225,79,.6)}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:11px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-weight:700}
+  .field input,.field select{width:100%;padding:12px 14px;border-radius:12px;
+    background:#0d0529;border:1px solid var(--border);color:var(--text);
+    font-size:14px;font-weight:600;outline:none;transition:border .2s, box-shadow .2s}
+  .field input:focus,.field select:focus{border-color:var(--neon-cyan);
+    box-shadow:0 0 0 3px rgba(0,229,255,.15), 0 0 20px rgba(0,229,255,.3)}
+  .quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .quick{flex:1;min-width:60px;padding:8px;border-radius:10px;
+    background:#0d0529;border:1px solid var(--border);color:var(--neon-cyan);
+    font-weight:800;font-size:12px;cursor:pointer;transition:.2s}
+  .quick:hover{background:var(--neon-cyan);color:#0a0320;box-shadow:0 0 14px var(--neon-cyan)}
+
+  .spark{width:100%;height:46px;margin-top:8px}
+  .spark path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.8s ease forwards;
+    filter:drop-shadow(0 0 4px currentColor)}
   @keyframes draw{to{stroke-dashoffset:0}}
 
-  /* donut ring */
   .ring-wrap{display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap}
   .ring{position:relative;width:170px;height:170px}
   .ring svg{transform:rotate(-90deg)}
   .ring .center{position:absolute;inset:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
-  .ring .center b{font-size:24px;color:var(--text)}
+    align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+  .ring .center b{font-size:26px;color:#fff;text-shadow:0 0 12px var(--neon-cyan)}
   .ring circle{fill:none;stroke-width:16;stroke-linecap:round;
-    transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+    transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1);
+    filter:drop-shadow(0 0 6px currentColor)}
   .legend{display:grid;gap:10px;font-size:13px}
   .legend span{display:flex;align-items:center;gap:8px;color:var(--muted)}
-  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
 
-  /* gauge */
   .gauge{width:100%;height:120px}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-size:10px;color:var(--muted);font-weight:700}
+  .bar{width:100%;border-radius:8px 8px 0 0;height:0;
+    transition:height 1.5s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 0 12px currentColor}
 
-  /* bars */
-  .bars{display:flex;align-items:flex-end;gap:12px;height:150px;padding-top:10px}
-  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
-  .bar{width:100%;border-radius:8px 8px 0 0;height:0;transition:height 1.4s cubic-bezier(.4,0,.2,1);
-    background:linear-gradient(180deg,var(--blue),#2b4fa8)}
-
-  /* table */
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;
-    letter-spacing:.06em;padding:8px 6px;border-bottom:1px solid #243056}
-  td{padding:11px 6px;border-bottom:1px solid #1d2747}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--neon-cyan);font-weight:800;font-size:10px;
+    text-transform:uppercase;letter-spacing:.1em;padding:10px 8px;
+    border-bottom:1px solid var(--border)}
+  td{padding:12px 8px;border-bottom:1px solid #2a1a5c;font-weight:600}
   tr:last-child td{border-bottom:none}
-  .tick{display:inline-block;animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-  .pill{padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}
-  .pill.g{background:rgba(34,211,166,.15);color:var(--green)}
-  .pill.r{background:rgba(255,92,122,.15);color:var(--red)}
+  tbody tr{transition:background .2s}
+  tbody tr:hover{background:rgba(168,85,247,.1)}
+  .pill{padding:3px 10px;border-radius:999px;font-size:10px;font-weight:900;
+    text-transform:uppercase;letter-spacing:.06em;display:inline-block}
+  .pill.g{background:rgba(34,255,167,.15);color:var(--neon-green);
+    box-shadow:0 0 10px rgba(34,255,167,.4)}
+  .pill.r{background:rgba(255,46,166,.15);color:var(--neon-pink);
+    box-shadow:0 0 10px rgba(255,46,166,.4)}
+  .pill.y{background:rgba(255,225,79,.15);color:var(--neon-yellow);
+    box-shadow:0 0 10px rgba(255,225,79,.4)}
+  .pill.c{background:rgba(0,229,255,.15);color:var(--neon-cyan);
+    box-shadow:0 0 10px rgba(0,229,255,.4)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;position:relative;z-index:1}
+  .tab{padding:10px 18px;border-radius:12px;cursor:pointer;font-weight:800;font-size:12px;
+    text-transform:uppercase;letter-spacing:.06em;background:#150838;
+    border:1px solid var(--border);color:var(--muted);transition:.25s}
+  .tab:hover{color:var(--neon-cyan);border-color:var(--neon-cyan)}
+  .tab.active{background:linear-gradient(135deg,var(--neon-purple),var(--neon-pink));
+    color:#fff;border-color:transparent;box-shadow:0 0 20px rgba(168,85,247,.6)}
+  .panel{display:none;animation:fadeUp .5s ease both}
+  .panel.active{display:block}
+
+  .machines{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .machine{background:linear-gradient(160deg,#1e0b52,#2d1370);
+    border:1px solid var(--border);border-radius:16px;padding:16px;
+    position:relative;overflow:hidden;transition:.3s}
+  .machine:hover{transform:translateY(-4px);border-color:var(--neon-cyan);
+    box-shadow:0 0 30px rgba(0,229,255,.35)}
+  .machine .m-icon{font-size:40px;margin-bottom:8px;display:inline-block;
+    animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 10px currentColor)}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .machine h4{font-size:15px;margin-bottom:4px;color:#fff}
+  .machine .m-tier{font-size:10px;text-transform:uppercase;letter-spacing:.1em;
+    margin-bottom:10px;font-weight:800}
+  .machine .m-row{display:flex;justify-content:space-between;font-size:12px;
+    color:var(--muted);margin-bottom:4px}
+  .machine .m-row b{color:var(--text)}
+  .machine .buy-row{margin-top:12px}
+  .machine.t1{border-color:rgba(34,255,167,.5)} .machine.t1 .m-tier{color:var(--neon-green)}
+  .machine.t2{border-color:rgba(0,229,255,.5)}  .machine.t2 .m-tier{color:var(--neon-cyan)}
+  .machine.t3{border-color:rgba(255,225,79,.5)} .machine.t3 .m-tier{color:var(--neon-yellow)}
+  .machine.t4{border-color:rgba(255,46,166,.5)} .machine.t4 .m-tier{color:var(--neon-pink)}
+
+  .toast{position:fixed;bottom:24px;right:24px;padding:16px 22px;border-radius:14px;
+    background:linear-gradient(135deg,var(--neon-green),#0a9c68);color:#02140d;
+    font-weight:900;font-size:14px;z-index:9999;
+    box-shadow:0 0 30px rgba(34,255,167,.7);
+    transform:translateY(120px);opacity:0;transition:.4s}
+  .toast.show{transform:translateY(0);opacity:1}
+  .toast.err{background:linear-gradient(135deg,var(--neon-pink),#b91c85);color:#fff;
+    box-shadow:0 0 30px rgba(255,46,166,.7)}
+
+  .wallet-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .wstat{background:#0d0529;border:1px solid var(--border);border-radius:12px;
+    padding:10px;text-align:center}
+  .wstat small{display:block;font-size:10px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+  .wstat b{font-size:16px;color:var(--neon-cyan)}
+  .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--neon-green);box-shadow:0 0 10px var(--neon-green);
+    animation:pulse 1.4s infinite;vertical-align:middle;margin-right:6px}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:#0a0320}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--neon-purple),var(--neon-pink));
+    border-radius:99px}
 </style>
 </head>
 <body>
 
-<h1>📈 Investment Dashboard</h1>
-<p class="sub">Live • <span id="clock"></span> • demo data, auto-updating</p>
-
-<div class="grid">
-
-  <!-- KPI CARDS -->
-  <div class="card kpi">
-    <h3>Total Portfolio</h3>
-    <div class="big" id="kpi-total">$0</div>
-    <div class="delta up" id="kpi-total-d">▲ 0.00%</div>
-    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
-      <path stroke="var(--green)" d="M0,30 L12,26 L24,28 L36,20 L48,22 L60,14 L72,16 L84,8 L100,10"/>
-    </svg>
+<header>
+  <div class="logo">⚡ GAMEFI VAULT</div>
+  <div class="user-chip">
+    <div class="avatar"><div class="av-in">P1</div></div>
+    <div>
+      <b>Player_One</b>
+      <small id="clock">--:--:--</small>
+    </div>
   </div>
+</header>
 
-  <div class="card kpi">
-    <h3>Today's P&L</h3>
-    <div class="big" id="kpi-pnl">$0</div>
-    <div class="delta up">▲ vs yesterday</div>
-    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
-      <path stroke="var(--blue)" d="M0,20 L14,24 L28,16 L42,22 L56,12 L70,18 L84,6 L100,14"/>
-    </svg>
-  </div>
+<div class="tabs">
+  <div class="tab active" data-tab="home">🏠 Home</div>
+  <div class="tab" data-tab="deposit">💰 Deposit</div>
+  <div class="tab" data-tab="withdraw">💸 Withdrawals</div>
+  <div class="tab" data-tab="history">📜 History</div>
+  <div class="tab" data-tab="account">👤 Account</div>
+  <div class="tab" data-tab="purchases">🛒 My Purchases</div>
+  <div class="tab" data-tab="machines">🎰 Machines</div>
+</div>
 
-  <div class="card kpi">
-    <h3>Cash Balance</h3>
-    <div class="big" id="kpi-cash">$0</div>
-    <div class="delta" style="color:var(--muted)">2.4% yield</div>
-    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
-      <path stroke="var(--gold)" d="M0,28 L12,25 L24,27 L36,24 L48,26 L60,22 L72,24 L84,20 L100,22"/>
-    </svg>
-  </div>
+<!-- ══════════════ HOME ══════════════ -->
+<div class="panel active" id="panel-home">
+  <div class="grid">
+    <div class="card kpi">
+      <h3>💎 Total Portfolio</h3>
+      <div class="big" id="kpi-total">$0</div>
+      <div class="delta up" id="kpi-total-d">▲ 0.00%</div>
+      <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
+        <path stroke="var(--neon-green)" d="M0,30 L12,26 L24,28 L36,20 L48,22 L60,14 L72,16 L84,8 L100,10"/>
+      </svg>
+    </div>
+    <div class="card kpi">
+      <h3>🔥 Today's P&L</h3>
+      <div class="big" id="kpi-pnl">$0</div>
+      <div class="delta up">▲ vs yesterday</div>
+      <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
+        <path stroke="var(--neon-cyan)" d="M0,20 L14,24 L28,16 L42,22 L56,12 L70,18 L84,6 L100,14"/>
+      </svg>
+    </div>
+    <div class="card kpi">
+      <h3>🪙 Cash Balance</h3>
+      <div class="big" id="kpi-cash">$0</div>
+      <div class="delta" style="color:var(--muted)">2.4% yield</div>
+      <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
+        <path stroke="var(--neon-yellow)" d="M0,28 L12,25 L24,27 L36,24 L48,26 L60,22 L72,24 L84,20 L100,22"/>
+      </svg>
+    </div>
+    <div class="card kpi">
+      <h3>⚡ Risk Score</h3>
+      <div class="big">Moderate</div>
+      <div class="delta" style="color:var(--muted)">Volatility 12.6%</div>
+      <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
+        <path stroke="var(--neon-purple)" d="M0,18 L10,26 L20,14 L30,24 L40,12 L50,22 L60,10 L70,20 L80,14 L90,24 L100,16"/>
+      </svg>
+    </div>
 
-  <div class="card kpi">
-    <h3>Risk Score</h3>
-    <div class="big" id="kpi-risk">Moderate</div>
-    <div class="delta" style="color:var(--muted)">Volatility 12.6%</div>
-    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
-      <path stroke="var(--purple)" d="M0,18 L10,26 L20,14 L30,24 L40,12 L50,22 L60,10 L70,20 L80,14 L90,24 L100,16"/>
-    </svg>
-  </div>
+    <div class="card chart">
+      <h3>📈 Portfolio Performance (90 days)</h3>
+      <svg id="area" width="100%" height="250" viewBox="0 0 700 250" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00e5ff" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00e5ff"/>
+            <stop offset="50%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#ff2ea6"/>
+          </linearGradient>
+        </defs>
+        <g id="grid-lines"></g>
+        <path id="area-fill" fill="url(#ag)"/>
+        <path id="area-line" fill="none" stroke="url(#lg)" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <circle id="area-dot" r="6" fill="#fff" stroke="#00e5ff" stroke-width="3"/>
+      </svg>
+    </div>
 
-  <!-- MAIN AREA CHART -->
-  <div class="card chart">
-    <h3>Portfolio Performance (90 days)</h3>
-    <svg id="area" width="100%" height="250" viewBox="0 0 700 250" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#4f8cff" stop-opacity=".45"/>
-          <stop offset="100%" stop-color="#4f8cff" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <g id="grid-lines"></g>
-      <path id="area-fill" fill="url(#ag)"/>
-      <path id="area-line" fill="none" stroke="#4f8cff" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round"/>
-      <circle id="area-dot" r="5" fill="#fff" stroke="#4f8cff" stroke-width="3"/>
-    </svg>
-  </div>
-
-  <!-- ALLOCATION DONUT -->
-  <div class="card side">
-    <h3>Asset Allocation</h3>
-    <div class="ring-wrap">
-      <div class="ring">
-        <svg width="170" height="170" viewBox="0 0 170 170">
-          <circle cx="85" cy="85" r="68" stroke="#1e2949"/>
-          <circle class="seg" cx="85" cy="85" r="68" stroke="var(--blue)"   data-pct="45"/>
-          <circle class="seg" cx="85" cy="85" r="68" stroke="var(--green)"  data-pct="30" data-off="45"/>
-          <circle class="seg" cx="85" cy="85" r="68" stroke="var(--gold)"   data-pct="15" data-off="75"/>
-          <circle class="seg" cx="85" cy="85" r="68" stroke="var(--purple)" data-pct="10" data-off="90"/>
-        </svg>
-        <div class="center"><b>100%</b>invested</div>
+    <div class="card side">
+      <h3>🎯 Asset Allocation</h3>
+      <div class="ring-wrap">
+        <div class="ring">
+          <svg width="170" height="170" viewBox="0 0 170 170">
+            <circle cx="85" cy="85" r="68" stroke="#1e0b52"/>
+            <circle class="seg" cx="85" cy="85" r="68" stroke="var(--neon-cyan)"   data-pct="45"/>
+            <circle class="seg" cx="85" cy="85" r="68" stroke="var(--neon-green)"  data-pct="30" data-off="45"/>
+            <circle class="seg" cx="85" cy="85" r="68" stroke="var(--neon-yellow)" data-pct="15" data-off="75"/>
+            <circle class="seg" cx="85" cy="85" r="68" stroke="var(--neon-pink)"   data-pct="10" data-off="90"/>
+          </svg>
+          <div class="center"><b>100%</b>invested</div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--neon-cyan);color:var(--neon-cyan)"></i>Equities — 45%</span>
+          <span><i class="dot" style="background:var(--neon-green);color:var(--neon-green)"></i>Bonds — 30%</span>
+          <span><i class="dot" style="background:var(--neon-yellow);color:var(--neon-yellow)"></i>Gold — 15%</span>
+          <span><i class="dot" style="background:var(--neon-pink);color:var(--neon-pink)"></i>Crypto — 10%</span>
+        </div>
       </div>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--blue)"></i>Equities — 45%</span>
-        <span><i class="dot" style="background:var(--green)"></i>Bonds — 30%</span>
-        <span><i class="dot" style="background:var(--gold)"></i>Gold — 15%</span>
-        <span><i class="dot" style="background:var(--purple)"></i>Crypto — 10%</span>
+    </div>
+
+    <div class="card half">
+      <h3>🏆 Goal — Retirement Fund</h3>
+      <svg class="gauge" viewBox="0 0 300 130">
+        <defs>
+          <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22ffa7"/>
+            <stop offset="50%" stop-color="#00e5ff"/>
+            <stop offset="100%" stop-color="#ff2ea6"/>
+          </linearGradient>
+        </defs>
+        <path d="M30,120 A120,120 0 0 1 270,120" fill="none" stroke="#1e0b52" stroke-width="18" stroke-linecap="round"/>
+        <path id="gauge-fill" d="M30,120 A120,120 0 0 1 270,120" fill="none" stroke="url(#gg)"
+              stroke-width="18" stroke-linecap="round"
+              stroke-dasharray="377" stroke-dashoffset="377"
+              style="transition:stroke-dashoffset 2s ease;filter:drop-shadow(0 0 8px #00e5ff)"/>
+        <text x="150" y="95" text-anchor="middle" fill="#fff" font-size="26" font-weight="900" id="gauge-txt">0%</text>
+        <text x="150" y="118" text-anchor="middle" fill="#9d8bc9" font-size="12">$680k of $1M</text>
+      </svg>
+    </div>
+
+    <div class="card half">
+      <h3>📊 Monthly Returns (%)</h3>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="card full">
+      <h3><span class="pulse"></span>Top Holdings</h3>
+      <table>
+        <thead><tr><th>Asset</th><th>Shares</th><th>Price</th><th>Value</th><th>Change</th><th>Status</th></tr></thead>
+        <tbody id="holdings"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DEPOSIT ══════════════ -->
+<div class="panel" id="panel-deposit">
+  <div class="grid">
+    <div class="card half">
+      <h3>💰 Deposit Funds</h3>
+      <div class="wallet-stats">
+        <div class="wstat"><small>Wallet</small><b id="dp-wallet">$0</b></div>
+        <div class="wstat"><small>Min</small><b>$50</b></div>
+        <div class="wstat"><small>Fee</small><b>0%</b></div>
+      </div>
+      <div class="field">
+        <label>Amount (USD)</label>
+        <input id="dp-amount" type="number" placeholder="Enter amount" min="50">
+      </div>
+      <div class="quick-row">
+        <button class="quick" onclick="setAmount('dp-amount',100)">$100</button>
+        <button class="quick" onclick="setAmount('dp-amount',500)">$500</button>
+        <button class="quick" onclick="setAmount('dp-amount',1000)">$1K</button>
+        <button class="quick" onclick="setAmount('dp-amount',5000)">$5K</button>
+      </div>
+      <div class="field">
+        <label>Payment Method</label>
+        <select id="dp-method">
+          <option>💳 Credit / Debit Card</option>
+          <option>🏦 Bank Transfer</option>
+          <option>₿ Crypto (BTC/ETH/USDT)</option>
+          <option>🅿️ PayPal</option>
+        </select>
+      </div>
+      <button class="btn green" style="width:100%" onclick="doDeposit()">⚡ Deposit Now</button>
+    </div>
+    <div class="card half">
+      <h3>ℹ️ Deposit Info</h3>
+      <p style="color:var(--muted);font-size:14px;line-height:1.9">
+        • Instant processing for cards & crypto<br>
+        • Bank transfers take 1–3 business days<br>
+        • No deposit fees on your first 10 deposits<br>
+        • Minimum deposit: <b style="color:var(--neon-cyan)">$50</b><br>
+        • Daily limit: <b style="color:var(--neon-cyan)">$50,000</b><br>
+        • All funds are FDIC-insured up to $250k
+      </p>
+      <div style="margin-top:16px;padding:14px;border-radius:12px;
+        background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(168,85,247,.15));
+        border:1px solid var(--border);font-size:13px">
+        🎁 <b style="color:var(--neon-yellow)">Bonus:</b> Deposit $1,000+ today and get
+        <b style="color:var(--neon-green)">+5% instant match</b>
       </div>
     </div>
   </div>
-
-  <!-- GAUGE -->
-  <div class="card half">
-    <h3>Goal Progress — Retirement Fund</h3>
-    <svg class="gauge" viewBox="0 0 300 130">
-      <defs>
-        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#22d3a6"/>
-          <stop offset="50%" stop-color="#4f8cff"/>
-          <stop offset="100%" stop-color="#a78bfa"/>
-        </linearGradient>
-      </defs>
-      <path d="M30,120 A120,120 0 0 1 270,120" fill="none" stroke="#1e2949" stroke-width="18" stroke-linecap="round"/>
-      <path id="gauge-fill" d="M30,120 A120,120 0 0 1 270,120" fill="none" stroke="url(#gg)"
-            stroke-width="18" stroke-linecap="round"
-            stroke-dasharray="377" stroke-dashoffset="377"
-            style="transition:stroke-dashoffset 1.8s ease"/>
-      <text x="150" y="95" text-anchor="middle" fill="#e8ecf8" font-size="26" font-weight="700" id="gauge-txt">0%</text>
-      <text x="150" y="118" text-anchor="middle" fill="#8a94b0" font-size="12">$680k of $1M</text>
-    </svg>
-  </div>
-
-  <!-- BARS -->
-  <div class="card half">
-    <h3>Monthly Returns (%)</h3>
-    <div class="bars" id="bars"></div>
-  </div>
-
-  <!-- HOLDINGS TABLE -->
-  <div class="card full">
-    <h3>Top Holdings <span class="tick" style="color:var(--green)">●</span></h3>
-    <table>
-      <thead>
-        <tr><th>Asset</th><th>Shares</th><th>Price</th><th>Value</th><th>Change</th><th>Trend</th></tr>
-      </thead>
-      <tbody id="holdings"></tbody>
-    </table>
-  </div>
-
 </div>
 
+<!-- ══════════════ WITHDRAW ══════════════ -->
+<div class="panel" id="panel-withdraw">
+  <div class="grid">
+    <div class="card half">
+      <h3>💸 Withdraw Funds</h3>
+      <div class="wallet-stats">
+        <div class="wstat"><small>Available</small><b id="wd-avail">$0</b></div>
+        <div class="wstat"><small>Min</small><b>$25</b></div>
+        <div class="wstat"><small>Fee</small><b>1.5%</b></div>
+      </div>
+      <div class="field">
+        <label>Amount (USD)</label>
+        <input id="wd-amount" type="number" placeholder="Enter amount" min="25">
+      </div>
+      <div class="quick-row">
+        <button class="quick" onclick="setAmount('wd-amount',100)">$100</button>
+        <button class="quick" onclick="setAmount('wd-amount',500)">$500</button>
+        <button class="quick" onclick="withdrawAll()">MAX</button>
+      </div>
+      <div class="field">
+        <label>Withdraw To</label>
+        <select id="wd-method">
+          <option>🏦 Bank Account (****4821)</option>
+          <option>₿ Crypto Wallet</option>
+          <option>🅿️ PayPal</option>
+        </select>
+      </div>
+      <button class="btn pink" style="width:100%" onclick="doWithdraw()">💸 Withdraw</button>
+    </div>
+    <div class="card half">
+      <h3>⚠️ Withdrawal Rules</h3>
+      <p style="color:var(--muted);font-size:14px;line-height:1.9">
+        • Minimum withdrawal: <b style="color:var(--neon-pink)">$25</b><br>
+        • Processing: 1–24 hours (crypto instant)<br>
+        • Fee: <b style="color:var(--neon-pink)">1.5%</b> per withdrawal<br>
+        • Bank withdrawals: 2–5 business days<br>
+        • Max per day: <b style="color:var(--neon-pink)">$25,000</b><br>
+        • KYC verification required for $1,000+
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ HISTORY ══════════════ -->
+<div class="panel" id="panel-history">
+  <div class="card full">
+    <h3>📜 Transaction History</h3>
+    <table>
+      <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody id="history-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ ACCOUNT ══════════════ -->
+<div class="panel" id="panel-account">
+  <div class="grid">
+    <div class="card half">
+      <h3>👤 Account Profile</h3>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
+        <div class="avatar" style="width:70px;height:70px">
+          <div class="av-in" style="width:64px;height:64px;font-size:22px">P1</div>
+        </div>
+        <div>
+          <div style="font-size:20px;font-weight:900;color:#fff">Player_One</div>
+          <div style="font-size:12px;color:var(--muted)">VIP Level <b style="color:var(--neon-yellow)">⭐ Gold III</b></div>
+          <div style="font-size:12px;color:var(--muted)">Joined: Jan 12, 2024</div>
+        </div>
+      </div>
+      <div class="field"><label>Full Name</label><input value="Jordan Player" readonly></div>
+      <div class="field"><label>Email</label><input value="player1@gamefi.io" readonly></div>
+      <div class="field"><label>Phone</label><input value="+1 (555) 018-2288" readonly></div>
+      <div class="field"><label>Country</label><input value="United States 🇺🇸" readonly></div>
+      <button class="btn cyan" style="width:100%" onclick="toast('✅ Profile edit coming soon')">✏️ Edit Profile</button>
+    </div>
+    <div class="card half">
+      <h3>🛡️ Account Stats & Security</h3>
+      <div class="wallet-stats">
+        <div class="wstat"><small>Level</small><b>12</b></div>
+        <div class="wstat"><small>XP</small><b>4,820</b></div>
+        <div class="wstat"><small>Streak</small><b>37d</b></div>
+      </div>
+      <p style="color:var(--muted);font-size:14px;line-height:2">
+        <span class="pulse"></span><b style="color:var(--neon-green)">2FA Enabled</b><br>
+        <span class="pulse"></span><b style="color:var(--neon-green)">KYC Verified</b><br>
+        <span class="pulse"></span><b style="color:var(--neon-green)">Email Verified</b><br>
+        <span class="pulse" style="background:var(--neon-yellow);box-shadow:0 0 10px var(--neon-yellow)"></span>
+        <b style="color:var(--neon-yellow)">Withdrawal Whitelist: OFF</b>
+      </p>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn cyan" onclick="toast('🔐 2FA settings opened')">🔐 2FA</button>
+        <button class="btn gold" onclick="toast('🔑 Password change requested')">🔑 Password</button>
+        <button class="btn pink" onclick="toast('⚠️ Contact support for full deletion')">🗑️ Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MY PURCHASES ══════════════ -->
+<div class="panel" id="panel-purchases">
+  <div class="card full">
+    <h3>🛒 My Purchases</h3>
+    <table>
+      <thead><tr><th>Order ID</th><th>Machine</th><th>Date</th><th>Price</th><th>Daily Yield</th><th>Status</th></tr></thead>
+      <tbody id="purchases-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ MACHINES ══════════════ -->
+<div class="panel" id="panel-machines">
+  <div class="card full">
+    <h3>🎰 Mining Machines — Pick Your Power</h3>
+    <div class="machines" id="machines-grid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-/* ---------- Animated counters ---------- */
+/* ══════════════ STATE ══════════════ */
+const state = {
+  wallet: 86400,
+  portfolio: 1284500,
+  cash: 86400,
+  history: [
+    {date:'2024-06-14', type:'Deposit', desc:'Card ****4821', amt:+500, status:'Completed'},
+    {date:'2024-06-12', type:'Purchase', desc:'Neon Miner X1', amt:-1200, status:'Completed'},
+    {date:'2024-06-10', type:'Withdraw', desc:'Bank ****4821', amt:-350, status:'Completed'},
+    {date:'2024-06-08', type:'Deposit', desc:'USDT (TRC20)', amt:+2000, status:'Completed'},
+    {date:'2024-06-05', type:'Purchase', desc:'Quantum Rig Q7', amt:-4200, status:'Completed'},
+    {date:'2024-06-01', type:'Dividend', desc:'Monthly payout', amt:+186, status:'Completed'},
+  ],
+  purchases: [
+    {id:'ORD-10021', machine:'Neon Miner X1', date:'2024-06-12', price:1200, yield:8.4, status:'Active'},
+    {id:'ORD-10018', machine:'Quantum Rig Q7', date:'2024-06-05', price:4200, yield:14.2, status:'Active'},
+    {id:'ORD-10009', machine:'Cyber Drone D3', date:'2024-05-28', price:650, yield:5.1, status:'Active'},
+  ]
+};
+
+/* ══════════════ TOAST ══════════════ */
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(msg, isErr=false){
+  toastEl.textContent = msg;
+  toastEl.className = 'toast show' + (isErr?' err':'');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 2800);
+}
+
+/* ══════════════ TABS ══════════════ */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-'+t.dataset.tab).classList.add('active');
+  });
+});
+
+/* ══════════════ HELPERS ══════════════ */
+function fmt(n){ return '$' + Math.round(n).toLocaleString(); }
+function setAmount(id, v){ document.getElementById(id).value = v; }
+function withdrawAll(){
+  document.getElementById('wd-amount').value = state.wallet;
+}
+
+/* ══════════════ COUNTERS ══════════════ */
 function animateValue(el, target, {prefix='', suffix='', decimals=0, dur=1400}={}) {
-  const start = 0, t0 = performance.now();
+  const t0 = performance.now();
   function step(t){
     const p = Math.min((t - t0) / dur, 1);
     const eased = 1 - Math.pow(1 - p, 3);
-    const v = start + (target - start) * eased;
+    const v = target * eased;
     el.textContent = prefix + v.toLocaleString(undefined,{
       minimumFractionDigits:decimals, maximumFractionDigits:decimals}) + suffix;
     if(p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 }
-
-animateValue(document.getElementById('kpi-total'), 1284500, {prefix:'$'});
+animateValue(document.getElementById('kpi-total'), state.portfolio, {prefix:'$'});
 animateValue(document.getElementById('kpi-pnl'), 12480, {prefix:'$'});
-animateValue(document.getElementById('kpi-cash'), 86400, {prefix:'$'});
+animateValue(document.getElementById('kpi-cash'), state.cash, {prefix:'$'});
 
-/* ---------- Donut segments ---------- */
+/* ══════════════ DONUT ══════════════ */
 const C = 2 * Math.PI * 68;
 document.querySelectorAll('.ring .seg').forEach(c => {
   const pct = +c.dataset.pct;
@@ -236,14 +600,14 @@ document.querySelectorAll('.ring .seg').forEach(c => {
   setTimeout(()=>{c.style.transition='opacity .9s'; c.style.opacity=1;}, 300);
 });
 
-/* ---------- Gauge ---------- */
+/* ══════════════ GAUGE ══════════════ */
 setTimeout(()=>{
   const g = document.getElementById('gauge-fill');
   g.style.strokeDashoffset = 377 * (1 - 0.68);
   animateValue(document.getElementById('gauge-txt'), 68, {suffix:'%'});
 }, 400);
 
-/* ---------- Area chart ---------- */
+/* ══════════════ AREA CHART ══════════════ */
 const raw = [92,95,90,98,102,99,105,110,107,115,118,112,120,126,122,130,128,135,140,138,145,150,146,155,160];
 const W = 700, H = 250, P = 20;
 const min = Math.min(...raw), max = Math.max(...raw);
@@ -256,18 +620,16 @@ document.getElementById('area-line').setAttribute('d', line);
 document.getElementById('area-fill').setAttribute('d',
   line + ` L${pts.at(-1)[0]},${H} L${pts[0][0]},${H} Z`);
 
-// grid
 const gEl = document.getElementById('grid-lines');
 for(let i=0;i<=4;i++){
   const y = P + i*(H-2*P)/4;
   const l = document.createElementNS('http://www.w3.org/2000/svg','line');
   l.setAttribute('x1',P); l.setAttribute('x2',W-P);
   l.setAttribute('y1',y); l.setAttribute('y2',y);
-  l.setAttribute('stroke','#1e2949'); l.setAttribute('stroke-width','1');
+  l.setAttribute('stroke','#2a1a5c'); l.setAttribute('stroke-width','1');
   gEl.appendChild(l);
 }
 
-// animated dot following line
 const dot = document.getElementById('area-dot');
 let i = 0;
 (function move(){
@@ -277,8 +639,8 @@ let i = 0;
   setTimeout(move, 380);
 })();
 
-/* ---------- Monthly bars ---------- */
-const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+/* ══════════════ BARS ══════════════ */
+const months = ['J','F','M','A','M','J','J','A','S','O','N','D'];
 const returns = [2.1,-1.4,3.6,1.2,4.1,-0.8,2.9,3.4,-1.1,2.2,4.6,1.8];
 const maxR = Math.max(...returns.map(Math.abs));
 const barBox = document.getElementById('bars');
@@ -288,8 +650,9 @@ returns.forEach((r,idx)=>{
   const bar = document.createElement('div');
   bar.className = 'bar';
   bar.style.background = r>=0
-    ? 'linear-gradient(180deg,var(--green),#0e7a5f)'
-    : 'linear-gradient(180deg,var(--red),#8a1f33)';
+    ? 'linear-gradient(180deg,var(--neon-green),#0a7a52)'
+    : 'linear-gradient(180deg,var(--neon-pink),#8a0f3f)';
+  bar.style.color = r>=0 ? 'var(--neon-green)' : 'var(--neon-pink)';
   col.appendChild(bar);
   const label = document.createElement('span');
   label.textContent = months[idx];
@@ -298,13 +661,13 @@ returns.forEach((r,idx)=>{
   setTimeout(()=>{ bar.style.height = (Math.abs(r)/maxR*100)+'%'; }, 300 + idx*70);
 });
 
-/* ---------- Holdings table ---------- */
+/* ══════════════ HOLDINGS ══════════════ */
 const holdings = [
-  {n:'Apple Inc.',        s:'AAPL', q:120, p:189.40, ch:+1.8},
-  {n:'Microsoft Corp.',   s:'MSFT', q:80,  p:412.10, ch:+0.9},
-  {n:'NVIDIA Corp.',      s:'NVDA', q:45,  p:924.60, ch:+3.4},
-  {n:'S&P 500 ETF',       s:'SPY',  q:210, p:521.30, ch:-0.4},
-  {n:'US Treasury 10Y',   s:'UST10',q:150, p:98.20,  ch:+0.1},
+  {n:'Apple Inc.',      s:'AAPL', q:120, p:189.40, ch:+1.8},
+  {n:'Microsoft Corp.', s:'MSFT', q:80,  p:412.10, ch:+0.9},
+  {n:'NVIDIA Corp.',    s:'NVDA', q:45,  p:924.60, ch:+3.4},
+  {n:'S&P 500 ETF',     s:'SPY',  q:210, p:521.30, ch:-0.4},
+  {n:'US Treasury 10Y', s:'UST10',q:150, p:98.20,  ch:+0.1},
 ];
 const tb = document.getElementById('holdings');
 holdings.forEach(h=>{
@@ -320,27 +683,163 @@ holdings.forEach(h=>{
   tb.appendChild(tr);
 });
 
-/* ---------- Live clock + price wobble ---------- */
+/* ══════════════ MACHINES ══════════════ */
+const machines = [
+  {name:'Neon Miner X1',  tier:'Tier I',   icon:'⚙️', color:'#22ffa7', price:1200, yield:8.4,  cls:'t1'},
+  {name:'Cyber Drone D3', tier:'Tier I',   icon:'🛸', color:'#22ffa7', price:650,  yield:5.1,  cls:'t1'},
+  {name:'Quantum Rig Q7', tier:'Tier II',  icon:'🔮', color:'#00e5ff', price:4200, yield:14.2, cls:'t2'},
+  {name:'Plasma Forge P2',tier:'Tier II',  icon:'⚡', color:'#00e5ff', price:3800, yield:12.8, cls:'t2'},
+  {name:'Gold Reactor G9',tier:'Tier III', icon:'🌟', color:'#ffe14f', price:8500, yield:21.5, cls:'t3'},
+  {name:'Solar Nexus S5', tier:'Tier III', icon:'☀️', color:'#ffe14f', price:7200, yield:19.0, cls:'t3'},
+  {name:'Void Engine V0', tier:'Tier IV',  icon:'💠', color:'#ff2ea6', price:15000,yield:34.8, cls:'t4'},
+  {name:'Omega Core Ω',   tier:'Tier IV',  icon:'💎', color:'#ff2ea6', price:22000,yield:44.2, cls:'t4'},
+];
+const mg = document.getElementById('machines-grid');
+machines.forEach((m, idx)=>{
+  const d = document.createElement('div');
+  d.className = 'machine ' + m.cls;
+  d.innerHTML = `
+    <div class="m-icon" style="color:${m.color}">${m.icon}</div>
+    <div class="m-tier">${m.tier}</div>
+    <h4>${m.name}</h4>
+    <div class="m-row"><span>Price</span><b>${fmt(m.price)}</b></div>
+    <div class="m-row"><span>Daily Yield</span><b style="color:${m.color}">${m.yield}%</b></div>
+    <div class="m-row"><span>ROI Est.</span><b>${(100/m.yield).toFixed(0)} days</b></div>
+    <div class="buy-row">
+      <button class="btn cyan" style="width:100%" onclick="buyMachine(${idx})">🛒 Buy Now</button>
+    </div>`;
+  mg.appendChild(d);
+});
+
+function buyMachine(idx){
+  const m = machines[idx];
+  if(state.wallet < m.price){
+    toast(`❌ Not enough balance. Need ${fmt(m.price - state.wallet)} more`, true);
+    return;
+  }
+  state.wallet -= m.price;
+  state.cash   -= m.price;
+  const today = new Date().toISOString().slice(0,10);
+  const id = 'ORD-' + (10022 + state.purchases.length);
+  state.purchases.push({
+    id, machine:m.name, date:today, price:m.price, yield:m.yield, status:'Active'
+  });
+  state.history.unshift({
+    date:today, type:'Purchase', desc:m.name, amt:-m.price, status:'Completed'
+  });
+  refreshWalletUI();
+  renderHistory();
+  renderPurchases();
+  toast(`✅ Purchased ${m.name}!`);
+}
+
+/* ══════════════ WALLET UI ══════════════ */
+function refreshWalletUI(){
+  document.getElementById('dp-wallet').textContent = fmt(state.wallet);
+  document.getElementById('wd-avail').textContent = fmt(state.wallet);
+  document.getElementById('kpi-cash').textContent = fmt(state.cash);
+}
+
+/* ══════════════ DEPOSIT / WITHDRAW ══════════════ */
+function doDeposit(){
+  const amt = +document.getElementById('dp-amount').value;
+  const method = document.getElementById('dp-method').value;
+  if(!amt || amt < 50){ toast('❌ Minimum deposit is $50', true); return; }
+  state.wallet += amt;
+  state.cash   += amt;
+  const today = new Date().toISOString().slice(0,10);
+  state.history.unshift({
+    date:today, type:'Deposit',
+    desc:method.replace(/^[^\s]+\s?/,''), amt:+amt, status:'Completed'
+  });
+  refreshWalletUI();
+  renderHistory();
+  document.getElementById('dp-amount').value = '';
+  toast(`✅ Deposited ${fmt(amt)}`);
+}
+
+function doWithdraw(){
+  const amt = +document.getElementById('wd-amount').value;
+  const method = document.getElementById('wd-method').value;
+  if(!amt || amt < 25){ toast('❌ Minimum withdrawal is $25', true); return; }
+  if(amt > state.wallet){ toast('❌ Insufficient balance', true); return; }
+  const fee = amt * 0.015;
+  state.wallet -= amt;
+  state.cash   -= amt;
+  const today = new Date().toISOString().slice(0,10);
+  state.history.unshift({
+    date:today, type:'Withdraw',
+    desc:method.replace(/^[^\s]+\s?/,'') + ` (fee ${fmt(fee)})`,
+    amt:-amt, status:'Processing'
+  });
+  refreshWalletUI();
+  renderHistory();
+  document.getElementById('wd-amount').value = '';
+  toast(`✅ Withdrawal ${fmt(amt)} initiated`);
+}
+
+/* ══════════════ RENDER HISTORY ══════════════ */
+function renderHistory(){
+  const tbody = document.getElementById('history-body');
+  tbody.innerHTML = '';
+  state.history.forEach(h=>{
+    const tr = document.createElement('tr');
+    const up = h.amt >= 0;
+    const statusClass = h.status==='Completed' ? 'g'
+                     : h.status==='Processing' ? 'y' : 'c';
+    const typeClass = h.type==='Deposit' ? 'g'
+                    : h.type==='Withdraw' ? 'r'
+                    : h.type==='Purchase' ? 'y' : 'c';
+    tr.innerHTML = `
+      <td>${h.date}</td>
+      <td><span class="pill ${typeClass}">${h.type}</span></td>
+      <td>${h.desc}</td>
+      <td class="${up?'up':'down'}"><b>${up?'+':''}${fmt(Math.abs(h.amt)).replace('$', up?'$':'-$')}</b></td>
+      <td><span class="pill ${statusClass}">${h.status}</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+/* ══════════════ RENDER PURCHASES ══════════════ */
+function renderPurchases(){
+  const tbody = document.getElementById('purchases-body');
+  tbody.innerHTML = '';
+  state.purchases.forEach(p=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><b>${p.id}</b></td>
+      <td>${p.machine}</td>
+      <td>${p.date}</td>
+      <td>${fmt(p.price)}</td>
+      <td style="color:var(--neon-green)">${p.yield}%</td>
+      <td><span class="pill ${p.status==='Active'?'g':'y'}">${p.status}</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+/* ══════════════ LIVE CLOCK + PRICE WOBBLE ══════════════ */
 setInterval(()=>{
   document.getElementById('clock').textContent = new Date().toLocaleTimeString();
 }, 1000);
 
-// subtle live wobble on Total Portfolio
-let base = 1284500;
+let basePortfolio = state.portfolio;
 setInterval(()=>{
-  base += (Math.random()-0.48) * 900;
+  basePortfolio += (Math.random()-0.48) * 900;
   const el = document.getElementById('kpi-total');
-  el.textContent = '$' + Math.round(base).toLocaleString();
-  const d = ((base - 1262000)/1262000*100).toFixed(2);
+  el.textContent = '$' + Math.round(basePortfolio).toLocaleString();
+  const d = ((basePortfolio - 1262000)/1262000*100).toFixed(2);
   const dEl = document.getElementById('kpi-total-d');
   dEl.textContent = (d>=0?'▲ ':'▼ ') + Math.abs(d) + '%';
   dEl.className = 'delta ' + (d>=0?'up':'down');
 }, 2600);
+
+/* ══════════════ INIT ══════════════ */
+renderHistory();
+renderPurchases();
+refreshWalletUI();
 </script>
 </body>
   </html>
-
-
 
 
 
