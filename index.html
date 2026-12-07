@@ -4,610 +4,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREEF | Cleaning Machines</title>
+<title>GREEF | Green Renewable Energy</title>
 
 <style>
-:root{
-  --bg:#071321;
-  --panel:#102238;
-  --panel2:#162D45;
-  --blue:#168BFF;
-  --cyan:#24E6FF;
-  --lime:#A8FF3E;
-  --white:#F4FAFF;
-  --muted:#91A8BC;
-  --border:rgba(36,230,255,.16);
+:root {
+  --cream:#FFF8D9;
+  --green:#17452F;
+  --lime:#A8E63D;
+  --white:#FFFFFF;
+  --muted:#71806F;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--white);
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
   font-family:Arial,sans-serif;
-  padding-bottom:90px;
 }
-header{
-  padding:17px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#091B2D;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:5;
+
+body {
+  background:var(--cream);
+  color:var(--green);
+  padding-bottom:85px;
 }
-.logo{
-  font-size:25px;
+
+header {
+  background:var(--green);
+  color:white;
+  padding:24px 18px;
+  border-radius:0 0 25px 25px;
+}
+
+.logo {
+  font-size:27px;
   font-weight:900;
   letter-spacing:2px;
-  color:var(--cyan);
 }
-.logo span{color:var(--lime)}
-.profile{
-  width:39px;height:39px;
-  border-radius:50%;
-  background:linear-gradient(135deg,var(--blue),var(--cyan));
-  display:grid;
-  place-items:center;
-  color:#061323;
-  font-weight:bold;
+
+header p {
+  font-size:12px;
+  margin-top:5px;
+  color:#d9f4cb;
 }
-main{padding:17px;max-width:850px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h2{font-size:23px;margin-bottom:7px}
-.subtitle{
+
+.container {
+  padding:18px;
+}
+
+.welcome {
+  margin:10px 0 18px;
+}
+
+.welcome h2 {
+  font-size:23px;
+}
+
+.welcome p {
   color:var(--muted);
-  font-size:13px;
+  margin-top:6px;
+}
+
+.balance {
+  background:var(--green);
+  color:white;
+  padding:22px;
+  border-radius:20px;
   margin-bottom:18px;
 }
-.hero{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:20px;
+
+.balance small {
+  color:#d9f4cb;
 }
-.hero-image{
-  width:100%;
-  height:210px;
-  object-fit:cover;
-  display:block;
-}
-.hero-content{padding:19px}
-.hero-content small{
-  color:var(--cyan);
-  font-weight:bold;
-  letter-spacing:1px;
-  font-size:10px;
-}
-.hero-content h1{
-  font-size:25px;
-  line-height:1.2;
+
+.balance h1 {
+  font-size:30px;
   margin:10px 0;
 }
-.hero-content p{
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.5;
-}
-.hero button{
-  margin-top:15px;
-  background:var(--lime);
-  color:#071321;
-  border:0;
-  border-radius:10px;
-  padding:12px 18px;
-  font-weight:bold;
-}
-.grid{
+
+.actions {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:11px;
-  margin-bottom:22px;
+  gap:12px;
+  margin-bottom:25px;
 }
-.stat{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:15px;
+
+.action {
+  background:var(--lime);
+  color:var(--green);
+  padding:16px;
+  border-radius:14px;
+  text-align:center;
+  font-weight:bold;
+  text-decoration:none;
 }
-.stat small{color:var(--muted);font-size:11px}
-.stat h3{
-  color:var(--cyan);
-  font-size:19px;
-  margin-top:9px;
+
+h3 {
+  margin-bottom:15px;
 }
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:21px 0 13px;
+
+.products {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
 }
-.section-title h3{font-size:17px}
-.tag{
-  color:var(--lime);
-  background:rgba(168,255,62,.1);
-  padding:6px 9px;
-  border-radius:20px;
-  font-size:10px;
-}
-.machine-card{
-  background:linear-gradient(145deg,#142C44,#0B1B2D);
-  border:1px solid var(--border);
+
+.product {
+  background:white;
   border-radius:17px;
   overflow:hidden;
-  margin-bottom:16px;
+  box-shadow:0 3px 12px #17452f12;
 }
-.machine-photo{
+
+.product img {
   width:100%;
-  height:205px;
-  object-fit:contain;
-  display:block;
-  background:#F5F7F8;
+  height:125px;
+  object-fit:cover;
+  background:#eee;
 }
-.machine-info{padding:15px}
-.machine-info h3{
-  font-size:16px;
-  margin-bottom:9px;
+
+.product-info {
+  padding:12px;
 }
-.price{
-  color:var(--lime);
-  font-size:21px;
+
+.product h4 {
+  font-size:14px;
+  min-height:34px;
+}
+
+.price {
   font-weight:bold;
-  margin:12px 0;
+  margin:10px 0;
 }
-.btn{
+
+.buy {
+  display:block;
   width:100%;
   border:0;
-  border-radius:10px;
-  padding:13px;
-  background:linear-gradient(90deg,var(--blue),var(--cyan));
-  color:#041525;
-  font-weight:900;
-  cursor:pointer;
-}
-.btn.secondary{
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:var(--cyan);
-}
-.form-card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:17px;
-  margin-bottom:16px;
-}
-label{
-  display:block;
-  color:var(--muted);
-  font-size:13px;
-  margin:13px 0 7px;
-}
-input,select{
-  width:100%;
-  padding:13px;
-  border-radius:9px;
-  border:1px solid var(--border);
-  background:#07182A;
+  background:var(--green);
   color:white;
-  outline:none;
+  padding:11px;
+  border-radius:9px;
+  font-weight:bold;
 }
-.notice{
-  background:var(--panel2);
-  border-left:3px solid var(--cyan);
-  padding:13px;
-  border-radius:8px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-  margin:14px 0;
-}
-.list-item{
-  padding:14px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  margin-bottom:10px;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:13px;
-}
-.green{color:var(--lime)}
-.empty{
-  text-align:center;
-  padding:30px 15px;
-  color:var(--muted);
-  background:var(--panel);
-  border-radius:14px;
-}
-.bottom-nav{
+
+nav {
   position:fixed;
-  bottom:0;left:0;
+  bottom:0;
+  left:0;
   width:100%;
-  background:#091B2D;
-  border-top:1px solid var(--border);
+  background:var(--green);
   display:flex;
   justify-content:space-around;
-  padding:10px 2px 15px;
+  padding:13px 4px;
   z-index:10;
 }
-.nav-btn{
-  background:none;
-  border:0;
-  color:var(--muted);
-  font-size:10px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  min-width:55px;
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  text-align:center;
 }
-.nav-btn span{font-size:20px}
-.nav-btn.active{color:var(--cyan)}
-@media(min-width:650px){
-  .machine-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-  }
-  .machine-card{margin-bottom:0}
-  .hero-image{height:300px}
+
+nav a span {
+  display:block;
+  font-size:19px;
+  margin-bottom:4px;
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">GREEF<span>.</span></div>
-  <div class="profile">G</div>
+  <div class="logo">GREEF</div>
+  <p>GREEN RENEWABLE ENERGY & INFRASTRUCTURE</p>
 </header>
 
-<main>
+<div class="container">
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="page active">
+  <section class="welcome">
+    <h2>Welcome Back 👋</h2>
+    <p>Explore our cleaning equipment projects.</p>
+  </section>
 
-  <div class="hero">
-    <img class="hero-image"
-    src="https://karchercenteraltex.fbitsstatic.net/img/p/lavadora-e-secadora-de-piso-karcher-b-120-w-85033/271521.jpg?h=520&v=no-value&w=520"
-    alt="Professional floor cleaning machine">
+  <section class="balance">
+    <small>MY WALLET BALANCE</small>
+    <h1>UGX 0</h1>
+    <small>Account overview</small>
+  </section>
 
-    <div class="hero-content">
-      <small>GREEN RENEWABLE ENERGY & INFRASTRUCTURE</small>
-      <h1>Powering a Cleaner Future</h1>
-      <p>Explore professional cleaning machines and manage your GREEF dashboard.</p>
-      <button onclick="showPage('purchase')">Explore Machines →</button>
-    </div>
+  <div class="actions">
+    <a class="action" href="#deposit">＋ Deposit</a>
+    <a class="action" href="#withdraw">↗ Withdraw</a>
   </div>
 
-  <div class="grid">
-    <div class="stat">
-      <small>Wallet Balance</small>
-      <h3 id="wallet">UGX 0</h3>
-    </div>
-    <div class="stat">
-      <small>Total Investments</small>
-      <h3 id="investmentTotal">UGX 0</h3>
-    </div>
-    <div class="stat">
-      <small>Total Earnings</small>
-      <h3 id="earningsTotal">UGX 0</h3>
-    </div>
-    <div class="stat">
-      <small>Active Machines</small>
-      <h3 id="activeCount">0</h3>
-    </div>
-  </div>
+  <h3>Cleaning Machines</h3>
 
-  <div class="section-title">
-    <h3>Featured Machine</h3>
-    <span class="tag">GREEF</span>
-  </div>
+  <div class="products">
 
-  <div class="machine-card">
-    <img class="machine-photo"
-    src="https://d1y4tv7o00gnfq.cloudfront.net/mam/16672920/mainproduct/149627/d0.jpg"
-    alt="Professional wet and dry vacuum cleaner">
-
-    <div class="machine-info">
-      <h3>Professional Wet & Dry Vacuum Cleaner</h3>
-      <button class="btn" onclick="showPage('purchase')">
-        View All Machines
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="purchase" class="page">
-  <h2>Cleaning Machines</h2>
-  <p class="subtitle">Explore available GREEF machine packages.</p>
-
-  <div id="products" class="machine-grid"></div>
-
-  <div class="notice">
-    Prices shown are sample display prices. Confirm actual product prices before launch.
-    Purchases are demonstration-only until connected to payment and database processing.
-  </div>
-</section>
-
-<!-- DEPOSIT -->
-<section id="deposit" class="page">
-  <h2>Deposit Funds</h2>
-  <p class="subtitle">Submit a deposit request to your account.</p>
-
-  <div class="form-card">
-    <label>Deposit Amount (UGX)</label>
-    <input type="number" id="depositAmount" placeholder="Enter amount">
-
-    <label>Payment Method</label>
-    <select id="depositMethod">
-      <option value="">Select payment method</option>
-      <option>MTN Mobile Money</option>
-      <option>Airtel Money</option>
-    </select>
-
-    <label>Transaction Reference</label>
-    <input id="depositReference" placeholder="Enter transaction ID">
-
-    <button class="btn" style="margin-top:18px" onclick="submitDeposit()">
-      Submit Deposit
-    </button>
-    <div id="depositMessage" class="notice">
-      Your deposit request will require verification.
-    </div>
-  </div>
-</section>
-
-<!-- WITHDRAW -->
-<section id="withdraw" class="page">
-  <h2>Withdraw Funds</h2>
-  <p class="subtitle">Request a withdrawal from your available balance.</p>
-
-  <div class="form-card">
-    <label>Withdrawal Amount (UGX)</label>
-    <input type="number" id="withdrawAmount" placeholder="Enter amount">
-
-    <label>Mobile Money Number</label>
-    <input type="tel" id="withdrawPhone" placeholder="07XXXXXXXX">
-
-    <label>Network</label>
-    <select id="withdrawMethod">
-      <option value="">Select network</option>
-      <option>MTN Mobile Money</option>
-      <option>Airtel Money</option>
-    </select>
-
-    <button class="btn" style="margin-top:18px" onclick="submitWithdrawal()">
-      Request Withdrawal
-    </button>
-    <div id="withdrawMessage" class="notice">
-      Withdrawal processing is not connected yet.
-    </div>
-  </div>
-</section>
-
-<!-- EARNINGS -->
-<section id="earnings" class="page">
-  <h2>My Earnings</h2>
-  <p class="subtitle">View your machine project earnings.</p>
-
-  <div class="stat">
-    <small>Total Earnings</small>
-    <h3 id="earningsPageTotal">UGX 0</h3>
-  </div>
-
-  <div class="section-title"><h3>Earnings History</h3></div>
-  <div class="empty">No earnings records yet.</div>
-</section>
-
-<!-- INVESTMENTS -->
-<section id="investments" class="page">
-  <h2>My Investments</h2>
-  <p class="subtitle">Track your purchased machine projects.</p>
-  <div class="empty">You have no active investments yet.</div>
-</section>
-
-<!-- HISTORY -->
-<section id="history" class="page">
-  <h2>Transaction History</h2>
-  <p class="subtitle">Your deposits, withdrawals and purchases.</p>
-  <div class="empty">No transactions available yet.</div>
-</section>
-
-<!-- ACCOUNT -->
-<section id="account" class="page">
-  <h2>My Account</h2>
-  <p class="subtitle">Manage your GREEF account.</p>
-
-  <div class="form-card">
-    <div class="list-item">
-      <span>Platform</span><strong>GREEF</strong>
-    </div>
-    <div class="list-item">
-      <span>Account Status</span><strong class="green">Demo</strong>
-    </div>
-    <div class="list-item">
-      <span>Product Category</span><strong>Cleaning Machines</strong>
-    </div>
-    <button class="btn secondary"
-    onclick="alert('Account settings will be connected soon.')">
-      Account Settings
-    </button>
-  </div>
-</section>
-
-</main>
-
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
-  <button class="nav-btn active" onclick="showPage('dashboard',this)">
-    <span>⌂</span>Home
-  </button>
-  <button class="nav-btn" onclick="showPage('purchase',this)">
-    <span>▣</span>Projects
-  </button>
-  <button class="nav-btn" onclick="showPage('deposit',this)">
-    <span>＋</span>Deposit
-  </button>
-  <button class="nav-btn" onclick="showPage('withdraw',this)">
-    <span>⇧</span>Withdraw
-  </button>
-  <button class="nav-btn" onclick="showPage('account',this)">
-    <span>◉</span>Account
-  </button>
-</nav>
-
-<script>
-
-const machineProducts = [
-  {
-    name:"Industrial Floor Scrubber",
-    price:10000,
-    image:"https://img.floorscrubbercleaner.com/photo/pl212945755-mechanical_design_industrial_walk_behind_floor_scrubber_83ah_battery.jpg"
-  },
-  {
-    name:"Wet & Dry Vacuum Cleaner",
-    price:20000,
-    image:"https://d1y4tv7o00gnfq.cloudfront.net/mam/16672920/mainproduct/149627/d0.jpg"
-  },
-  {
-    name:"Professional Carpet Extractor",
-    price:50000,
-    image:"https://www.prorangesolutions.co.uk/cdn/shop/products/SX9500-Endeavor-500_600x600_crop_center.jpg?v=1739789033"
-  },
-  {
-    name:"Commercial Pressure Washer",
-    price:100000,
-    image:"https://pressurecity.com/cdn/shop/products/998d4790d56d97d7110dd7af0733.jpg?v=1615574311&width=800"
-  },
-  {
-    name:"Ride-On Floor Scrubber",
-    price:150000,
-    image:"https://karchercenteraltex.fbitsstatic.net/img/p/lavadora-e-secadora-de-piso-karcher-b-120-w-85033/271521.jpg?h=520&v=no-value&w=520"
-  },
-  {
-    name:"Commercial Carpet Cleaner",
-    price:200000,
-    image:"https://www.thinkvacuums.com/pub/media/catalog/product/s/a/sanitaire-restore-sc6085-1.jpg"
-  }
-];
-
-function formatUGX(amount){
-  return "UGX " + Number(amount).toLocaleString("en-UG");
-}
-
-function renderProducts(){
-  const container=document.getElementById("products");
-
-  container.innerHTML=machineProducts.map((product,index)=>`
-    <div class="machine-card">
-
-      <img class="machine-photo"
-      src="${product.image}"
-      alt="${product.name}"
-      loading="lazy">
-
-      <div class="machine-info">
-        <h3>${product.name}</h3>
-
-        <div class="price">
-          ${formatUGX(product.price)}
-        </div>
-
-        <button class="btn"
-        onclick="purchaseMachine(${index})">
-          Purchase
-        </button>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=600" alt="Cleaning machine">
+      <div class="product-info">
+        <h4>Floor Cleaning Machine</h4>
+        <div class="price">UGX 10,000</div>
+        <button class="buy" onclick="alert('Connect your purchase system to continue')">Purchase</button>
       </div>
-
     </div>
-  `).join("");
-}
 
-function showPage(page,button){
-  document.querySelectorAll(".page").forEach(section=>{
-    section.classList.remove("active");
-  });
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600" alt="Cleaning equipment">
+      <div class="product-info">
+        <h4>Professional Cleaner</h4>
+        <div class="price">UGX 20,000</div>
+        <button class="buy" onclick="alert('Connect your purchase system to continue')">Purchase</button>
+      </div>
+    </div>
 
-  const target=document.getElementById(page);
-  if(target) target.classList.add("active");
+  </div>
 
-  document.querySelectorAll(".nav-btn").forEach(nav=>{
-    nav.classList.remove("active");
-  });
+</div>
 
-  if(button){
-    button.classList.add("active");
-  }else{
-    const navMap={
-      dashboard:0,
-      purchase:1,
-      deposit:2,
-      withdraw:3,
-      account:4
-    };
-    const navButtons=document.querySelectorAll(".nav-btn");
-    if(navMap[page]!==undefined){
-      navButtons[navMap[page]].classList.add("active");
-    }
-  }
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function purchaseMachine(index){
-  const product=machineProducts[index];
-
-  alert(
-    product.name+
-    "\nPrice: "+formatUGX(product.price)+
-    "\n\nPurchase processing is not connected yet."
-  );
-}
-
-function submitDeposit(){
-  const amount=Number(document.getElementById("depositAmount").value);
-  const method=document.getElementById("depositMethod").value;
-  const reference=document.getElementById("depositReference").value.trim();
-
-  const message=document.getElementById("depositMessage");
-
-  if(!amount || amount<=0 || !method || !reference){
-    message.textContent="Please complete all deposit details.";
-    return;
-  }
-
-  message.textContent=
-    "Demo only: deposit request is not connected to the database.";
-}
-
-function submitWithdrawal(){
-  const amount=Number(document.getElementById("withdrawAmount").value);
-  const phone=document.getElementById("withdrawPhone").value.trim();
-  const method=document.getElementById("withdrawMethod").value;
-
-  const message=document.getElementById("withdrawMessage");
-
-  if(!amount || amount<=0 || !phone || !method){
-    message.textContent="Please complete all withdrawal details.";
-    return;
-  }
-
-  message.textContent=
-    "Demo only: withdrawal processing is not connected yet.";
-}
-
-renderProducts();
-
-</script>
+<nav>
+  <a href="#"><span>⌂</span>Home</a>
+  <a href="#projects"><span>▣</span>Projects</a>
+  <a href="#deposit"><span>＋</span>Deposit</a>
+  <a href="#history"><span>◷</span>History</a>
+  <a href="#account"><span>☻</span>Account</a>
+</nav>
 
 </body>
 </html>
+
 
 
 
