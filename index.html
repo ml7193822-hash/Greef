@@ -355,6 +355,52 @@ input,select{
   gap:5px;
   min-width:55px;
 }
+  .hero{
+  background:#0D2138;
+  border:1px solid rgba(36,230,255,.2);
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.hero-image{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+}
+
+.hero-content{
+  padding:22px;
+}
+
+.hero-content small{
+  color:#24E6FF;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.hero-content h1{
+  font-size:27px;
+  margin:12px 0;
+  color:white;
+}
+
+.hero-content p{
+  color:#B8C9D9;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.hero-content button{
+  margin-top:17px;
+  background:#A8FF3E;
+  color:#061323;
+  border:0;
+  border-radius:9px;
+  padding:13px 20px;
+  font-weight:bold;
+  }
 
 .nav-btn span{font-size:19px}
 .nav-btn.active{color:var(--cyan)}
@@ -379,10 +425,33 @@ input,select{
 <section id="dashboard" class="page active">
 
   <div class="hero">
+
+  <img
+    class="hero-image"
+    src="https://www.proalt.es/wp-content/uploads/2019/09/torre-telecomunicaciones-2.jpg"
+    alt="Real steel telecommunications mast with antennas"
+  >
+
+  <div class="hero-content">
+
     <small>GREEN RENEWABLE ENERGY & INFRASTRUCTURE</small>
+
     <h1>Powering a Connected Future</h1>
-    <p>Explore telecom infrastructure projects and manage your investment dashboard.</p>
-    <button onclick="showPage('purchase')">Explore Masts →</button>
+
+    <p>
+      GREEF focuses on telecommunications infrastructure.
+      Telecom masts are tall steel structures fitted with
+      communication antennas and radio equipment.
+      They help mobile network operators transmit and receive
+      signals, supporting mobile calls, internet access and
+      wireless connectivity across communities.
+    </p>
+
+    <button onclick="showPage('purchase')">
+      Explore Telecom Projects →
+    </button>
+
+  </div>
   </div>
 
   <div class="grid">
