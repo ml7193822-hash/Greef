@@ -1,1 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GREEF - Renewable Energy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- NEW BRAND COLORS --- */
+        :root {
+            --bg-navy: #0A192F;       /* Deep Navy Background */
+            --bg-navy-light: #112240; /* Slightly lighter navy for elements */
+            --primary-green: #10B981; /* Emerald Green Accents */
+            --primary-green-hover: #059669;
+            --card-white: #FFFFFF;    /* Clean White Cards */
+            --text-dark: #1E293B;     /* Dark text for cards */
+            --text-light: #94A3B8;    /* Muted text for dark backgrounds */
+            --nav-bg: #060F1E;        /* Very dark bottom nav */
+            --nav-active: #10B981;
+            --nav-inactive: #64748B;
+        }
 
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Device Container */
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--bg-navy);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            color: white;
+            padding-bottom: 90px;
+        }
+
+        .app-container::-webkit-scrollbar { width: 0; }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 20px;
+            padding-top: 40px;
+        }
+
+        .logo-area {
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-area i {
+            color: var(--primary-green);
+        }
+
+        .profile-icon {
+            width: 42px;
+            height: 42px;
+            background-color: var(--bg-navy-light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-green);
+            font-size: 18px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            cursor: pointer;
+        }
+
+        /* --- Page Sections --- */
+        .page-section {
+            display: none;
+            padding: 0 20px;
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- NEW DASHBOARD DESIGN --- */
+        
+        /* Wallet Card */
+        .wallet-card {
+            background: linear-gradient(135deg, var(--primary-green), #047857);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Decorative Circle on Wallet Card */
+        .wallet-card::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .wallet-card h3 {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .wallet-card h1 {
+            font-size: 38px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .wallet-card h1 span {
+            font-size: 18px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary-green);
+        }
+
+        .btn-white:hover { background-color: #f1f5f9; }
+
+        .btn-transparent {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-transparent:hover { background-color: rgba(255, 255, 255, 0.3); }
+
+        /* Quick Actions Row */
+        .quick-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background-color: var(--bg-navy-light);
+            border-radius: 20px;
+            padding: 15px 10px;
+        }
+
+        .quick-action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-light);
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .qa-icon {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-green);
+            font-size: 18px;
+            transition: 0.2s;
+        }
+
+        .quick-action-item:hover .qa-icon {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        /* Overview Grid */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background-color: var(--card-white);
+            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-header h4 { 
+            font-size: 13px; 
+            color: #64748B; 
+            font-weight: 600;
+        }
+
+        .stat-header i {
+            color: var(--primary-green);
+            background-color: rgba(16, 185, 129, 0.1);
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .stat-card p { 
+            font-size: 20px; 
+            font-weight: 800; 
+            color: var(--text-dark);
+        }
+
+        /* --- PRODUCTS / VIP SECTION --- */
+        .product-card {
+            background-color: var(--card-white);
+            color: var(--text-dark);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            position: relative;
+            border-left: 6px solid var(--primary-green);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 12px;
+        }
+
+        .product-header h3 {
+            color: var(--bg-navy);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .card-logo {
+            font-size: 10px;
+            font-weight: 800;
+            color: white;
+            background-color: var(--bg-navy);
+            padding: 4px 8px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .detail-item p { font-size: 12px; color: #64748B; font-weight: 500; margin-bottom: 4px;}
+        .detail-item strong { font-size: 15px; color: var(--text-dark); font-weight: 700;}
+        .detail-item strong.highlight { color: var(--primary-green); }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: white;
+            width: 100%;
+        }
+        .btn-primary:hover { background-color: var(--primary-green-hover); }
+
+        /* --- TEAM SECTION --- */
+        .invite-box {
+            background-color: var(--card-white);
+            color: var(--text-dark);
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .invite-box p { color: #64748B; font-weight: 500; font-size: 14px;}
+        
+        .invite-code {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--bg-navy);
+            letter-spacing: 2px;
+            margin: 12px 0;
+            padding: 12px;
+            background-color: #F1F5F9;
+            border-radius: 12px;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            width: 100%;
+        }
+        .btn-outline:hover { background-color: rgba(16, 185, 129, 0.1); }
+
+        /* --- ME / PROFILE SECTION --- */
+        .menu-list {
+            background-color: var(--card-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid #E2E8F0;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover { background-color: #F8FAFC; }
+        .menu-item:last-child { border-bottom: none; }
+        
+        .menu-item .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-item i.fa-icon { 
+            color: var(--primary-green); 
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .menu-item .chevron { color: #CBD5E1; font-size: 14px;}
+
+        /* --- BOTTOM NAVIGATION --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background-color: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding-bottom: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--nav-inactive);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 500;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 20%;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+        }
+
+        .nav-item.active {
+            color: var(--nav-active);
+        }
+        
+        .nav-item.active i {
+            transform: translateY(-4px);
+            text-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .disclaimer {
+            font-size: 11px;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding: 0 20px;
+            line-height: 1.5;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-area">
+            <i class="fa-solid fa-leaf"></i> GREEF
+        </div>
+        <div class="profile-icon">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+
+    <!-- ================= HOME SECTION ================= -->
+    <div id="home" class="page-section active">
+        
+        <!-- New Wallet Card -->
+        <div class="wallet-card">
+            <h3>Total Balance</h3>
+            <h1>0.00 <span>UGX</span></h1>
+            <div class="action-buttons">
+                <button class="btn btn-white" onclick="alert('Redirecting to Deposit Page')">
+                    <i class="fa-solid fa-plus"></i> Recharge
+                </button>
+                <button class="btn btn-transparent" onclick="alert('Redirecting to Withdrawal Page')">
+                    <i class="fa-solid fa-arrow-up"></i> Withdraw
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="quick-action-item" onclick="switchTab('products', document.querySelectorAll('.nav-item')[3])">
+                <div class="qa-icon"><i class="fa-solid fa-cubes"></i></div>
+                <span>Invest</span>
+            </div>
+            <div class="quick-action-item" onclick="switchTab('team', document.querySelectorAll('.nav-item')[2])">
+                <div class="qa-icon"><i class="fa-solid fa-user-plus"></i></div>
+                <span>Invite</span>
+            </div>
+            <div class="quick-action-item" onclick="switchTab('task', document.querySelectorAll('.nav-item')[1])">
+                <div class="qa-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                <span>Tasks</span>
+            </div>
+            <div class="quick-action-item" onclick="switchTab('me', document.querySelectorAll('.nav-item')[4])">
+                <div class="qa-icon"><i class="fa-solid fa-headset"></i></div>
+                <span>Support</span>
+            </div>
+        </div>
+
+        <h2 class="section-title">Overview</h2>
+        
+        <!-- New Stat Cards -->
+        <div class="grid-2">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h4>Today's Earnings</h4>
+                    <i class="fa-solid fa-solar-panel"></i>
+                </div>
+                <p>0 UGX</p>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h4>Total Earnings</h4>
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <p>0 UGX</p>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h4>Team Size</h4>
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <p>0</p>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h4>Active VIP</h4>
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <p>None</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+    <div id="products" class="page-section">
+        <h2 class="section-title">VIP Renewable Packages</h2>
+        
+        <!-- VIP 1 -->
+        <div class="product-card">
+            <div class="product-header">
+                <h3>VIP 1</h3>
+                <span class="card-logo">GREEF</span>
+            </div>
+            <div class="product-details">
+                <div class="detail-item">
+                    <p>Price</p>
+                    <strong>10,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Daily Return</p>
+                    <strong class="highlight">1,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Period</p>
+                    <strong>20 Days</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Purchase VIP 1')">Purchase Now</button>
+        </div>
+
+        <!-- VIP 2 -->
+        <div class="product-card">
+            <div class="product-header">
+                <h3>VIP 2</h3>
+                <span class="card-logo">GREEF</span>
+            </div>
+            <div class="product-details">
+                <div class="detail-item">
+                    <p>Price</p>
+                    <strong>20,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Daily Return</p>
+                    <strong class="highlight">2,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Period</p>
+                    <strong>20 Days</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Purchase VIP 2')">Purchase Now</button>
+        </div>
+
+        <!-- VIP 3 -->
+        <div class="product-card">
+            <div class="product-header">
+                <h3>VIP 3</h3>
+                <span class="card-logo">GREEF</span>
+            </div>
+            <div class="product-details">
+                <div class="detail-item">
+                    <p>Price</p>
+                    <strong>30,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Daily Return</p>
+                    <strong class="highlight">3,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Period</p>
+                    <strong>20 Days</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Purchase VIP 3')">Purchase Now</button>
+        </div>
+        
+        <!-- VIP 4 -->
+        <div class="product-card">
+            <div class="product-header">
+                <h3>VIP 4</h3>
+                <span class="card-logo">GREEF</span>
+            </div>
+            <div class="product-details">
+                <div class="detail-item"><p>Price</p><strong>50,000 UGX</strong></div>
+                <div class="detail-item"><p>Daily Return</p><strong class="highlight">5,000 UGX</strong></div>
+                <div class="detail-item"><p>Period</p><strong>20 Days</strong></div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Purchase VIP 4')">Purchase Now</button>
+        </div>
+
+        <p class="disclaimer">Disclaimer: Daily amounts are proposed figures, not guaranteed returns. Actual payments depend on genuine business revenue.</p>
+    </div>
+
+    <!-- ================= TEAM SECTION ================= -->
+    <div id="team" class="page-section">
+        <h2 class="section-title">My Team</h2>
+        
+        <div class="invite-box">
+            <p>My Invitation Code</p>
+            <div class="invite-code">GREEF-8X92</div>
+            <button class="btn btn-outline" onclick="alert('Code Copied to Clipboard!')">
+                <i class="fa-regular fa-copy"></i> &nbsp; Copy Code
+            </button>
+        </div>
+
+        <h2 class="section-title">Team Statistics</h2>
+        <div class="grid-2">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h4>Level 1</h4>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <p>0</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h4>Level 2</h4>
+                    <i class="fa-solid fa-user-group"></i>
+                </div>
+                <p>0</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h4>Level 3</h4>
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <p>0</p>
+            </div>
+            <div class="stat-card" style="background: var(--bg-navy-light); border: 1px solid rgba(16,185,129,0.3);">
+                <div class="stat-header">
+                    <h4 style="color: white;">Total Team</h4>
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <p style="color: white;">0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TASK SECTION ================= -->
+    <div id="task" class="page-section">
+        <h2 class="section-title">Daily Tasks</h2>
+        
+        <div class="stat-card" style="margin-bottom: 24px; padding: 24px;">
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                <div class="qa-icon" style="width: 50px; height: 50px; font-size: 22px;"><i class="fa-solid fa-calendar-check"></i></div>
+                <div>
+                    <h3 style="color: var(--text-dark); font-size: 16px; font-weight: 700;">Daily Check-in</h3>
+                    <p style="color: #64748B; font-size: 13px;">Complete your daily task to earn.</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Task Completed!')">Claim Today's Reward</button>
+        </div>
+        
+        <h2 class="section-title">Product Records</h2>
+        <div class="stat-card" style="text-align: center; padding: 40px 20px;">
+            <i class="fa-solid fa-clipboard-list" style="font-size: 40px; color: #CBD5E1; margin-bottom: 15px;"></i>
+            <p style="color: #64748B; font-size: 14px; font-weight: 500;">No active tasks or product records found.</p>
+        </div>
+    </div>
+
+    <!-- ================= ME / PROFILE SECTION ================= -->
+    <div id="me" class="page-section">
+        <h2 class="section-title">Services & Account</h2>
+        
+        <div class="menu-list">
+            <a href="#" class="menu-item" onclick="alert('Go to Recharge')">
+                <div class="menu-left">
+                    <i class="fa-solid fa-wallet fa-icon"></i> Recharge / Deposit
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Go to Withdraw')">
+                <div class="menu-left">
+                    <i class="fa-solid fa-money-bill-transfer fa-icon"></i> Withdraw Funds
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Financial Records')">
+                <div class="menu-left">
+                    <i class="fa-solid fa-file-invoice-dollar fa-icon"></i> Financial Records
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Purchase History')">
+                <div class="menu-left">
+                    <i class="fa-solid fa-clock-rotate-left fa-icon"></i> Purchase History
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Account Information')">
+                <div class="menu-left">
+                    <i class="fa-solid fa-id-card fa-icon"></i> Account Information
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Customer Support')">
+                <div class="menu-left">
+                    <i class="fa-solid fa-headset fa-icon"></i> Customer Support
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Password Management')">
+                <div class="menu-left">
+                    <i class="fa-solid fa-lock fa-icon"></i> Security & Password
+                </div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= BOTTOM NAVIGATION ================= -->
+    <div class="bottom-nav">
+        <a class="nav-item active" onclick="switchTab('home', this)">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('task', this)">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Task</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('team', this)">
+            <i class="fa-solid fa-users"></i>
+            <span>Team</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('products', this)">
+            <i class="fa-solid fa-cubes"></i>
+            <span>Products</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('me', this)">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>Me</span>
+        </a>
+    </div>
+
+</div>
+
+<!-- JavaScript to handle tab switching -->
+<script>
+    function switchTab(tabId, navElement) {
+        // 1. Hide all sections
+        const sections = document.querySelectorAll('.page-section');
+        sections.forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // 2. Show the selected section
+        document.getElementById(tabId).classList.add('active');
+
+        // 3. Update navigation active state
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        navElement.classList.add('active');
+        
+        // Scroll to top of app container when switching tabs
+        document.querySelector('.app-container').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+          </html>
