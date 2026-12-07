@@ -1,1 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sky Power Energy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- ATTRACTIVE SKY & SOLAR COLORS --- */
+        :root {
+            --sky-blue: #0EA5E9;
+            --sky-blue-dark: #0284C7;
+            --sun-gold: #F59E0B;
+            --sun-gold-light: #FCD34D;
+            --bg-color: #F0F9FF;      /* Very soft sky blue background */
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --shadow-sm: 0 4px 6px rgba(14, 165, 233, 0.05);
+            --shadow-md: 0 10px 25px rgba(14, 165, 233, 0.1);
+            --sidebar-bg: #0F172A;
+            --sidebar-text: #94A3B8;
+            --sidebar-active: #38BDF8;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1; /* Desktop background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Container */
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+            color: var(--text-main);
+        }
+
+        .app-container::-webkit-scrollbar { width: 0; }
+
+        /* --- TOP HEADER --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .menu-btn {
+            font-size: 24px;
+            color: var(--text-main);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--sky-blue-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title i { color: var(--sun-gold); }
+
+        .notif-btn {
+            font-size: 20px;
+            color: var(--text-main);
+            background: none;
+            border: none;
+            position: relative;
+        }
+        
+        .notif-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 2px;
+            width: 8px; height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            border: 2px solid var(--card-bg);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .content {
+            padding: 20px;
+            padding-bottom: 40px;
+        }
+
+        /* Welcome Text */
+        .welcome-text h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .welcome-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Company Image Banner */
+        .company-banner {
+            width: 100%;
+            height: 160px;
+            border-radius: 20px;
+            background-image: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=800&auto=format&fit=crop'); /* Wind turbine image */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .company-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(14, 165, 233, 0.8), rgba(0,0,0,0.2));
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            text-align: center;
+        }
+
+        .banner-content h1 {
+            font-size: 26px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .banner-content p {
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0.9;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* --- MAIN WALLET CARD --- */
+        .wallet-card {
+            background: linear-gradient(135deg, var(--sky-blue), var(--sky-blue-dark));
+            border-radius: 24px;
+            padding: 25px;
+            color: white;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative circles */
+        .wallet-card::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -20px;
+            width: 120px; height: 120px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .wallet-card h4 {
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .wallet-card h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+        }
+        
+        .wallet-card h1 span {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 14px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-gold {
+            background-color: var(--sun-gold);
+            color: white;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--sky-blue-dark);
+        }
+
+        /* --- STATS GRID --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 18px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(14, 165, 233, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        /* Different colors for different stats */
+        .icon-blue { background-color: #E0F2FE; color: var(--sky-blue); }
+        .icon-gold { background-color: #FEF3C7; color: var(--sun-gold); }
+        .icon-green { background-color: #DCFCE7; color: #10B981; }
+        .icon-purple { background-color: #F3E8FF; color: #8B5CF6; }
+
+        .stat-card h5 {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .stat-card h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-card h2 span {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* --- QUICK NAVIGATION --- */
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .quick-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .nav-box {
+            background-color: var(--card-bg);
+            padding: 15px 10px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(14, 165, 233, 0.05);
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 11px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-box:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-box i {
+            font-size: 20px;
+            color: var(--sky-blue);
+            background-color: var(--bg-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- SIDEBAR MENU (HIDDEN BY DEFAULT) --- */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px; /* Hidden */
+            width: 280px;
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            z-index: 1000;
+            transition: 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 5px 0 20px rgba(0,0,0,0.5);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            background-color: var(--sun-gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px 0;
+        }
+
+        .sidebar-menu::-webkit-scrollbar { width: 0; }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(255,255,255,0.05);
+            color: var(--sidebar-active);
+            border-left: 4px solid var(--sidebar-active);
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background-color: rgba(255,255,255,0.1);
+            margin: 10px 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo"><i class="fa-solid fa-bolt"></i></div>
+        <h2>SKY POWER</h2>
+    </div>
+    
+    <div class="sidebar-menu">
+        <a href="#" class="menu-item active" onclick="toggleMenu()"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-wallet"></i> My Wallet</a>
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-chart-line"></i> Investment</a>
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-money-bill-wave"></i> Deposit</a>
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-money-bill-transfer"></i> Withdraw Money</a>
+        
+        <div class="menu-divider"></div>
+        
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-clock-rotate-left"></i> Deposit History</a>
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-file-invoice-dollar"></i> Withdrawal History</a>
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-users"></i> Referral Team</a>
+        
+        <div class="menu-divider"></div>
+        
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-user"></i> My Profile</a>
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-headset"></i> Contact & Support</a>
+        
+        <div class="menu-divider"></div>
+        
+        <a href="#" class="menu-item" onclick="toggleMenu()"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a>
+        <a href="#" class="menu-item" style="color: #f87171;" onclick="toggleMenu()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+    </div>
+</div>
+
+<!-- Main App Area -->
+<div class="app-container">
+
+    <!-- Header -->
+    <div class="header">
+        <button class="menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="header-title">
+            <i class="fa-solid fa-bolt"></i> SKY POWER ENERGY
+        </div>
+        <button class="notif-btn">
+            <i class="fa-regular fa-bell"></i>
+        </button>
+    </div>
+
+    <div class="content">
+        
+        <!-- Welcome Text -->
+        <div class="welcome-text">
+            <h2>Welcome back,</h2>
+            <p>Sky Power Energy Member!<br>Together for a greener and brighter Uganda.</p>
+        </div>
+
+        <!-- Company Banner -->
+        <div class="company-banner">
+            <div class="banner-content">
+                <h1>🌬️ ☀️</h1>
+                <p>Renewable Energy</p>
+            </div>
+        </div>
+
+        <!-- Main Wallet Card -->
+        <div class="wallet-card">
+            <h4>Total Balance</h4>
+            <h1><span>UGX</span> 2,000</h1>
+            <div class="wallet-actions">
+                <button class="btn btn-gold">
+                    <i class="fa-solid fa-plus"></i> Deposit
+                </button>
+                <button class="btn btn-white">
+                    <i class="fa-solid fa-arrow-up"></i> Withdraw
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon icon-blue"><i class="fa-solid fa-chart-pie"></i></div>
+                </div>
+                <h5>Total Investment</h5>
+                <h2>UGX 0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon icon-gold"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                </div>
+                <h5>Total Earnings</h5>
+                <h2>UGX 0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon icon-green"><i class="fa-solid fa-gift"></i></div>
+                </div>
+                <h5>Welcome Bonus</h5>
+                <h2>UGX 0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon icon-purple"><i class="fa-solid fa-users"></i></div>
+                </div>
+                <h5>Referral Bonus</h5>
+                <h2>UGX 0</h2>
+            </div>
+
+        </div>
+
+        <!-- Quick Navigation -->
+        <h3 class="section-title">Quick Navigation</h3>
+        <div class="quick-nav-grid">
+            <a href="#" class="nav-box">
+                <i class="fa-solid fa-wallet"></i>
+                My Wallet
+            </a>
+            <a href="#" class="nav-box">
+                <i class="fa-solid fa-chart-line"></i>
+                Investment
+            </a>
+            <a href="#" class="nav-box">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Deposit History
+            </a>
+            <a href="#" class="nav-box">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                Withdrawal History
+            </a>
+            <a href="#" class="nav-box">
+                <i class="fa-solid fa-users"></i>
+                Referral Team
+            </a>
+            <a href="#" class="nav-box">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- JavaScript for Sidebar -->
+<script>
+    function toggleMenu() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
