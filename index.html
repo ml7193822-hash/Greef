@@ -5,496 +5,462 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GREEF | Green Renewable Energy</title>
+
 <style>
-:root{
-  --gold:#c49a35;--gold2:#f0d58a;--dark:#25231f;
-  --muted:#77736a;--bg:#faf9f6;--white:#fff;
-  --line:#eee9dd;--green:#247448;--red:#bd4545;
+:root {
+  --green:#17452F;
+  --lime:#A8E63D;
+  --cream:#FFF8D9;
+  --white:#fff;
+  --muted:#71806F;
+  --gold:#C69B36;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--dark);
-  padding:16px 14px 100px;max-width:100%;overflow-x:hidden}
-header{display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:20px;gap:10px}
-.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:var(--gold)}
-.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
-.user-chip{display:flex;align-items:center;gap:8px;background:white;
-  border:1px solid var(--line);border-radius:30px;padding:6px 12px}
-.avatar{width:36px;height:36px;border-radius:50%;background:var(--gold2);
-  color:#604817;display:grid;place-items:center;font-weight:900}
-.user-chip b{font-size:12px}.user-chip small{display:block;color:var(--muted);font-size:10px}
-.page{display:none;animation:show .25s ease}
-.page.active{display:block}
-@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.card{background:white;border:1px solid var(--line);border-radius:18px;
-  padding:17px;margin-bottom:15px;box-shadow:0 5px 20px #33240008}
-.card h2{font-size:14px;margin-bottom:15px;color:#75551c;
-  text-transform:uppercase;letter-spacing:1px}
-.welcome{background:linear-gradient(125deg,#fff8e6,#f2e2b9);
-  border:1px solid #ead7a5;border-radius:20px;padding:22px;margin-bottom:15px}
-.welcome h1{font-size:23px;margin-bottom:7px;color:#45351b}
-.welcome p{font-size:12px;color:#766344;line-height:1.6}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#fffdf8;border:1px solid #eee5d1;border-radius:13px;
-  padding:13px 8px;text-align:center;min-width:0}
-.stat small{font-size:9px;color:var(--muted);display:block;
-  text-transform:uppercase;margin-bottom:7px}
-.stat b{font-size:14px;color:#76561d;overflow-wrap:anywhere}
-.section-title{font-size:17px;font-weight:800;margin:18px 0 12px}
-.btn{width:100%;padding:13px;border:0;border-radius:11px;
-  background:linear-gradient(135deg,#d9b45d,#b18425);
-  color:#fff;font-weight:800;font-size:13px;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn.outline{background:white;color:#8b6825;border:1px solid var(--gold)}
-.btn.dark{background:#39352d}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.field{margin-bottom:13px}
-.field label{display:block;font-size:11px;color:var(--muted);
-  font-weight:700;margin-bottom:6px;text-transform:uppercase}
-.field input,.field select,.field textarea{width:100%;padding:13px;
-  border:1px solid #e8e1d2;border-radius:10px;background:#fff;
-  font-size:14px;outline:none;color:var(--dark)}
-.field input:focus,.field select:focus{border-color:var(--gold)}
-.net-row{display:flex;gap:10px;margin-bottom:15px}
-.net{flex:1;padding:13px 5px;border:1px solid var(--line);
-  border-radius:11px;text-align:center;font-size:12px;font-weight:800;cursor:pointer}
-.net.active{border:2px solid var(--gold);background:#fff9e9;color:#805d1e}
-.machines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.machine{border:1px solid var(--line);border-radius:15px;overflow:hidden;
-  background:#fff;min-width:0}
-.machine img{width:100%;height:145px;object-fit:contain;background:#fff;
-  padding:8px}
-.machine-info{padding:11px}
-.machine h3{font-size:12px;line-height:1.4;min-height:34px;margin-bottom:8px}
-.price{font-weight:900;font-size:15px;color:#98701f;margin-bottom:10px}
-.machine .btn{font-size:10px;padding:11px 5px}
-.note{padding:13px;background:#fffaf0;border:1px dashed #ddc78e;
-  border-radius:11px;font-size:11px;line-height:1.7;color:#74664a}
-table{width:100%;border-collapse:collapse;font-size:11px;min-width:420px}
-.table-wrap{overflow-x:auto}
-th{text-align:left;color:#92702c;padding:10px 7px;border-bottom:1px solid var(--line)}
-td{padding:11px 7px;border-bottom:1px solid var(--line)}
-.pill{padding:4px 8px;border-radius:20px;font-size:9px;font-weight:800;
-  background:#fff2d4;color:#98701f;white-space:nowrap}
-.pill.green{background:#e4f5e9;color:#247448}
-.pill.red{background:#fbe8e8;color:#ae3c3c}
-.support-item{display:flex;gap:12px;align-items:center;padding:13px;
-  border:1px solid var(--line);border-radius:12px;margin-bottom:9px}
-.support-item .emoji{font-size:24px}
-.support-item b{font-size:13px}.support-item small{display:block;
-  color:var(--muted);font-size:11px;margin-top:4px}
-a{color:inherit;text-decoration:none}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);
-  background:#332d20;color:white;padding:13px 18px;border-radius:12px;
-  font-size:12px;z-index:999;display:none;max-width:90%;text-align:center}
-.toast.show{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;
-  border-top:1px solid var(--line);z-index:100;
-  display:flex;justify-content:space-around;gap:2px;
-  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
-  box-shadow:0 -4px 18px #0000000a}
-nav button{flex:1;border:0;background:none;color:#8a867d;
-  font-size:9px;font-weight:700;display:flex;flex-direction:column;
-  align-items:center;gap:4px;padding:5px 1px;cursor:pointer}
-nav button .ico{font-size:19px}
-nav button.active{color:#a77b24}
-nav button.active .ico{transform:translateY(-2px)}
-.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px}
-.admin-link{margin-top:10px}
-@media(max-width:370px){
-  .machines{grid-template-columns:1fr}
-  .machine img{height:180px}
-  .grid3{grid-template-columns:repeat(2,1fr)}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Arial,sans-serif;
+  background:#f4f6ef;
+  color:var(--green);
+  padding-bottom:85px;
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.logo {font-size:22px;font-weight:900;letter-spacing:1px}
+.language {font-size:13px}
+.container {padding:15px;max-width:650px;margin:auto}
+.hero {
+  background:linear-gradient(135deg,#17452F,#286b43);
+  color:white;
+  padding:23px;
+  border-radius:18px;
+  margin-bottom:16px;
+}
+.hero h2 {font-size:23px;margin-bottom:8px}
+.hero p {font-size:13px;opacity:.9}
+.balance {
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:15px;
+  box-shadow:0 3px 12px #0000000b;
+}
+.balance small {color:var(--muted)}
+.balance h1 {font-size:30px;margin:8px 0}
+.actions {display:flex;gap:10px;margin-top:15px}
+.action {
+  flex:1;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:var(--lime);
+  color:var(--green);
+  font-weight:bold;
+}
+.action.secondary {background:var(--green);color:white}
+.section-title {
+  font-size:18px;
+  font-weight:800;
+  margin:22px 0 12px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.card {
+  background:white;
+  border-radius:15px;
+  padding:14px;
+  box-shadow:0 3px 12px #00000009;
+}
+.product-image {
+  height:105px;
+  background:linear-gradient(135deg,#e9f2d9,#fff8d9);
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+  margin-bottom:10px;
+}
+.card h3 {font-size:14px;margin-bottom:7px}
+.price {font-size:19px;font-weight:900;margin:8px 0}
+.muted {font-size:12px;color:var(--muted);line-height:1.6}
+.buy {
+  width:100%;
+  border:0;
+  border-radius:9px;
+  background:var(--green);
+  color:white;
+  padding:11px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.info-card {
+  background:var(--cream);
+  border-radius:14px;
+  padding:16px;
+  margin:12px 0;
+  line-height:1.6;
+}
+.row {
+  display:flex;
+  justify-content:space-between;
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+  font-size:14px;
+}
+.panel {
+  background:white;
+  padding:17px;
+  border-radius:15px;
+  margin-bottom:13px;
+}
+input {
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  margin:9px 0;
+}
+.primary {
+  background:var(--green);
+  color:white;
+  padding:13px;
+  border:0;
+  border-radius:9px;
+  width:100%;
+  font-weight:bold;
+}
+.page {display:none}
+.page.active {display:block}
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  box-shadow:0 -3px 15px #00000012;
+  display:flex;
+  justify-content:space-around;
+  padding:9px 2px 12px;
+  z-index:10;
+}
+nav button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:bold;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+nav button span {font-size:21px}
+nav button.active {color:var(--green)}
+.notice {
+  background:#fff8d9;
+  padding:13px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.5;
+  margin-top:12px;
+}
+.modal {
+  position:fixed;
+  inset:0;
+  background:#0009;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:20;
+}
+.modal-content {
+  background:white;
+  padding:22px;
+  border-radius:17px;
+  max-width:450px;
+  width:100%;
+  max-height:80vh;
+  overflow:auto;
+}
+.modal-content h2 {margin-bottom:12px}
+.modal-content p {font-size:13px;line-height:1.7}
+.close {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px;
+  width:100%;
+  margin-top:15px;
+}
+@media(max-width:360px) {
+  .grid {grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">GREEF<small>GREEN RENEWABLE ENERGY</small></div>
-  <div class="user-chip">
-    <div class="avatar">G</div>
-    <div><b>Welcome</b><small id="clock">GREEF Member</small></div>
-  </div>
+  <div class="logo">☘ GREEF</div>
+  <div class="language">English ▾</div>
 </header>
 
-<!-- DASHBOARD -->
-<section class="page active" id="page-dashboard">
-  <div class="welcome">
-    <h1>Welcome to GREEF 🌿</h1>
-    <p>Green technology. Smart cleaning solutions. Explore our range of professional dry vacuum cleaners.</p>
+<main class="container">
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+  <div class="hero">
+    <h2>Welcome to GREEF</h2>
+    <p>Green Renewable Energy Platform</p>
+    <p style="margin-top:12px">Building a greener future together.</p>
   </div>
-  <div class="card">
-    <h2>My Overview</h2>
-    <div class="grid3">
-      <div class="stat"><small>Wallet Balance</small><b id="wallet">UGX 0</b></div>
-      <div class="stat"><small>Purchases</small><b id="purchase-count">0</b></div>
-      <div class="stat"><small>Deposits</small><b id="deposit-total">UGX 0</b></div>
-    </div>
-    <div class="grid2" style="margin-top:10px">
-      <div class="stat"><small>Withdrawals</small><b id="withdraw-total">UGX 0</b></div>
-      <div class="stat"><small>Machines Owned</small><b id="active-count">0</b></div>
+
+  <div class="balance">
+    <small>My Available Balance</small>
+    <h1>UGX 0</h1>
+    <small>Account balance will appear after secure account connection.</small>
+    <div class="actions">
+      <button class="action" onclick="showPage('me')">＋ Recharge</button>
+      <button class="action secondary" onclick="showPage('me')">Withdraw</button>
     </div>
   </div>
-  <div class="section-title">Featured Machines</div>
-  <div class="machines" id="featured-machines"></div>
-  <div class="note" style="margin-top:15px">
-    <b>Important:</b> This is the website preview. Account balances and payments will become live after the secure database connection is completed.
+
+  <div class="grid">
+    <div class="card">
+      <div class="product-image">🌱</div>
+      <h3>My Products</h3>
+      <p class="price">0</p>
+      <p class="muted">Purchased products</p>
+    </div>
+    <div class="card">
+      <div class="product-image">💰</div>
+      <h3>Daily Records</h3>
+      <p class="price">0</p>
+      <p class="muted">Verified payment records</p>
+    </div>
+    <div class="card">
+      <div class="product-image">👥</div>
+      <h3>My Team</h3>
+      <p class="price">0</p>
+      <p class="muted">Invited members</p>
+    </div>
+    <div class="card">
+      <div class="product-image">📋</div>
+      <h3>Task Hall</h3>
+      <p class="price">20 Days</p>
+      <p class="muted">Product period tracking</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">GREEF Announcement</h2>
+  <div class="info-card">
+    ☘️ Welcome to GREEF Green Renewable Energy.
+    Explore our products, purchase records and member services.
+    <br><br>
+    All payments and earnings must be supported by verified business transactions.
+  </div>
+
+  <h2 class="section-title">Featured Products</h2>
+  <div class="grid" id="homeProducts"></div>
+
+</section>
+
+<!-- TASK -->
+<section id="task" class="page">
+  <h2 class="section-title">Task Hall</h2>
+  <div class="panel">
+    <h3>Product Activity</h3>
+    <div class="row"><span>Product period</span><b>20 Days</b></div>
+    <div class="row"><span>Active products</span><b>0</b></div>
+    <div class="row"><span>Completed products</span><b>0</b></div>
+    <div class="row"><span>Today's verified tasks</span><b>0</b></div>
+  </div>
+  <div class="info-card">
+    Your product activity and any eligible payments will appear here after verification.
   </div>
 </section>
 
-<!-- DEPOSIT -->
-<section class="page" id="page-deposit">
-  <div class="card">
-    <h2>💰 Make a Deposit</h2>
-    <div class="net-row">
-      <div class="net active" data-net="MTN" onclick="pickNet(this)">MTN MoMo</div>
-      <div class="net" data-net="Airtel" onclick="pickNet(this)">Airtel Money</div>
-    </div>
-    <div class="field"><label>Amount (UGX)</label>
-      <input id="dep-amount" type="number" min="1" placeholder="Enter amount"></div>
-    <div class="field"><label>Transaction Reference</label>
-      <input id="dep-ref" placeholder="Enter payment reference"></div>
-    <button class="btn" onclick="submitDeposit()">Submit Deposit Request</button>
-    <div class="note" style="margin-top:14px">
-      Your deposit request will appear as pending in this preview. Do not send money to any number until GREEF publishes its verified payment instructions.
-    </div>
+<!-- TEAM -->
+<section id="team" class="page">
+  <h2 class="section-title">My Team</h2>
+  <div class="panel">
+    <h3>Invitation Code</h3>
+    <input id="inviteCode" value="GREEF001" readonly>
+    <button class="primary" onclick="copyInvite()">Copy Invitation Code</button>
+    <p class="muted" id="copyMessage"></p>
+  </div>
+  <div class="panel">
+    <h3>Team Overview</h3>
+    <div class="row"><span>Team members</span><b>0</b></div>
+    <div class="row"><span>Level 1</span><b>0</b></div>
+    <div class="row"><span>Level 2</span><b>0</b></div>
+    <div class="row"><span>Level 3</span><b>0</b></div>
+  </div>
+  <div class="notice">
+    Referral rewards, if offered, will be displayed according to published and verified programme rules.
   </div>
 </section>
 
-<!-- WITHDRAW -->
-<section class="page" id="page-withdraw">
-  <div class="card">
-    <h2>💸 Withdraw Funds</h2>
-    <div class="stat" style="margin-bottom:15px">
-      <small>Available Wallet Balance</small><b id="withdraw-wallet">UGX 0</b>
-    </div>
-    <div class="field"><label>Amount (UGX)</label>
-      <input id="wd-amount" type="number" min="1" placeholder="Enter amount"></div>
-    <div class="field"><label>Mobile Money Number</label>
-      <input id="wd-phone" type="tel" placeholder="07XXXXXXXX"></div>
-    <div class="field"><label>Network</label>
-      <select id="wd-net"><option>MTN Mobile Money</option><option>Airtel Money</option></select></div>
-    <button class="btn" onclick="submitWithdrawal()">Request Withdrawal</button>
-    <div class="note" style="margin-top:14px">
-      Withdrawal requests are only recorded as pending in this preview. The wallet is not changed until a real approval system is connected.
-    </div>
+<!-- VIP / PRODUCTS -->
+<section id="vip" class="page">
+  <h2 class="section-title">GREEF Products</h2>
+  <p class="muted">Explore available products and their purchase information.</p>
+  <div class="grid" id="allProducts"></div>
+</section>
+
+<!-- ME -->
+<section id="me" class="page">
+  <h2 class="section-title">My Account</h2>
+  <div class="panel">
+    <h3>Welcome, Member</h3>
+    <p class="muted">Your GREEF account</p>
+    <div class="row"><span>Account status</span><b>Not connected</b></div>
+    <div class="row"><span>Available balance</span><b>UGX 0</b></div>
+    <div class="row"><span>My purchases</span><b>0</b></div>
+  </div>
+
+  <div class="panel">
+    <h3>Account Services</h3>
+    <div class="row"><span>Recharge</span><b>›</b></div>
+    <div class="row"><span>Withdraw</span><b>›</b></div>
+    <div class="row"><span>Financial records</span><b>›</b></div>
+    <div class="row"><span>Purchase history</span><b>›</b></div>
+    <div class="row"><span>Change password</span><b>›</b></div>
+    <div class="row"><span>Customer support</span><b>›</b></div>
+  </div>
+
+  <div class="notice">
+    This interface is not yet connected to real member accounts or payment processing.
   </div>
 </section>
 
-<!-- MACHINES -->
-<section class="page" id="page-machines">
-  <div class="card">
-    <h2>🧹 GREEF Cleaning Machines</h2>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">
-      Explore our six dry vacuum cleaner categories.
-    </p>
-    <div class="machines" id="all-machines"></div>
-  </div>
-</section>
+</main>
 
-<!-- PURCHASES -->
-<section class="page" id="page-purchases">
-  <div class="card">
-    <h2>🛒 My Purchases</h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Machine</th><th>Price</th><th>Date</th><th>Status</th></tr></thead>
-      <tbody id="purchases-body"></tbody>
-    </table></div>
-  </div>
-</section>
-
-<!-- HISTORY -->
-<section class="page" id="page-history">
-  <div class="card">
-    <h2>📜 Transaction History</h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
-      <tbody id="history-body"></tbody>
-    </table></div>
-  </div>
-</section>
-
-<!-- ACCOUNT -->
-<section class="page" id="page-account">
-  <div class="card">
-    <h2>👤 My Account</h2>
-    <div class="field"><label>Full Name</label><input id="profile-name" placeholder="Your full name"></div>
-    <div class="field"><label>Email Address</label><input id="profile-email" type="email" placeholder="Your email"></div>
-    <div class="field"><label>Phone Number</label><input id="profile-phone" placeholder="+256"></div>
-    <button class="btn outline" onclick="saveProfile()">Save Profile (Preview)</button>
-  </div>
-
-  <div class="card">
-    <h2>👥 Referral Programme</h2>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">
-      Your referral link will be created when member accounts are connected.
-    </p>
-    <div class="field"><label>Referral Link Preview</label>
-      <input id="ref-link" readonly value="GREEF referral link coming soon"></div>
-    <button class="btn outline" onclick="copyReferral()">Copy Referral Link</button>
-  </div>
-
-  <div class="card">
-    <h2>🔔 Notifications</h2>
-    <div id="notifications" class="empty">No notifications yet.</div>
-  </div>
-
-  <div class="card">
-    <h2>💬 Customer Support</h2>
-    <div class="support-item"><span class="emoji">💚</span>
-      <div><b>WhatsApp Support</b><small>Official contact to be added</small></div>
-    </div>
-    <div class="support-item"><span class="emoji">📧</span>
-      <div><b>Email Support</b><small>Official email to be added</small></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>🔐 Security</h2>
-    <p style="font-size:12px;color:var(--muted);line-height:1.6">
-      Password changes will be enabled after member authentication is connected.
-    </p>
-  </div>
-
-  <div class="card">
-    <h2>⚙️ Administration</h2>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">
-      Admin preview for reviewing requests. Secure admin login and approval controls are not connected yet.
-    </p>
-    <button class="btn dark" onclick="showPage('admin')">Open Admin Preview</button>
-  </div>
-</section>
-
-<!-- ADMIN PREVIEW -->
-<section class="page" id="page-admin">
-  <div class="card">
-    <h2>⚙️ Admin Dashboard Preview</h2>
-    <div class="grid2">
-      <div class="stat"><small>Deposit Requests</small><b id="admin-deposits">0</b></div>
-      <div class="stat"><small>Withdrawal Requests</small><b id="admin-withdrawals">0</b></div>
-    </div>
-    <div class="note" style="margin-top:14px">
-      This is a preview only. Real admin access must be protected by Supabase authentication and database permissions. Do not use this page to approve real payments.
-    </div>
-  </div>
-  <div class="card">
-    <h2>Pending Requests</h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
-      <tbody id="admin-body"></tbody>
-    </table></div>
-  </div>
-  <button class="btn outline" onclick="showPage('account')">Back to Account</button>
-</section>
-
+<!-- BOTTOM NAVIGATION -->
 <nav>
-  <button class="active" data-page="dashboard"><span class="ico">⌂</span>Home</button>
-  <button data-page="deposit"><span class="ico">＋</span>Deposit</button>
-  <button data-page="withdraw"><span class="ico">↗</span>Withdraw</button>
-  <button data-page="machines"><span class="ico">▣</span>Machines</button>
-  <button data-page="purchases"><span class="ico">🛒</span>Purchases</button>
-  <button data-page="account"><span class="ico">♙</span>Account</button>
+  <button class="active" data-page="home" onclick="showPage('home',this)">
+    <span>⌂</span>Home
+  </button>
+  <button data-page="task" onclick="showPage('task',this)">
+    <span>▤</span>Task
+  </button>
+  <button data-page="team" onclick="showPage('team',this)">
+    <span>♧</span>Team
+  </button>
+  <button data-page="vip" onclick="showPage('vip',this)">
+    <span>◇</span>Products
+  </button>
+  <button data-page="me" onclick="showPage('me',this)">
+    <span>♙</span>Me
+  </button>
 </nav>
 
-<div class="toast" id="toast"></div>
+<!-- ANNOUNCEMENT POPUP -->
+<div class="modal" id="announcement">
+  <div class="modal-content">
+    <h2>☘ GREEF Announcement</h2>
+    <p>
+      Welcome to GREEF Green Renewable Energy.
+      <br><br>
+      Explore our product packages, account services,
+      team features and purchase history.
+      <br><br>
+      Product payments and earnings are subject to
+      actual business performance and verified records.
+    </p>
+    <button class="close" onclick="closeAnnouncement()">I Understand</button>
+  </div>
+</div>
 
 <script>
 const products = [
- {
-  name:"Commercial Canister Vacuum",
-  price:1200000,
-  image:"https://www.bigw.com.au/medias/sys_master/images/images/hc7/h55/120273752621086.jpg"
- },
- {
-  name:"Professional Upright Vacuum",
-  price:850000,
-  image:"https://cdn11.bigcommerce.com/s-19f3o0y7p8/images/stencil/1280x1280/products/319/1756/Oreck_Discover_Upright__29159.1707867136.jpg?c=1%3Fimbypass%3Don"
- },
- {
-  name:"Commercial Backpack Vacuum",
-  price:650000,
-  image:"https://kleanbase.com/cdn/shop/files/Powr-FlitestandardstyleComfortProbackpackvacuum_16_52f8678a-0445-4ed8-9a67-702a551d5cb8_800x800.jpg?v=1740968275"
- },
- {
-  name:"Cordless Stick Vacuum",
-  price:450000,
-  image:"https://image.made-in-china.com/2f0j00pJDizmgFMOoV/Cordless-Vacuum-Cleaner-with-LCD-Screen.webp"
- },
- {
-  name:"HEPA Filtration Dry Vacuum",
-  price:1100000,
-  image:"https://www.digitec.ch/im/productimages/7/1/4/8/1/0/0/6/3/6/2/9/4/0/5/5/8/2/6/88601928-a984-4594-b71f-0e010d56fae0_cropped.jpg"
- },
- {
-  name:"Industrial Dry Vacuum Cleaner",
-  price:1800000,
-  image:"https://www.bestathire.co.uk/images/hire-dry-vacuum-cleaner-triple-motor_4557_600x600_3.jpg"
- }
+  {name:"GREEF Product 1",price:0,days:20,icon:"🌱"},
+  {name:"GREEF Product 2",price:0,days:20,icon:"🌿"},
+  {name:"GREEF Product 3",price:0,days:20,icon:"🍃"},
+  {name:"GREEF Product 4",price:0,days:20,icon:"☘️"},
+  {name:"GREEF Product 5",price:0,days:20,icon:"🌳"},
+  {name:"GREEF Product 6",price:0,days:20,icon:"🌎"}
 ];
 
-const state = {
- wallet:0,
- deposits:0,
- withdrawals:0,
- selectedNet:"MTN",
- purchases:[],
- history:[],
- profile:{name:"",email:"",phone:""}
-};
-
-const fmt=n=>"UGX "+Number(n||0).toLocaleString("en-US");
-const dateNow=()=>new Date().toLocaleDateString("en-GB");
-function toast(message){
- const el=document.getElementById("toast");
- el.textContent=message;
- el.classList.add("show");
- setTimeout(()=>el.classList.remove("show"),2600);
+function productCard(product) {
+  return `
+    <div class="card">
+      <div class="product-image">${product.icon}</div>
+      <h3>${product.name}</h3>
+      <p class="price">UGX ${product.price.toLocaleString()}</p>
+      <p class="muted">Product period: ${product.days} days</p>
+      <button class="buy" onclick="purchaseNotice('${product.name}')">
+        View Product
+      </button>
+    </div>`;
 }
 
-function showPage(name){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- const page=document.getElementById("page-"+name);
- if(page)page.classList.add("active");
- const nav=document.querySelector('nav button[data-page="'+name+'"]');
- if(nav)nav.classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("homeProducts").innerHTML =
+  products.slice(0,2).map(productCard).join("");
+
+document.getElementById("allProducts").innerHTML =
+  products.map(productCard).join("");
+
+function showPage(page,button) {
+  document.querySelectorAll(".page").forEach(section=>{
+    section.classList.remove("active");
+  });
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  if(button) button.classList.add("active");
+  else {
+    const navButton = document.querySelector(
+      'nav button[data-page="'+page+'"]'
+    );
+    if(navButton) navButton.classList.add("active");
+  }
+
+  window.scrollTo(0,0);
 }
 
-document.querySelectorAll("nav button").forEach(button=>{
- button.addEventListener("click",()=>showPage(button.dataset.page));
-});
-
-function machineCard(machine,index){
- return `<article class="machine">
-  <img src="${machine.image}" alt="${machine.name}"
-   loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/500x350/f8f5ed/9b782f?text=GREEF+Vacuum'">
-  <div class="machine-info">
-   <h3>${machine.name}</h3>
-   <div class="price">${fmt(machine.price)}</div>
-   <button class="btn" onclick="purchaseMachine(${index})">Purchase Machine</button>
-  </div>
- </article>`;
+function closeAnnouncement() {
+  document.getElementById("announcement").style.display="none";
 }
 
-function renderMachines(){
- document.getElementById("all-machines").innerHTML=products.map(machineCard).join("");
- document.getElementById("featured-machines").innerHTML=products.slice(0,2).map(machineCard).join("");
+function purchaseNotice(name) {
+  alert(name + ": Product details and secure purchasing will be enabled after the product catalogue and payment system are connected.");
 }
 
-function pickNet(el){
- document.querySelectorAll(".net").forEach(n=>n.classList.remove("active"));
- el.classList.add("active");
- state.selectedNet=el.dataset.net;
+function copyInvite() {
+  const code = document.getElementById("inviteCode");
+  code.select();
+  code.setSelectionRange(0,99999);
+  navigator.clipboard.writeText(code.value)
+    .then(()=>{
+      document.getElementById("copyMessage").textContent =
+        "Invitation code copied.";
+    })
+    .catch(()=>{
+      document.getElementById("copyMessage").textContent =
+        "Please copy the code manually.";
+    });
 }
-
-function submitDeposit(){
- const amount=Number(document.getElementById("dep-amount").value);
- const ref=document.getElementById("dep-ref").value.trim();
- if(!Number.isFinite(amount)||amount<1){toast("Enter a valid amount");return}
- if(!ref){toast("Enter your transaction reference");return}
- state.history.unshift({
-  date:dateNow(),type:"Deposit",amount:amount,status:"Pending",
-  network:state.selectedNet,reference:ref
- });
- document.getElementById("dep-amount").value="";
- document.getElementById("dep-ref").value="";
- refresh();
- toast("Deposit request recorded as pending");
-}
-
-function submitWithdrawal(){
- const amount=Number(document.getElementById("wd-amount").value);
- const phone=document.getElementById("wd-phone").value.trim();
- const network=document.getElementById("wd-net").value;
- if(!Number.isFinite(amount)||amount<10000){toast("Minimum withdrawal is UGX 10,000");return}
- if(amount>state.wallet){toast("Insufficient available balance");return}
- if(!phone){toast("Enter your phone number");return}
- state.history.unshift({
-  date:dateNow(),type:"Withdrawal",amount:amount,status:"Pending",
-  phone:phone,network:network
- });
- document.getElementById("wd-amount").value="";
- document.getElementById("wd-phone").value="";
- refresh();
- toast("Withdrawal request recorded as pending");
-}
-
-function purchaseMachine(index){
- const machine=products[index];
- if(!machine)return;
- if(state.wallet<machine.price){
-  toast("Insufficient available wallet balance");
-  return;
- }
- toast("Purchases will be enabled after secure account connection");
-}
-
-function renderHistory(){
- const body=document.getElementById("history-body");
- body.innerHTML=state.history.length?state.history.map(item=>{
-  const cls=item.status==="Approved"?"green":"";
-  return `<tr>
-   <td>${item.date}</td><td>${item.type}</td>
-   <td>${fmt(item.amount)}</td>
-   <td><span class="pill ${cls}">${item.status}</span></td>
-  </tr>`;
- }).join(""):`<tr><td colspan="4" class="empty">No transactions yet</td></tr>`;
-}
-
-function renderPurchases(){
- document.getElementById("purchases-body").innerHTML=state.purchases.length?
- state.purchases.map(p=>`<tr>
-  <td>${p.name}</td><td>${fmt(p.price)}</td><td>${p.date}</td>
-  <td><span class="pill green">Purchased</span></td>
- </tr>`).join(""):`<tr><td colspan="4" class="empty">No purchases yet</td></tr>`;
-}
-
-function refresh(){
- document.getElementById("wallet").textContent=fmt(state.wallet);
- document.getElementById("withdraw-wallet").textContent=fmt(state.wallet);
- document.getElementById("purchase-count").textContent=state.purchases.length;
- document.getElementById("deposit-total").textContent=fmt(state.deposits);
- document.getElementById("withdraw-total").textContent=fmt(state.withdrawals);
- document.getElementById("active-count").textContent=state.purchases.length;
- renderHistory();
- renderPurchases();
- renderAdmin();
-}
-
-function renderAdmin(){
- const pending=state.history.filter(x=>x.status==="Pending");
- document.getElementById("admin-deposits").textContent=
-  pending.filter(x=>x.type==="Deposit").length;
- document.getElementById("admin-withdrawals").textContent=
-  pending.filter(x=>x.type==="Withdrawal").length;
- document.getElementById("admin-body").innerHTML=pending.length?
- pending.map(x=>`<tr><td>${x.type}</td><td>${fmt(x.amount)}</td>
- <td><span class="pill">${x.status}</span></td></tr>`).join("") :
- `<tr><td colspan="3" class="empty">No pending requests</td></tr>`;
-}
-
-function saveProfile(){
- state.profile={
-  name:document.getElementById("profile-name").value.trim(),
-  email:document.getElementById("profile-email").value.trim(),
-  phone:document.getElementById("profile-phone").value.trim()
- };
- toast("Profile preview updated");
-}
-
-function copyReferral(){
- toast("Referral links will be available after account setup");
-}
-
-document.getElementById("clock").textContent=
- new Date().toLocaleDateString("en-UG",{day:"numeric",month:"short",year:"numeric"});
-
-renderMachines();
-refresh();
 </script>
+
 </body>
 </html>
+
 
