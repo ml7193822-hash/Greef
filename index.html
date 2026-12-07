@@ -1,1 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GREEF - Renewable Energy</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Brand Colors & Variables --- */
+        :root {
+            --forest-green: #0a2e1c; /* Dark background */
+            --lime-green: #7cfc00;   /* Accents & Highlights */
+            --cream-card: #fdfbf7;   /* Card backgrounds */
+            --text-dark: #1a1a1a;
+            --text-muted: #666;
+            --nav-bg: #082616;       /* Bottom nav background */
+            --nav-active: #7cfc00;
+            --nav-inactive: #88a696;
+        }
 
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Device Container (for desktop viewing) */
+        .app-container {
+            width: 100%;
+            max-width: 414px; /* iPhone Max width */
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--forest-green);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            color: white;
+            padding-bottom: 80px; /* Space for bottom nav */
+        }
+
+        /* Hide scrollbar for cleaner look */
+        .app-container::-webkit-scrollbar { width: 0; }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            padding-top: 40px;
+        }
+
+        .logo-area {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--lime-green);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--cream-card);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--forest-green);
+            font-size: 20px;
+        }
+
+        /* --- Dashboard / Home Section --- */
+        .page-section {
+            display: none; /* Hidden by default, toggled via JS */
+            padding: 0 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, #134e2f, #0a2e1c);
+            border: 1px solid rgba(124, 252, 0, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .balance-card h3 {
+            font-size: 14px;
+            color: var(--text-muted);
+            color: #a3c2b1;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .balance-card h1 {
+            font-size: 36px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .balance-card h1 span {
+            font-size: 16px;
+            color: var(--lime-green);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--lime-green);
+            color: var(--forest-green);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--lime-green);
+            border: 2px solid var(--lime-green);
+        }
+
+        /* Overview Grid */
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-card {
+            background-color: var(--cream-card);
+            color: var(--text-dark);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-card .icon {
+            color: var(--forest-green);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .info-card h4 { font-size: 12px; color: var(--text-muted); }
+        .info-card p { font-size: 16px; font-weight: bold; }
+
+        /* --- Products / VIP Section --- */
+        .product-card {
+            background-color: var(--cream-card);
+            color: var(--text-dark);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--lime-green);
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 10px;
+        }
+
+        .product-header h3 {
+            color: var(--forest-green);
+            font-size: 18px;
+        }
+
+        /* Mini GREEF Logo on Card */
+        .card-logo {
+            font-size: 10px;
+            font-weight: 900;
+            color: var(--forest-green);
+            background-color: #e0f2d0;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .detail-item p { font-size: 12px; color: var(--text-muted); }
+        .detail-item strong { font-size: 15px; color: var(--text-dark); }
+        
+        .detail-item strong.highlight { color: #007a33; }
+
+        /* --- Team Section --- */
+        .invite-box {
+            background-color: var(--cream-card);
+            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .invite-code {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--forest-green);
+            letter-spacing: 2px;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            border: 1px dashed var(--forest-green);
+        }
+
+        .team-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .team-stats h4 { font-size: 20px; color: var(--forest-green); }
+        .team-stats p { font-size: 12px; color: var(--text-muted); }
+
+        /* --- Me / Profile Section --- */
+        .menu-list {
+            background-color: var(--cream-card);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item i { color: var(--forest-green); width: 25px; }
+        .menu-item .chevron { color: #ccc; }
+
+        /* --- Bottom Navigation --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 70px;
+            background-color: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(124, 252, 0, 0.2);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--nav-inactive);
+            text-decoration: none;
+            font-size: 11px;
+            gap: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 20%;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--nav-active);
+        }
+        
+        .nav-item.active i {
+            transform: translateY(-3px);
+            transition: 0.2s;
+        }
+
+        /* Warning Note for Financial context */
+        .disclaimer {
+            font-size: 10px;
+            color: #a3c2b1;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding: 0 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-area">
+            <i class="fa-solid fa-leaf"></i> GREEF
+        </div>
+        <div class="profile-icon">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+
+    <!-- ================= HOME SECTION ================= -->
+    <div id="home" class="page-section active">
+        <div class="balance-card">
+            <h3>Total Balance</h3>
+            <h1>0.00 <span>UGX</span></h1>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="alert('Redirecting to Deposit Page')">Recharge</button>
+                <button class="btn btn-outline" onclick="alert('Redirecting to Withdrawal Page')">Withdraw</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Overview</h2>
+        <div class="grid-2">
+            <div class="info-card">
+                <i class="fa-solid fa-solar-panel icon"></i>
+                <h4>Today's Earnings</h4>
+                <p>0 UGX</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-chart-line icon"></i>
+                <h4>Total Earnings</h4>
+                <p>0 UGX</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-users icon"></i>
+                <h4>Team Size</h4>
+                <p>0 Members</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-box icon"></i>
+                <h4>Active VIP</h4>
+                <p>None</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+    <div id="products" class="page-section">
+        <h2 class="section-title">VIP Renewable Packages</h2>
+        
+        <!-- VIP 1 -->
+        <div class="product-card">
+            <div class="product-header">
+                <h3>VIP 1</h3>
+                <span class="card-logo">GREEF</span>
+            </div>
+            <div class="product-details">
+                <div class="detail-item">
+                    <p>Price</p>
+                    <strong>10,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Daily Return</p>
+                    <strong class="highlight">1,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Period</p>
+                    <strong>20 Days</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="alert('Purchase VIP 1')">Purchase</button>
+        </div>
+
+        <!-- VIP 2 -->
+        <div class="product-card">
+            <div class="product-header">
+                <h3>VIP 2</h3>
+                <span class="card-logo">GREEF</span>
+            </div>
+            <div class="product-details">
+                <div class="detail-item">
+                    <p>Price</p>
+                    <strong>20,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Daily Return</p>
+                    <strong class="highlight">2,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Period</p>
+                    <strong>20 Days</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="alert('Purchase VIP 2')">Purchase</button>
+        </div>
+
+        <!-- VIP 3 -->
+        <div class="product-card">
+            <div class="product-header">
+                <h3>VIP 3</h3>
+                <span class="card-logo">GREEF</span>
+            </div>
+            <div class="product-details">
+                <div class="detail-item">
+                    <p>Price</p>
+                    <strong>30,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Daily Return</p>
+                    <strong class="highlight">3,000 UGX</strong>
+                </div>
+                <div class="detail-item">
+                    <p>Period</p>
+                    <strong>20 Days</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="alert('Purchase VIP 3')">Purchase</button>
+        </div>
+        
+        <!-- VIP 4, 5, 6 follow the same pattern... -->
+        <div class="product-card">
+            <div class="product-header">
+                <h3>VIP 4</h3>
+                <span class="card-logo">GREEF</span>
+            </div>
+            <div class="product-details">
+                <div class="detail-item"><p>Price</p><strong>50,000 UGX</strong></div>
+                <div class="detail-item"><p>Daily</p><strong class="highlight">5,000 UGX</strong></div>
+                <div class="detail-item"><p>Period</p><strong>20 Days</strong></div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="alert('Purchase VIP 4')">Purchase</button>
+        </div>
+
+        <p class="disclaimer">Disclaimer: Daily amounts are proposed figures, not guaranteed returns. Actual payments depend on genuine business revenue.</p>
+    </div>
+
+    <!-- ================= TEAM SECTION ================= -->
+    <div id="team" class="page-section">
+        <h2 class="section-title">My Team</h2>
+        
+        <div class="invite-box">
+            <p>My Invitation Code</p>
+            <div class="invite-code">GREEF-8X92</div>
+            <button class="btn btn-outline" style="width: 100%; border-color: var(--forest-green); color: var(--forest-green);" onclick="alert('Code Copied!')">Copy Code</button>
+        </div>
+
+        <h2 class="section-title">Team Statistics</h2>
+        <div class="grid-2">
+            <div class="info-card">
+                <h4>Level 1</h4>
+                <h3>0 Members</h3>
+            </div>
+            <div class="info-card">
+                <h4>Level 2</h4>
+                <h3>0 Members</h3>
+            </div>
+            <div class="info-card">
+                <h4>Level 3</h4>
+                <h3>0 Members</h3>
+            </div>
+            <div class="info-card">
+                <h4>Total Team</h4>
+                <h3>0 Members</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TASK SECTION ================= -->
+    <div id="task" class="page-section">
+        <h2 class="section-title">Daily Tasks & Records</h2>
+        <div class="info-card" style="margin-bottom: 15px;">
+            <h4>Daily Check-in</h4>
+            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 10px;">Complete your daily task to earn rewards.</p>
+            <button class="btn btn-primary" onclick="alert('Task Completed!')">Claim Today's Reward</button>
+        </div>
+        
+        <h2 class="section-title" style="margin-top: 20px;">Product Activity</h2>
+        <div class="info-card" style="text-align: center; padding: 30px;">
+            <i class="fa-solid fa-clipboard-list" style="font-size: 40px; color: #ccc; margin-bottom: 10px;"></i>
+            <p style="color: var(--text-muted);">No active tasks or product records found.</p>
+        </div>
+    </div>
+
+    <!-- ================= ME / PROFILE SECTION ================= -->
+    <div id="me" class="page-section">
+        <h2 class="section-title">Account & Services</h2>
+        
+        <div class="menu-list">
+            <a href="#" class="menu-item" onclick="alert('Go to Recharge')">
+                <div><i class="fa-solid fa-wallet"></i> Recharge / Deposit</div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Go to Withdraw')">
+                <div><i class="fa-solid fa-money-bill-transfer"></i> Withdraw</div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Financial Records')">
+                <div><i class="fa-solid fa-file-invoice-dollar"></i> Financial Records</div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Purchase History')">
+                <div><i class="fa-solid fa-clock-rotate-left"></i> Purchase History</div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Account Information')">
+                <div><i class="fa-solid fa-id-card"></i> Account Information</div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Customer Support')">
+                <div><i class="fa-solid fa-headset"></i> Customer Support</div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="menu-item" onclick="alert('Password Management')">
+                <div><i class="fa-solid fa-lock"></i> Password Management</div>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= BOTTOM NAVIGATION ================= -->
+    <div class="bottom-nav">
+        <a class="nav-item active" onclick="switchTab('home', this)">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('task', this)">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Task</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('team', this)">
+            <i class="fa-solid fa-users"></i>
+            <span>Team</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('products', this)">
+            <i class="fa-solid fa-cubes"></i>
+            <span>Products</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('me', this)">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>Me</span>
+        </a>
+    </div>
+
+</div>
+
+<!-- JavaScript to handle tab switching -->
+<script>
+    function switchTab(tabId, navElement) {
+        // 1. Hide all sections
+        const sections = document.querySelectorAll('.page-section');
+        sections.forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // 2. Show the selected section
+        document.getElementById(tabId).classList.add('active');
+
+        // 3. Update navigation active state
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        navElement.classList.add('active');
+    }
+</script>
+
+</body>
+              </html>
