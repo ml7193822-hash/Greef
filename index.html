@@ -1,1 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREEF VIP Packages Flyer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
 
+        body {
+            /* Deep premium background */
+            background: linear-gradient(135deg, #022c22, #064e3b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* The Flyer Container */
+        .flyer {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        /* Top Green Header */
+        .flyer-header {
+            background: linear-gradient(135deg, #059669, #047857);
+            padding: 35px 20px 25px;
+            text-align: center;
+            color: white;
+            position: relative;
+            border-bottom: 6px solid #F59E0B; /* Gold accent line */
+        }
+
+        .logo-circle {
+            width: 65px;
+            height: 65px;
+            background-color: #F59E0B;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: white;
+            margin: 0 auto 15px;
+            box-shadow: 0 8px 16px rgba(245, 158, 11, 0.4);
+        }
+
+        .flyer-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .flyer-header p {
+            font-size: 13px;
+            font-weight: 600;
+            color: #d1fae5;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Body Section */
+        .flyer-body {
+            padding: 25px 20px;
+            background-color: #f8fafc;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* Package Cards */
+        .package-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #059669; /* Green left border */
+            transition: transform 0.2s;
+        }
+
+        /* Make the highest VIP stand out */
+        .package-card.premium {
+            border-left: 5px solid #F59E0B; /* Gold left border */
+            background: linear-gradient(to right, #fffbeb, #ffffff);
+        }
+
+        .vip-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vip-name i {
+            color: #F59E0B;
+            font-size: 14px;
+        }
+
+        .details {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .price {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .daily {
+            font-size: 15px;
+            font-weight: 800;
+            color: #059669;
+            background-color: #ecfdf5;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* Footer */
+        .flyer-footer {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .flyer-footer h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #F59E0B;
+        }
+
+        .flyer-footer p {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .join-btn {
+            background-color: #059669;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-top: 15px;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flyer">
+        <!-- Header -->
+        <div class="flyer-header">
+            <div class="logo-circle">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h1>GREEF</h1>
+            <p>Renewable Energy</p>
+        </div>
+
+        <!-- Body -->
+        <div class="flyer-body">
+            <p class="intro-text">Invest in a Greener Future & Earn Daily</p>
+
+            <!-- VIP 1 -->
+            <div class="package-card">
+                <div class="vip-name">VIP 1</div>
+                <div class="details">
+                    <div class="price">Price: 10,000 UGX</div>
+                    <div class="daily">1,000 / Day</div>
+                </div>
+            </div>
+
+            <!-- VIP 2 -->
+            <div class="package-card">
+                <div class="vip-name">VIP 2</div>
+                <div class="details">
+                    <div class="price">Price: 20,000 UGX</div>
+                    <div class="daily">2,000 / Day</div>
+                </div>
+            </div>
+
+            <!-- VIP 3 -->
+            <div class="package-card">
+                <div class="vip-name">VIP 3</div>
+                <div class="details">
+                    <div class="price">Price: 30,000 UGX</div>
+                    <div class="daily">3,000 / Day</div>
+                </div>
+            </div>
+
+            <!-- VIP 4 -->
+            <div class="package-card">
+                <div class="vip-name">VIP 4</div>
+                <div class="details">
+                    <div class="price">Price: 50,000 UGX</div>
+                    <div class="daily">5,000 / Day</div>
+                </div>
+            </div>
+
+            <!-- VIP 5 -->
+            <div class="package-card">
+                <div class="vip-name">VIP 5</div>
+                <div class="details">
+                    <div class="price">Price: 100,000 UGX</div>
+                    <div class="daily">10,000 / Day</div>
+                </div>
+            </div>
+
+            <!-- VIP 6 (Premium) -->
+            <div class="package-card premium">
+                <div class="vip-name"><i class="fa-solid fa-crown"></i> VIP 6</div>
+                <div class="details">
+                    <div class="price">Price: 200,000 UGX</div>
+                    <div class="daily" style="color: #d97706; background-color: #fef3c7;">20,000 / Day</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="flyer-footer">
+            <h3>Start Earning Today!</h3>
+            <p>Join GREEF Renewable Energy now.<br>Payments valid for 20 days.</p>
+            <button class="join-btn">Contact Agent to Join</button>
+        </div>
+    </div>
+
+</body>
+</html>
