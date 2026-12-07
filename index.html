@@ -1,577 +1,344 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREEF | Green Renewable Energy</title>
-
+<title>Investment Dashboard</title>
 <style>
-:root{
-  --gold:#C49A35;
-  --gold-light:#F5E7BD;
-  --black:#242424;
-  --white:#FFFFFF;
-  --bg:#FFFFFF;
-  --muted:#777777;
-  --border:#EEEEEE;
-  --green:#17452F;
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:var(--bg);color:var(--black);padding-bottom:85px}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{
-  background:#fff;
-  padding:19px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.logo{font-size:26px;font-weight:900;letter-spacing:2px;color:var(--black)}
-.logo span{color:var(--gold)}
-.tagline{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.5px}
-.avatar{
-  width:42px;height:42px;border-radius:50%;
-  background:var(--gold-light);color:#765719;
-  display:grid;place-items:center;font-weight:bold
-}
-.container{max-width:760px;margin:auto;padding:17px}
-.page{display:none}
-.page.active{display:block}
-.heading{margin:12px 0 18px}
-.heading h2{font-size:23px}
-.heading p{font-size:13px;color:var(--muted);margin-top:6px}
-.hero{
-  background:linear-gradient(125deg,#292929,#51432B);
-  color:white;border-radius:19px;padding:23px;margin-bottom:17px
-}
-.hero small{color:#E8D5A1}
-.hero h2{font-size:24px;margin:10px 0}
-.hero p{font-size:13px;color:#eee;line-height:1.5}
-.balance{
-  border:1px solid var(--gold-light);
-  border-radius:17px;padding:19px;background:#fff;
-  margin-bottom:15px
-}
-.balance small{color:var(--muted)}
-.balance h1{font-size:30px;margin:9px 0;color:var(--black)}
-.gold-text{color:var(--gold)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 22px}
-.stat{
-  border:1px solid var(--border);border-radius:14px;padding:16px;
-  background:white
-}
-.stat small{color:var(--muted)}
-.stat h3{font-size:21px;margin-top:9px}
-.section-title{font-size:18px;margin:23px 0 13px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.action{
-  border:0;background:var(--gold);color:white;
-  padding:14px;border-radius:11px;font-weight:bold
-}
-.action.outline{background:white;color:var(--gold);border:1px solid var(--gold)}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.product{
-  background:white;border:1px solid var(--border);
-  border-radius:15px;overflow:hidden
-}
-.product img{width:100%;height:135px;object-fit:cover;background:#f3f3f3}
-.product-info{padding:12px}
-.product h4{font-size:14px;line-height:1.4;min-height:36px}
-.price{font-weight:bold;color:var(--gold);margin:9px 0}
-.buy{
-  width:100%;border:0;background:var(--gold);color:white;
-  padding:11px;border-radius:9px;font-weight:bold
-}
-.form-card{
-  background:white;border:1px solid var(--border);
-  padding:17px;border-radius:16px
-}
-.form-card label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
-.form-card input,.form-card select{
-  width:100%;padding:13px;border:1px solid #ddd;
-  border-radius:9px;background:white;color:#222
-}
-.submit{
-  width:100%;padding:14px;border:0;border-radius:10px;
-  background:var(--gold);color:white;font-weight:bold;margin-top:17px
-}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
-.message{display:none;padding:12px;margin-top:12px;border-radius:9px;font-size:13px}
-.success{background:#e9f5e9;color:#245b2b}
-.error{background:#ffe8e8;color:#9b2525}
-.list-item{
-  background:white;border:1px solid var(--border);
-  border-radius:13px;padding:14px;margin-bottom:10px;
-  display:flex;justify-content:space-between;gap:10px;align-items:center
-}
-.list-item p{font-size:12px;color:var(--muted);margin-top:5px}
-.amount{text-align:right;font-weight:bold;font-size:14px}
-.status{font-size:11px;display:inline-block;padding:5px 8px;border-radius:20px;background:#fff2d5;color:#8a641a;margin-top:6px}
-.empty{
-  text-align:center;padding:30px 15px;
-  color:var(--muted);border:1px dashed #ddd;border-radius:13px
-}
-.profile-line{padding:15px 0;border-bottom:1px solid var(--border)}
-.profile-line small{display:block;color:var(--muted);margin-bottom:5px}
-.profile-edit{margin-top:17px}
-nav{
-  position:fixed;bottom:0;left:0;width:100%;z-index:20;
-  background:#fff;border-top:1px solid var(--gold-light);
-  display:flex;justify-content:space-around;
-  padding:10px 2px calc(10px + env(safe-area-inset-bottom))
-}
-nav button{
-  border:0;background:none;color:#777;
-  font-size:10px;min-width:14%
-}
-nav button span{display:block;font-size:19px;margin-bottom:4px}
-nav button.active{color:var(--gold);font-weight:bold}
-footer{text-align:center;color:#999;font-size:11px;padding:20px}
+  :root{
+    --bg:#0b1020; --card:#131a2e; --card2:#1a2340;
+    --text:#e8ecf8; --muted:#8a94b0;
+    --green:#22d3a6; --red:#ff5c7a; --blue:#4f8cff; --gold:#ffc94f; --purple:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background:radial-gradient(1200px 800px at 20% -10%, #1b2545 0%, var(--bg) 55%);
+    color:var(--text); min-height:100vh; padding:24px;
+  }
+  h1{font-size:22px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+  .card{
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid #243056;border-radius:16px;padding:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    animation:fadeUp .6s ease both;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .kpi{grid-column:span 3}
+  .big{font-size:26px;font-weight:700;margin-bottom:6px}
+  .delta{font-size:13px;font-weight:600}
+  .up{color:var(--green)} .down{color:var(--red)}
+  .chart{grid-column:span 8}
+  .side{grid-column:span 4}
+  .half{grid-column:span 6}
+  .full{grid-column:span 12}
+  @media(max-width:1000px){
+    .kpi{grid-column:span 6}.chart,.side,.half{grid-column:span 12}
+  }
+  @media(max-width:600px){.kpi{grid-column:span 12}}
+
+  /* sparkline */
+  .spark{width:100%;height:46px;margin-top:6px}
+  .spark path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* donut ring */
+  .ring-wrap{display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap}
+  .ring{position:relative;width:170px;height:170px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .center{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+  .ring .center b{font-size:24px;color:var(--text)}
+  .ring circle{fill:none;stroke-width:16;stroke-linecap:round;
+    transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+  .legend{display:grid;gap:10px;font-size:13px}
+  .legend span{display:flex;align-items:center;gap:8px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+
+  /* gauge */
+  .gauge{width:100%;height:120px}
+
+  /* bars */
+  .bars{display:flex;align-items:flex-end;gap:12px;height:150px;padding-top:10px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .bar{width:100%;border-radius:8px 8px 0 0;height:0;transition:height 1.4s cubic-bezier(.4,0,.2,1);
+    background:linear-gradient(180deg,var(--blue),#2b4fa8)}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;
+    letter-spacing:.06em;padding:8px 6px;border-bottom:1px solid #243056}
+  td{padding:11px 6px;border-bottom:1px solid #1d2747}
+  tr:last-child td{border-bottom:none}
+  .tick{display:inline-block;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .pill{padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}
+  .pill.g{background:rgba(34,211,166,.15);color:var(--green)}
+  .pill.r{background:rgba(255,92,122,.15);color:var(--red)}
 </style>
 </head>
-
 <body>
 
-<header>
-  <div>
-    <div class="logo">GREEF<span>.</span></div>
-    <div class="tagline">GREEN RENEWABLE ENERGY & INFRASTRUCTURE</div>
-  </div>
-  <div class="avatar" id="headerAvatar">G</div>
-</header>
+<h1>📈 Investment Dashboard</h1>
+<p class="sub">Live • <span id="clock"></span> • demo data, auto-updating</p>
 
-<div class="container">
+<div class="grid">
 
-<!-- DASHBOARD -->
-<section class="page active" id="dashboard">
-  <div class="heading">
-    <h2>Welcome, <span id="welcomeName">Member</span> 👋</h2>
-    <p>Welcome to your GREEF business dashboard.</p>
+  <!-- KPI CARDS -->
+  <div class="card kpi">
+    <h3>Total Portfolio</h3>
+    <div class="big" id="kpi-total">$0</div>
+    <div class="delta up" id="kpi-total-d">▲ 0.00%</div>
+    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
+      <path stroke="var(--green)" d="M0,30 L12,26 L24,28 L36,20 L48,22 L60,14 L72,16 L84,8 L100,10"/>
+    </svg>
   </div>
 
-  <div class="hero">
-    <small>GREEF CLEANING EQUIPMENT</small>
-    <h2>Smarter Cleaning.<br>Better Living.</h2>
-    <p>Explore our range of professional cleaning machines and equipment.</p>
+  <div class="card kpi">
+    <h3>Today's P&L</h3>
+    <div class="big" id="kpi-pnl">$0</div>
+    <div class="delta up">▲ vs yesterday</div>
+    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
+      <path stroke="var(--blue)" d="M0,20 L14,24 L28,16 L42,22 L56,12 L70,18 L84,6 L100,14"/>
+    </svg>
   </div>
 
-  <div class="balance">
-    <small>MY WALLET BALANCE</small>
-    <h1 id="walletBalance">UGX 0</h1>
-    <div class="actions">
-      <button class="action" onclick="showPage('deposit')">＋ Deposit</button>
-      <button class="action outline" onclick="showPage('withdraw')">Withdraw</button>
+  <div class="card kpi">
+    <h3>Cash Balance</h3>
+    <div class="big" id="kpi-cash">$0</div>
+    <div class="delta" style="color:var(--muted)">2.4% yield</div>
+    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
+      <path stroke="var(--gold)" d="M0,28 L12,25 L24,27 L36,24 L48,26 L60,22 L72,24 L84,20 L100,22"/>
+    </svg>
+  </div>
+
+  <div class="card kpi">
+    <h3>Risk Score</h3>
+    <div class="big" id="kpi-risk">Moderate</div>
+    <div class="delta" style="color:var(--muted)">Volatility 12.6%</div>
+    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none">
+      <path stroke="var(--purple)" d="M0,18 L10,26 L20,14 L30,24 L40,12 L50,22 L60,10 L70,20 L80,14 L90,24 L100,16"/>
+    </svg>
+  </div>
+
+  <!-- MAIN AREA CHART -->
+  <div class="card chart">
+    <h3>Portfolio Performance (90 days)</h3>
+    <svg id="area" width="100%" height="250" viewBox="0 0 700 250" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4f8cff" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="#4f8cff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g id="grid-lines"></g>
+      <path id="area-fill" fill="url(#ag)"/>
+      <path id="area-line" fill="none" stroke="#4f8cff" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="area-dot" r="5" fill="#fff" stroke="#4f8cff" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <!-- ALLOCATION DONUT -->
+  <div class="card side">
+    <h3>Asset Allocation</h3>
+    <div class="ring-wrap">
+      <div class="ring">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="68" stroke="#1e2949"/>
+          <circle class="seg" cx="85" cy="85" r="68" stroke="var(--blue)"   data-pct="45"/>
+          <circle class="seg" cx="85" cy="85" r="68" stroke="var(--green)"  data-pct="30" data-off="45"/>
+          <circle class="seg" cx="85" cy="85" r="68" stroke="var(--gold)"   data-pct="15" data-off="75"/>
+          <circle class="seg" cx="85" cy="85" r="68" stroke="var(--purple)" data-pct="10" data-off="90"/>
+        </svg>
+        <div class="center"><b>100%</b>invested</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Equities — 45%</span>
+        <span><i class="dot" style="background:var(--green)"></i>Bonds — 30%</span>
+        <span><i class="dot" style="background:var(--gold)"></i>Gold — 15%</span>
+        <span><i class="dot" style="background:var(--purple)"></i>Crypto — 10%</span>
+      </div>
     </div>
   </div>
 
-  <div class="stats">
-    <div class="stat">
-      <small>My Purchases</small>
-      <h3 id="purchaseCount">0</h3>
-    </div>
-    <div class="stat">
-      <small>Deposit Requests</small>
-      <h3 id="depositCount">0</h3>
-    </div>
-    <div class="stat">
-      <small>Withdrawal Requests</small>
-      <h3 id="withdrawCount">0</h3>
-    </div>
-    <div class="stat">
-      <small>Total Transactions</small>
-      <h3 id="historyCount">0</h3>
-    </div>
+  <!-- GAUGE -->
+  <div class="card half">
+    <h3>Goal Progress — Retirement Fund</h3>
+    <svg class="gauge" viewBox="0 0 300 130">
+      <defs>
+        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#22d3a6"/>
+          <stop offset="50%" stop-color="#4f8cff"/>
+          <stop offset="100%" stop-color="#a78bfa"/>
+        </linearGradient>
+      </defs>
+      <path d="M30,120 A120,120 0 0 1 270,120" fill="none" stroke="#1e2949" stroke-width="18" stroke-linecap="round"/>
+      <path id="gauge-fill" d="M30,120 A120,120 0 0 1 270,120" fill="none" stroke="url(#gg)"
+            stroke-width="18" stroke-linecap="round"
+            stroke-dasharray="377" stroke-dashoffset="377"
+            style="transition:stroke-dashoffset 1.8s ease"/>
+      <text x="150" y="95" text-anchor="middle" fill="#e8ecf8" font-size="26" font-weight="700" id="gauge-txt">0%</text>
+      <text x="150" y="118" text-anchor="middle" fill="#8a94b0" font-size="12">$680k of $1M</text>
+    </svg>
   </div>
 
-  <h3 class="section-title">Explore Machines</h3>
-  <div class="products" id="featuredProducts"></div>
-  <footer>GREEF © 2026. All rights reserved.</footer>
-</section>
-
-<!-- DEPOSIT -->
-<section class="page" id="deposit">
-  <div class="heading">
-    <h2>Deposit Funds</h2>
-    <p>Submit your mobile money deposit details.</p>
+  <!-- BARS -->
+  <div class="card half">
+    <h3>Monthly Returns (%)</h3>
+    <div class="bars" id="bars"></div>
   </div>
-  <div class="form-card">
-    <form id="depositForm">
-      <label>Deposit Amount (UGX)</label>
-      <input type="number" id="depositAmount" min="1" placeholder="Enter amount" required>
 
-      <label>Payment Method</label>
-      <select id="depositMethod" required>
-        <option value="">Select payment method</option>
-        <option>MTN Mobile Money</option>
-        <option>Airtel Money</option>
-      </select>
-
-      <label>Your Phone Number</label>
-      <input type="tel" id="depositPhone" placeholder="07XXXXXXXX" required>
-
-      <label>Transaction ID / Reference</label>
-      <input type="text" id="depositReference" placeholder="Enter transaction reference" required>
-
-      <button class="submit" type="submit">Submit Deposit Request</button>
-      <div class="message success" id="depositMessage"></div>
-    </form>
-    <p class="note">Your deposit request will remain pending until it is verified by the administrator. Submitting a request does not add money to your wallet.</p>
+  <!-- HOLDINGS TABLE -->
+  <div class="card full">
+    <h3>Top Holdings <span class="tick" style="color:var(--green)">●</span></h3>
+    <table>
+      <thead>
+        <tr><th>Asset</th><th>Shares</th><th>Price</th><th>Value</th><th>Change</th><th>Trend</th></tr>
+      </thead>
+      <tbody id="holdings"></tbody>
+    </table>
   </div>
-</section>
-
-<!-- WITHDRAW -->
-<section class="page" id="withdraw">
-  <div class="heading">
-    <h2>Withdraw Funds</h2>
-    <p>Submit a withdrawal request.</p>
-  </div>
-  <div class="form-card">
-    <form id="withdrawForm">
-      <label>Withdrawal Amount (UGX)</label>
-      <input type="number" id="withdrawAmount" min="1" placeholder="Enter amount" required>
-
-      <label>Payment Network</label>
-      <select id="withdrawMethod" required>
-        <option value="">Select network</option>
-        <option>MTN Mobile Money</option>
-        <option>Airtel Money</option>
-      </select>
-
-      <label>Receiving Phone Number</label>
-      <input type="tel" id="withdrawPhone" placeholder="07XXXXXXXX" required>
-
-      <button class="submit" type="submit">Submit Withdrawal Request</button>
-      <div class="message success" id="withdrawMessage"></div>
-    </form>
-    <p class="note">Withdrawal requests are pending until reviewed and approved. This demo does not send actual payments.</p>
-  </div>
-</section>
-
-<!-- MACHINES -->
-<section class="page" id="machines">
-  <div class="heading">
-    <h2>Our Machines</h2>
-    <p>Explore professional cleaning equipment.</p>
-  </div>
-  <div class="products" id="allProducts"></div>
-</section>
-
-<!-- MY PURCHASES -->
-<section class="page" id="purchases">
-  <div class="heading">
-    <h2>My Purchases</h2>
-    <p>View the machines you have purchased.</p>
-  </div>
-  <div id="purchaseList"></div>
-</section>
-
-<!-- HISTORY -->
-<section class="page" id="history">
-  <div class="heading">
-    <h2>Transaction History</h2>
-    <p>Your deposit, withdrawal and purchase records.</p>
-  </div>
-  <div id="historyList"></div>
-</section>
-
-<!-- ACCOUNT -->
-<section class="page" id="account">
-  <div class="heading">
-    <h2>My Account</h2>
-    <p>Manage your account information.</p>
-  </div>
-  <div class="form-card">
-    <div class="profile-line">
-      <small>Full Name</small>
-      <strong id="profileName">GREEF Member</strong>
-    </div>
-    <div class="profile-line">
-      <small>Email Address</small>
-      <strong id="profileEmail">Not provided</strong>
-    </div>
-    <div class="profile-line">
-      <small>Phone Number</small>
-      <strong id="profilePhone">Not provided</strong>
-    </div>
-
-    <form id="profileForm" class="profile-edit">
-      <label>Full Name</label>
-      <input id="editName" type="text" placeholder="Your full name" required>
-      <label>Email Address</label>
-      <input id="editEmail" type="email" placeholder="Your email">
-      <label>Phone Number</label>
-      <input id="editPhone" type="tel" placeholder="Your phone number">
-      <button class="submit" type="submit">Save Account Details</button>
-      <div class="message success" id="profileMessage">Account details saved.</div>
-    </form>
-  </div>
-</section>
 
 </div>
 
-<nav>
-  <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
-  <button data-page="machines" onclick="showPage('machines')"><span>▣</span>Machines</button>
-  <button data-page="deposit" onclick="showPage('deposit')"><span>＋</span>Deposit</button>
-  <button data-page="purchases" onclick="showPage('purchases')"><span>🛒</span>Purchases</button>
-  <button data-page="account" onclick="showPage('account')"><span>☻</span>Account</button>
-</nav>
-
 <script>
-
-const products = [
-  {
-    id:1,
-    name:"Commercial Canister Vacuum Cleaner",
-    price:10000,
-    image:"https://images.unsplash.com/photo-1558317374-067fb5f30001?w=700"
-  },
-  {
-    id:2,
-    name:"Professional Upright Dry Vacuum",
-    price:20000,
-    image:"https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=700"
-  },
-  {
-    id:3,
-    name:"Commercial Backpack Vacuum Cleaner",
-    price:30000,
-    image:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700"
-  },
-  {
-    id:4,
-    name:"Cordless Stick Vacuum Cleaner",
-    price:50000,
-    image:"https://images.unsplash.com/photo-1558317374-067fb5f30001?w=700"
-  },
-  {
-    id:5,
-    name:"HEPA Filtration Dry Vacuum",
-    price:100000,
-    image:"https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=700"
-  },
-  {
-    id:6,
-    name:"Industrial Dry Vacuum Cleaner",
-    price:150000,
-    image:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700"
+/* ---------- Animated counters ---------- */
+function animateValue(el, target, {prefix='', suffix='', decimals=0, dur=1400}={}) {
+  const start = 0, t0 = performance.now();
+  function step(t){
+    const p = Math.min((t - t0) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const v = start + (target - start) * eased;
+    el.textContent = prefix + v.toLocaleString(undefined,{
+      minimumFractionDigits:decimals, maximumFractionDigits:decimals}) + suffix;
+    if(p < 1) requestAnimationFrame(step);
   }
+  requestAnimationFrame(step);
+}
+
+animateValue(document.getElementById('kpi-total'), 1284500, {prefix:'$'});
+animateValue(document.getElementById('kpi-pnl'), 12480, {prefix:'$'});
+animateValue(document.getElementById('kpi-cash'), 86400, {prefix:'$'});
+
+/* ---------- Donut segments ---------- */
+const C = 2 * Math.PI * 68;
+document.querySelectorAll('.ring .seg').forEach(c => {
+  const pct = +c.dataset.pct;
+  const off = +c.dataset.off || 0;
+  c.style.strokeDasharray = `${(pct/100)*C} ${C}`;
+  c.style.strokeDashoffset = -((off/100)*C);
+  c.style.opacity = 0;
+  setTimeout(()=>{c.style.transition='opacity .9s'; c.style.opacity=1;}, 300);
+});
+
+/* ---------- Gauge ---------- */
+setTimeout(()=>{
+  const g = document.getElementById('gauge-fill');
+  g.style.strokeDashoffset = 377 * (1 - 0.68);
+  animateValue(document.getElementById('gauge-txt'), 68, {suffix:'%'});
+}, 400);
+
+/* ---------- Area chart ---------- */
+const raw = [92,95,90,98,102,99,105,110,107,115,118,112,120,126,122,130,128,135,140,138,145,150,146,155,160];
+const W = 700, H = 250, P = 20;
+const min = Math.min(...raw), max = Math.max(...raw);
+const pts = raw.map((v,i)=>[
+  P + i*(W-2*P)/(raw.length-1),
+  H - P - ((v-min)/(max-min))*(H-2*P)
+]);
+const line = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+document.getElementById('area-line').setAttribute('d', line);
+document.getElementById('area-fill').setAttribute('d',
+  line + ` L${pts.at(-1)[0]},${H} L${pts[0][0]},${H} Z`);
+
+// grid
+const gEl = document.getElementById('grid-lines');
+for(let i=0;i<=4;i++){
+  const y = P + i*(H-2*P)/4;
+  const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+  l.setAttribute('x1',P); l.setAttribute('x2',W-P);
+  l.setAttribute('y1',y); l.setAttribute('y2',y);
+  l.setAttribute('stroke','#1e2949'); l.setAttribute('stroke-width','1');
+  gEl.appendChild(l);
+}
+
+// animated dot following line
+const dot = document.getElementById('area-dot');
+let i = 0;
+(function move(){
+  dot.setAttribute('cx', pts[i][0]);
+  dot.setAttribute('cy', pts[i][1]);
+  i = (i+1) % pts.length;
+  setTimeout(move, 380);
+})();
+
+/* ---------- Monthly bars ---------- */
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const returns = [2.1,-1.4,3.6,1.2,4.1,-0.8,2.9,3.4,-1.1,2.2,4.6,1.8];
+const maxR = Math.max(...returns.map(Math.abs));
+const barBox = document.getElementById('bars');
+returns.forEach((r,idx)=>{
+  const col = document.createElement('div');
+  col.className = 'bar-col';
+  const bar = document.createElement('div');
+  bar.className = 'bar';
+  bar.style.background = r>=0
+    ? 'linear-gradient(180deg,var(--green),#0e7a5f)'
+    : 'linear-gradient(180deg,var(--red),#8a1f33)';
+  col.appendChild(bar);
+  const label = document.createElement('span');
+  label.textContent = months[idx];
+  col.appendChild(label);
+  barBox.appendChild(col);
+  setTimeout(()=>{ bar.style.height = (Math.abs(r)/maxR*100)+'%'; }, 300 + idx*70);
+});
+
+/* ---------- Holdings table ---------- */
+const holdings = [
+  {n:'Apple Inc.',        s:'AAPL', q:120, p:189.40, ch:+1.8},
+  {n:'Microsoft Corp.',   s:'MSFT', q:80,  p:412.10, ch:+0.9},
+  {n:'NVIDIA Corp.',      s:'NVDA', q:45,  p:924.60, ch:+3.4},
+  {n:'S&P 500 ETF',       s:'SPY',  q:210, p:521.30, ch:-0.4},
+  {n:'US Treasury 10Y',   s:'UST10',q:150, p:98.20,  ch:+0.1},
 ];
-
-
-const money = n => "UGX " + Number(n || 0).toLocaleString("en-US");
-
-function getData(key, fallback){
-  try {
-    return JSON.parse(localStorage.getItem("greef_" + key)) ?? fallback;
-  } catch(e) {
-    return fallback;
-  }
-}
-
-function saveData(key,value){
-  localStorage.setItem("greef_" + key,JSON.stringify(value));
-}
-
-let wallet = Number(getData("wallet",0));
-let deposits = getData("deposits",[]);
-let withdrawals = getData("withdrawals",[]);
-let purchases = getData("purchases",[]);
-let history = getData("history",[]);
-let profile = getData("profile",{
-  name:"GREEF Member",email:"",phone:""
+const tb = document.getElementById('holdings');
+holdings.forEach(h=>{
+  const tr = document.createElement('tr');
+  const up = h.ch >= 0;
+  tr.innerHTML = `
+    <td><b>${h.n}</b> <span style="color:var(--muted)">(${h.s})</span></td>
+    <td>${h.q}</td>
+    <td>$${h.p.toFixed(2)}</td>
+    <td>$${(h.q*h.p).toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+    <td class="${up?'up':'down'}">${up?'▲':'▼'} ${Math.abs(h.ch).toFixed(2)}%</td>
+    <td><span class="pill ${up?'g':'r'}">${up?'Bullish':'Bearish'}</span></td>`;
+  tb.appendChild(tr);
 });
 
-function showPage(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(page).classList.add("active");
+/* ---------- Live clock + price wobble ---------- */
+setInterval(()=>{
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString();
+}, 1000);
 
-  document.querySelectorAll("nav button").forEach(b=>{
-    b.classList.toggle("active",b.dataset.page===page);
-  });
-
-  render();
-  window.scrollTo(0,0);
-}
-
-function productCard(p){
-  return `
-    <div class="product">
-      <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">
-      <div class="product-info">
-        <h4>${p.name}</h4>
-        <div class="price">${money(p.price)}</div>
-        <button class="buy" onclick="buyProduct(${p.id})">Purchase</button>
-      </div>
-    </div>`;
-}
-
-function buyProduct(id){
-  const p=products.find(x=>x.id===id);
-  if(!p)return;
-
-  if(wallet<p.price){
-    alert("Insufficient wallet balance. Please deposit funds first.");
-    showPage("deposit");
-    return;
-  }
-
-  if(!confirm("Purchase "+p.name+" for "+money(p.price)+"?"))return;
-
-  wallet-=p.price;
-  const item={
-    id:Date.now(),product:p.name,price:p.price,
-    date:new Date().toLocaleString()
-  };
-
-  purchases.unshift(item);
-  history.unshift({
-    type:"Purchase",description:p.name,
-    amount:p.price,date:item.date,status:"Completed"
-  });
-
-  saveAll();
-  render();
-  alert("Purchase recorded successfully.");
-  showPage("purchases");
-}
-
-function saveAll(){
-  saveData("wallet",wallet);
-  saveData("deposits",deposits);
-  saveData("withdrawals",withdrawals);
-  saveData("purchases",purchases);
-  saveData("history",history);
-  saveData("profile",profile);
-}
-
-document.getElementById("depositForm").addEventListener("submit",function(e){
-  e.preventDefault();
-
-  const amount=Number(document.getElementById("depositAmount").value);
-  const method=document.getElementById("depositMethod").value;
-  const phone=document.getElementById("depositPhone").value.trim();
-  const reference=document.getElementById("depositReference").value.trim();
-
-  if(amount<=0)return;
-
-  if(deposits.some(d=>d.reference.toLowerCase()===reference.toLowerCase())){
-    alert("This transaction reference has already been submitted.");
-    return;
-  }
-
-  const item={
-    id:Date.now(),amount,method,phone,reference,
-    status:"Pending",date:new Date().toLocaleString()
-  };
-
-  deposits.unshift(item);
-  history.unshift({
-    type:"Deposit",description:method+" - "+reference,
-    amount,date:item.date,status:"Pending"
-  });
-
-  saveAll();
-  this.reset();
-  document.getElementById("depositMessage").style.display="block";
-  document.getElementById("depositMessage").textContent=
-    "Deposit request submitted. Waiting for administrator verification.";
-  render();
-});
-
-document.getElementById("withdrawForm").addEventListener("submit",function(e){
-  e.preventDefault();
-
-  const amount=Number(document.getElementById("withdrawAmount").value);
-  const method=document.getElementById("withdrawMethod").value;
-  const phone=document.getElementById("withdrawPhone").value.trim();
-
-  if(amount<=0)return;
-
-  const item={
-    id:Date.now(),amount,method,phone,
-    status:"Pending",date:new Date().toLocaleString()
-  };
-
-  withdrawals.unshift(item);
-  history.unshift({
-    type:"Withdrawal",description:method+" - "+phone,
-    amount,date:item.date,status:"Pending"
-  });
-
-  saveAll();
-  this.reset();
-  document.getElementById("withdrawMessage").style.display="block";
-  document.getElementById("withdrawMessage").textContent=
-    "Withdrawal request submitted for review.";
-  render();
-});
-
-document.getElementById("profileForm").addEventListener("submit",function(e){
-  e.preventDefault();
-
-  profile={
-    name:document.getElementById("editName").value.trim(),
-    email:document.getElementById("editEmail").value.trim(),
-    phone:document.getElementById("editPhone").value.trim()
-  };
-
-  saveAll();
-  document.getElementById("profileMessage").style.display="block";
-  render();
-});
-
-function render(){
-  document.getElementById("walletBalance").textContent=money(wallet);
-  document.getElementById("purchaseCount").textContent=purchases.length;
-  document.getElementById("depositCount").textContent=deposits.length;
-  document.getElementById("withdrawCount").textContent=withdrawals.length;
-  document.getElementById("historyCount").textContent=history.length;
-
-  document.getElementById("welcomeName").textContent=
-    profile.name.split(" ")[0] || "Member";
-  document.getElementById("headerAvatar").textContent=
-    (profile.name[0] || "G").toUpperCase();
-
-  document.getElementById("profileName").textContent=profile.name;
-  document.getElementById("profileEmail").textContent=profile.email || "Not provided";
-  document.getElementById("profilePhone").textContent=profile.phone || "Not provided";
-
-  document.getElementById("editName").value=profile.name;
-  document.getElementById("editEmail").value=profile.email;
-  document.getElementById("editPhone").value=profile.phone;
-
-  document.getElementById("featuredProducts").innerHTML=
-    products.slice(0,2).map(productCard).join("");
-
-  document.getElementById("allProducts").innerHTML=
-    products.map(productCard).join("");
-
-  document.getElementById("purchaseList").innerHTML=
-    purchases.length ? purchases.map(p=>`
-      <div class="list-item">
-        <div><strong>${p.product}</strong><p>${p.date}</p></div>
-        <div class="amount">${money(p.price)}<br><span class="status">Purchased</span></div>
-      </div>`).join("") :
-    '<div class="empty">You have not purchased any machines yet.</div>';
-
-  document.getElementById("historyList").innerHTML=
-    history.length ? history.map(h=>`
-      <div class="list-item">
-        <div><strong>${h.type}</strong><p>${h.description}</p><p>${h.date}</p></div>
-        <div class="amount">${money(h.amount)}<br><span class="status">${h.status}</span></div>
-      </div>`).join("") :
-    '<div class="empty">No transaction history available.</div>';
-}
-
-render();
+// subtle live wobble on Total Portfolio
+let base = 1284500;
+setInterval(()=>{
+  base += (Math.random()-0.48) * 900;
+  const el = document.getElementById('kpi-total');
+  el.textContent = '$' + Math.round(base).toLocaleString();
+  const d = ((base - 1262000)/1262000*100).toFixed(2);
+  const dEl = document.getElementById('kpi-total-d');
+  dEl.textContent = (d>=0?'▲ ':'▼ ') + Math.abs(d) + '%';
+  dEl.className = 'delta ' + (d>=0?'up':'down');
+}, 2600);
 </script>
-
 </body>
-</html>
+  </html>
 
 
 
